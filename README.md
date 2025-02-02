@@ -4,3 +4,16 @@
 **This application is designed to help people who are trying to keep track of their eating schedule and calories intake in order to obtain a healthy diet.** It allows users to record what and how much they ate for each meal and will calculate the total calories of the meal. In addition, this application suggests the amount of calories taken daily based on the user's weight, height, and age. 
 
 Another feature of this application is that it recommends a combination of ingredients with nutrition information when the general categories of food wanted is provided to the application. *For example, if the user wants a meal of one kind of red meat, two kinds of vegetable, one kind of fruit, the application will give combinations of ingredients recorded in the application with the amount of protein, fat, carbohydrate, and other nutrients in each combination.* The application will come with a list of food that are common, users can also add other food into the application. I’m interested in designing such a project because it will be helpful to me. I have a terrible eating style and it is threatening my health. When I tried to adjust my eating style I noticed that I have no idea how much I am eating, and I don’t have time to design a healthy meal. This application saves a lot of time and energy for me by recording what I have been eating and what I should eat.
+
+
+
+
+
+
+## User Stories 
+- As a user I want to be able to add my height, weight, and age to my profile
+- As a user, I want to be able to add a food with its mass and nutrition information to my meal of the day
+- As a user, I want to be able to remove a food from my meal of the day
+- As a user, I want to be able to change information about a food in my meal of the day
+- As a user, I want to be able to view the list of all food consumed a day
+- As a user, I want to be able to select type of ingredients that I want to get a suggested combination on
