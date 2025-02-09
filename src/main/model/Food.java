@@ -11,15 +11,16 @@ public class Food {
     double calorie;
     String category;
 
-    // EFFECTS: create a new food with a name and mass,
-    // with protein content, fat content, carbohydrate content, calories, and
+    // EFFECTS: create a new food with a name, mass, and calorie
+    // with protein content, fat content, carbohydrate content, and
     // category being empty
-    public Food(String name, double mass) {
+    public Food(String name, double mass, double calorie) {
         this.name = name;
         this.mass = mass;
         this.protein = 0;
         this.fat = 0;
         this.carbohydrate = 0;
+        this.calorie = calorie;
         this.category = null;
     }
 
@@ -44,12 +45,6 @@ public class Food {
 
     }
 
-    // MODIFIES: this
-    // EFFECTS: add calorie to this food
-    public void setCalorie(double amount) {
-        this.calorie = amount;
-
-    }
 
     // MODIFIES: this
     // EFFECTS: classify this food into a category
