@@ -1,23 +1,25 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 // Represent a list of food consumed a meal, with a type (breakfast, lunch, dinner, snacks)
 public class MealOfTheDay {
+    private String type;
+    private List<Food> foodList;
 
-    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner, snacks)
-    public MealOfTheDay(String type) {
-
-    }
-
-    // REQUIRES: this is not empty
-    // EFFECTS: calculate total calories intake of this meal (in kcal)
-    public double calculateCalories() {
-        return 0.0; //stub
+    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner, snacks) and 
+    // an empty food list
+    public MealOfTheDay(String type) { 
+        this.type = type;
+        foodList = new ArrayList<>();
     }
 
     // REQUIRES: food is NOT already in this meal
     // MODIFIES: this
-    // EFFECTS: add a food into this meal
+    // EFFECTS: add the food into this meal
     public void addFood(Food food) {
+        foodList.add(food);
 
     }
 
@@ -25,6 +27,27 @@ public class MealOfTheDay {
     // MODIFIES: this
     // EFFECTS: remove a food from this meal
     public void removeFood(Food food) {
+        foodList.remove(food);
 
+    }
+
+    // REQUIRES: this is not empty
+    // EFFECTS: calculate total calories intake of this meal (in kcal)
+    public double calculateCalories() {
+        double totalCalories = 0;
+        for (Food f : foodList) {
+            double massIn100g = f.getMass() / 100;
+            totalCalories += f.getCalorie() * massIn100g;
+        }
+        return totalCalories; 
+    }
+
+    // getters
+    public String getType() {
+        return this.type;
+    }
+
+    public List<Food> getFoodList() {
+        return this.foodList;
     }
 }
