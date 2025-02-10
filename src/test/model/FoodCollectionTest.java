@@ -57,58 +57,58 @@ public class FoodCollectionTest {
     }
 
     @Test
-    public void testGetVege() {
+    public void testGetCategoryVege() {
         collection.addFood(apple);
         collection.addFood(pepper);
         collection.addFood(rice);
-        List<Food> vegeList = collection.getVege();
+        List<Food> vegeList = collection.getCategory("vegetable");
         assertEquals(1, vegeList.size());
         assertEquals(pepper, vegeList.get(0));
     }
 
     @Test
-    public void testGetFruit() {
+    public void testGetCategoryFruit() {
         collection.addFood(apple);
         collection.addFood(banana);
         collection.addFood(rice);
         collection.addFood(beef);
-        List<Food> fruitList = collection.getFruit();
+        List<Food> fruitList = collection.getCategory("fruit");
         assertEquals(2, fruitList.size());
         assertEquals(apple, fruitList.get(0));
         assertEquals(banana, fruitList.get(1));
     }
 
     @Test
-    public void testGetStarch() {
+    public void testGetCategoryStarch() {
         collection.addFood(fish);
         collection.addFood(bread);
         collection.addFood(rice);
         collection.addFood(beef);
-        List<Food> starchList = collection.getStarch();
+        List<Food> starchList = collection.getCategory("starch");
         assertEquals(2, starchList.size());
         assertEquals(bread, starchList.get(0));
         assertEquals(rice, starchList.get(1));
     }
 
     @Test
-    public void testGetRedMeat() {
+    public void testGetCategoryRedMeat() {
         collection.addFood(fish);
         collection.addFood(lamb);
         collection.addFood(chicken);
         collection.addFood(beef);
-        List<Food> redMeatList = collection.getRedMeat();
+        List<Food> redMeatList = collection.getCategory("redMeat");
         assertEquals(2, redMeatList.size());
         assertEquals(lamb, redMeatList.get(0));
         assertEquals(beef, redMeatList.get(1));
     }
 
     @Test
-    public void testGetWhiteMeat() {
+    public void testGetCategoryWhiteMeat() {
         collection.addFood(fish);
         collection.addFood(apple);
         collection.addFood(chicken);
         collection.addFood(banana);
-        List<Food> whiteMeatList = collection.getWhiteMeat();
+        List<Food> whiteMeatList = collection.getCategory("whiteMeat");
         assertEquals(2, whiteMeatList.size());
         assertEquals(fish, whiteMeatList.get(0));
         assertEquals(chicken, whiteMeatList.get(1));

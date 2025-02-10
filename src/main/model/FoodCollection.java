@@ -10,29 +10,23 @@ public class FoodCollection {
 
     }
 
-    // EFFECTS: return list of vegetables in this food collection
-    public List<Food> getVege() {
+    // MODIFIES: this
+    // EFFECTS: add food into the food collection, 
+    // if food is already in collection, do nothing
+    public void addFood(Food food) {
+
+    }
+
+    // EFFECTS: return list of food with given category in this food collection
+    public List<Food> getCategory(String category) {
         return null;
     }
 
-    // EFFECTS: return list of fruits in this food collection
-    public List<Food> getFruit() {
+
+    // EFFECTS: return all food in the collection
+    public List<Food> getAllFood() {
         return null;
     }
 
-    // EFFECTS: return list of starch in this food collection
-    public List<Food> getStarch() {
-        return null;
-    }
-
-    // EFFECTS: return list of red meat in this food collection
-    public List<Food> getRedMeat() {
-        return null;
-    }
-
-    // EFFECTS: return list of white meat in this food collection
-    public List<Food> getWhiteMeat() {
-        return null;
-    }
 
 }
