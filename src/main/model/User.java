@@ -27,4 +27,25 @@ public class User {
         
     }
 
+    // getters
+    public double getWeight() {
+        return 0.0;
+    }
+
+    public double getAge() {
+        return 0.0;
+    }
+
+    public double getHeight() {
+        return 0.0;
+    }
+
+    public String getName() {
+        return null;
+    }
+
+    public int getID() {
+        return 0;
+    }
+
 }
