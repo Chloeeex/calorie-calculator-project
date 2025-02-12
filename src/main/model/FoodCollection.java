@@ -52,10 +52,13 @@ public class FoodCollection {
         }
     }
 
+    // REQUIRES: foodList is not empty
     // MODIFIES: this
     // EFFECTS: add a list of food into this food collection
     public void addFoodList(List<Food> foodList) {
-
+        for (Food f : foodList) {
+            this.addFood(f);
+        }
     }
 
     // REQUIRES: n <= number of vegetables in this food collection
@@ -137,7 +140,12 @@ public class FoodCollection {
         List<Food> grainSuggestion = this.suggestGrain(g);
         List<Food> redMeatSuggestion = this.suggestRedMeat(rm);
         List<Food> whiteMeatSuggestion = this.suggestWhiteMeat(wm);
-        return null;
+        combo.addFoodList(vegeSuggestion);
+        combo.addFoodList(fruitSuggestion);
+        combo.addFoodList(grainSuggestion);
+        combo.addFoodList(redMeatSuggestion);
+        combo.addFoodList(whiteMeatSuggestion);
+        return combo;
     }
 
     // getters
