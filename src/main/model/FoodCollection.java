@@ -1,84 +1,164 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 // Represent a collection of food
 public class FoodCollection {
-    List<Food> collection;
+    List<Food> vegeList;
+    List<Food> fruitList;
+    List<Food> grainList;
+    List<Food> redMeatList;
+    List<Food> whiteMeatList;
 
-    // EFFECTS: create a new food collection, with empty list of vegetable, fruit, grain, 
+    // EFFECTS: create a new food collection, with empty list of vegetable, fruit,
+    // grain,
     // red meat, and white meat
     public FoodCollection() {
-        collection = new ArrayList<>();
+        vegeList = new ArrayList<>();
+        fruitList = new ArrayList<>();
+        grainList = new ArrayList<>();
+        redMeatList = new ArrayList<>();
+        whiteMeatList = new ArrayList<>();
     }
 
     // MODIFIES: this
-    // EFFECTS: add food into the food collection, corresponding to the food's category
+    // EFFECTS: add food into the food collection, corresponding to the food's
+    // category
     // if food is already in collection, do nothing
     public void addFood(Food food) {
-        if (!collection.contains(food)) {
-            collection.add(food);
+        String category = food.getCategory();
+        if (category.equals("vegetable")) {
+            if (!vegeList.contains(food)) {
+                vegeList.add(food);
+            }
+        } else if (category.equals("fruit")) {
+            if (!fruitList.contains(food)) {
+                fruitList.add(food);
+            }
+        } else if (category.equals("grain")) {
+            if (!grainList.contains(food)) {
+                grainList.add(food);
+            }
+        } else if (category.equals("redMeat")) {
+            if (!redMeatList.contains(food)) {
+                redMeatList.add(food);
+            }
+        } else {
+            if (!whiteMeatList.contains(food)) {
+                whiteMeatList.add(food);
+            }
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add a list of food into this food collection
+    public void addFoodList(List<Food> foodList) {
+
     }
 
     // REQUIRES: n <= number of vegetables in this food collection
     // EFFECTS: suggest random n kinds of vegetables from this food collection
     public List<Food> suggestVege(int n) {
-        return null;
+        List<Food> vegeSuggestion = new ArrayList<>();
+        Collections.shuffle(vegeList);
+        if (n != 0) {
+            for (int i = 0; i < n; i++) {
+                Food f = vegeList.get(i);
+                vegeSuggestion.add(f);
+            }
+        }
+        return vegeSuggestion;
     }
 
     // REQUIRES: n <= number of fruits in this food collection
     // EFFECTS: suggest random n kinds of starch from this food collection
     public List<Food> suggestFruit(int n) {
-        return null;
+        List<Food> fruitSuggestion = new ArrayList<>();
+        Collections.shuffle(fruitList);
+        if (n != 0) {
+            for (int i = 0; i < n; i++) {
+                Food f = fruitList.get(i);
+                fruitSuggestion.add(f);
+            }
+        }
+        return fruitSuggestion;
     }
 
     // REQUIRES: n <= number of starch in this food collection
     // EFFECTS: suggest random n kinds of grain from this food collection
     public List<Food> suggestGrain(int n) {
-        return null;
+        List<Food> grainSuggestion = new ArrayList<>();
+        Collections.shuffle(grainList);
+        if (n != 0) {
+            for (int i = 0; i < n; i++) {
+                Food f = grainList.get(i);
+                grainSuggestion.add(f);
+            }
+        }
+        return grainSuggestion;
     }
 
     // REQUIRES: n <= number of red meat in this food collection
     // EFFECTS: suggest random n kinds of red meat from this food collection
     public List<Food> suggestRedMeat(int n) {
-        return null;
+        List<Food> redMeatSuggestion = new ArrayList<>();
+        Collections.shuffle(redMeatList);
+        if (n != 0) {
+            for (int i = 0; i < n; i++) {
+                Food f = redMeatList.get(i);
+                redMeatSuggestion.add(f);
+            }
+        }
+        return redMeatSuggestion;
     }
 
     // REQUIRES: n <= number of white meat in this food collection
     // EFFECTS: suggest random n kinds of white meat from this food collection
     public List<Food> suggestWhiteMeat(int n) {
-        return null;
+        List<Food> whiteMeatSuggestion = new ArrayList<>();
+        Collections.shuffle(whiteMeatList);
+        if (n != 0) {
+            for (int i = 0; i < n; i++) {
+                Food f = whiteMeatList.get(i);
+                whiteMeatSuggestion.add(f);
+            }
+        }
+        return whiteMeatSuggestion;
     }
 
     // EFFECTS: suggest a combinition with v vegetables, f fruits, g grain,
     // rm red meat, wm white meat, from this food collection
     public FoodCollection suggesCombination(int v, int f, int g, int rm, int wm) {
+        FoodCollection combo = new FoodCollection();
+        List<Food> vegeSuggestion = this.suggestVege(v);
+        List<Food> fruitSuggestion = this.suggestFruit(f);
+        List<Food> grainSuggestion = this.suggestGrain(g);
+        List<Food> redMeatSuggestion = this.suggestRedMeat(rm);
+        List<Food> whiteMeatSuggestion = this.suggestWhiteMeat(wm);
         return null;
     }
-
-
 
     // getters
     public List<Food> getVegeList() {
-        return null;
+        return vegeList;
     }
 
     public List<Food> getFruitList() {
-        return null;
+        return fruitList;
     }
 
     public List<Food> getGrainList() {
-        return null;
+        return grainList;
     }
 
     public List<Food> getRedMeatList() {
-        return null;
+        return redMeatList;
     }
 
     public List<Food> getWhiteMeatList() {
-        return null;
+        return whiteMeatList;
     }
 
 }
