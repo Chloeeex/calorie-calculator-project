@@ -32,18 +32,35 @@ public class FoodCollectionTest {
         lamb = new Food("lamb", "redMeat");
         chicken = new Food("chicken", "whiteMeat");
         fish = new Food("fish", "whiteMeat");
-        rice = new Food("rice", "starch");
-        bread = new Food("bread", "starch");
+        rice = new Food("rice", "grain");
+        bread = new Food("bread", "grain");
+
+    }
+
+    @Test
+    public void testConstructor() {
+        List<Food> vegeList = collection.getVegeList();
+        List<Food> fruitList = collection.getFruitList();
+        List<Food> grainList = collection.getGrainList();
+        List<Food> redMeatList = collection.getRedMeatList();
+        List<Food> whiteMeatList = collection.getWhiteMeatList();
+        assertTrue(vegeList.isEmpty());
+        assertTrue(fruitList.isEmpty());
+        assertTrue(grainList.isEmpty());
+        assertTrue(redMeatList.isEmpty());
+        assertTrue(whiteMeatList.isEmpty());
     }
 
     @Test
     public void testAddFoodNotAlreadyIn() {
         collection.addFood(apple);
         collection.addFood(cucumber);
-        List<Food> foodList = collection.getAllFood();
-        assertEquals(2, foodList.size());
-        assertEquals(apple, foodList.get(0));
-        assertEquals(cucumber, foodList.get(1));
+        List<Food> vegeList = collection.getVegeList();
+        List<Food> fruitList = collection.getFruitList();
+        assertEquals(1, fruitList.size());
+        assertEquals(apple, fruitList.get(0));
+        assertEquals(1, vegeList.size());
+        assertEquals(cucumber, vegeList.get(0));
 
     }
 
@@ -51,66 +68,142 @@ public class FoodCollectionTest {
     public void testAddFoodAlreadyIn() {
         collection.addFood(apple);
         collection.addFood(apple);
-        List<Food> foodList = collection.getAllFood();
-        assertEquals(1, foodList.size());
-        assertEquals(apple, foodList.get(0));
+        List<Food> fruitList = collection.getFruitList();
+        assertEquals(1, fruitList.size());
+        assertEquals(apple, fruitList.get(0));
     }
 
+  
     @Test
-    public void testGetCategoryVege() {
-        collection.addFood(apple);
-        collection.addFood(pepper);
-        collection.addFood(rice);
-        List<Food> vegeList = collection.getCategory("vegetable");
-        assertEquals(1, vegeList.size());
-        assertEquals(pepper, vegeList.get(0));
-    }
-
-    @Test
-    public void testGetCategoryFruit() {
+    public void testSuggestVege() {
         collection.addFood(apple);
         collection.addFood(banana);
-        collection.addFood(rice);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
         collection.addFood(beef);
-        List<Food> fruitList = collection.getCategory("fruit");
-        assertEquals(2, fruitList.size());
-        assertEquals(apple, fruitList.get(0));
-        assertEquals(banana, fruitList.get(1));
-    }
-
-    @Test
-    public void testGetCategoryStarch() {
-        collection.addFood(fish);
-        collection.addFood(bread);
-        collection.addFood(rice);
-        collection.addFood(beef);
-        List<Food> starchList = collection.getCategory("starch");
-        assertEquals(2, starchList.size());
-        assertEquals(bread, starchList.get(0));
-        assertEquals(rice, starchList.get(1));
-    }
-
-    @Test
-    public void testGetCategoryRedMeat() {
-        collection.addFood(fish);
         collection.addFood(lamb);
         collection.addFood(chicken);
-        collection.addFood(beef);
-        List<Food> redMeatList = collection.getCategory("redMeat");
-        assertEquals(2, redMeatList.size());
-        assertEquals(lamb, redMeatList.get(0));
-        assertEquals(beef, redMeatList.get(1));
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> vegeSuggestion = collection.suggestVege(1);
+        assertEquals(1, vegeSuggestion.size());
+        Food vege = vegeSuggestion.get(0);
+        assertEquals("vegetable", vege.getCategory());
     }
 
     @Test
-    public void testGetCategoryWhiteMeat() {
-        collection.addFood(fish);
+    public void testSuggestFruit() {
         collection.addFood(apple);
-        collection.addFood(chicken);
         collection.addFood(banana);
-        List<Food> whiteMeatList = collection.getCategory("whiteMeat");
-        assertEquals(2, whiteMeatList.size());
-        assertEquals(fish, whiteMeatList.get(0));
-        assertEquals(chicken, whiteMeatList.get(1));
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> fruitSuggestion = collection.suggestFruit(1);
+        assertEquals(1, fruitSuggestion.size());
+        Food fruit = fruitSuggestion.get(0);
+        assertEquals("fruit", fruit.getCategory());
+    }
+
+    @Test
+    public void testSuggestGrain() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> grainSuggestion = collection.suggestGrain(1);
+        assertEquals(1, grainSuggestion.size());
+        Food grain = grainSuggestion.get(0);
+        assertEquals("grain", grain.getCategory());
+    }
+
+    @Test
+    public void voidtestSuggestRedMeat() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> redMeatSuggestion = collection.suggestRedMeat(1);
+        assertEquals(1, redMeatSuggestion.size());
+        Food redMeat = redMeatSuggestion.get(0);
+        assertEquals("redMeat", redMeat.getCategory());
+    }
+
+    @Test
+    public void voidtestSuggestWhiteMeat() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> whiteMeatSuggestion = collection.suggestFruit(1);
+        assertEquals(1, whiteMeatSuggestion.size());
+        Food whiteMeat = whiteMeatSuggestion.get(0);
+        assertEquals("whiteMeat", whiteMeat.getCategory());
+    }
+
+    @Test
+    public void voidtestSuggestCombinationSomeNoChioce() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        FoodCollection combo = collection.suggesCombination(2, 0, 1, 0, 1);
+        List<Food> vegeList = combo.getVegeList();
+        List<Food> fruitList = combo.getFruitList();
+        List<Food> grainList = combo.getGrainList();
+        List<Food> redMeatList = combo.getRedMeatList();
+        List<Food> whiteMeatList = combo.getWhiteMeatList();
+        assertEquals(2, vegeList.size());
+        assertEquals(0, fruitList.size());
+        assertEquals(1, grainList.size());
+        assertEquals(0, redMeatList.size());
+        assertEquals(1, whiteMeatList.size());
+    }
+
+    @Test
+    public void testSuggestCombinationAllChosen() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        FoodCollection combo = collection.suggesCombination(1, 1, 1, 1, 1);
+        List<Food> vegeList = combo.getVegeList();
+        List<Food> fruitList = combo.getFruitList();
+        List<Food> grainList = combo.getGrainList();
+        List<Food> redMeatList = combo.getRedMeatList();
+        List<Food> whiteMeatList = combo.getWhiteMeatList();
+        assertEquals(1, vegeList.size());
+        assertEquals(1, fruitList.size());
+        assertEquals(1, grainList.size());
+        assertEquals(1, redMeatList.size());
+        assertEquals(1, whiteMeatList.size());
     }
 }
