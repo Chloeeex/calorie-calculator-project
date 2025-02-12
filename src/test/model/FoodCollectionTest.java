@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FoodCollectionTest {
@@ -71,6 +72,20 @@ public class FoodCollectionTest {
         List<Food> fruitList = collection.getFruitList();
         assertEquals(1, fruitList.size());
         assertEquals(apple, fruitList.get(0));
+    }
+
+    @Test
+    public void testAddFoodList() {
+        List<Food> testList = new ArrayList<>();
+        testList.add(apple);
+        testList.add(cucumber);
+        collection.addFoodList(testList);
+        List<Food> vegeList = collection.getVegeList();
+        List<Food> fruitList = collection.getFruitList();
+        assertEquals(1, fruitList.size());
+        assertEquals(1, vegeList.size());
+        assertEquals(apple, fruitList.get(0));
+        assertEquals(cucumber, vegeList.get(0));
     }
 
   
@@ -153,7 +168,7 @@ public class FoodCollectionTest {
         collection.addFood(chicken);
         collection.addFood(rice);
         collection.addFood(bread);
-        List<Food> whiteMeatSuggestion = collection.suggestFruit(1);
+        List<Food> whiteMeatSuggestion = collection.suggestWhiteMeat(1);
         assertEquals(1, whiteMeatSuggestion.size());
         Food whiteMeat = whiteMeatSuggestion.get(0);
         assertEquals("whiteMeat", whiteMeat.getCategory());
