@@ -23,11 +23,17 @@ public class MealOfTheDay {
 
     }
 
-    // REQUIRES: food is already in this meal
     // MODIFIES: this
-    // EFFECTS: remove a food from this meal
+    // EFFECTS: remove a food from this meal, if food is 
+    // already in this meal, do nothing
     public void removeFood(Food food) {
-        foodList.remove(food);
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: remove food that has name foodName from this meal, 
+    // if food is not in this meal, do nothing
+    public void removeFoodByName(String foodName) {
 
     }
 

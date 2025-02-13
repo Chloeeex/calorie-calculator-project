@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class MealOfTheDayTest {
     MealOfTheDay breakfast;
     List<Food> foodList;
+    List<Food> foodListBefore;
     Food food1;
     Food food2;
 
@@ -41,7 +42,7 @@ public class MealOfTheDayTest {
     }
 
     @Test
-    public void testRemoveFood() {
+    public void testRemoveFoodAlreadyIn() {
         breakfast.addFood(food1);
         breakfast.addFood(food2);
         breakfast.removeFood(food1);
@@ -50,6 +51,42 @@ public class MealOfTheDayTest {
         assertEquals(food2, foodList.get(0));
 
 
+    }
+
+    @Test
+    public void testRemoveFoodNotIn() {
+        breakfast.addFood(food1);
+        foodListBefore = breakfast.getFoodList();
+        assertEquals(1, foodListBefore.get(0));
+        assertEquals(food1, foodList.get(0));
+        breakfast.removeFood(food2);
+        foodList = breakfast.getFoodList();
+        assertEquals(1, foodList.size());
+        assertEquals(food1, foodList.get(0));
+
+
+    }
+
+    @Test
+    public void testRemoveFoodByNameAlreadyIn() {
+        breakfast.addFood(food1);
+        breakfast.addFood(food2);
+        breakfast.removeFoodByName("orange");
+        foodList = breakfast.getFoodList();
+        assertEquals(1, foodList.size());
+        assertEquals(food1, foodList.get(0));
+    }
+
+    @Test
+    public void testRemoveFoodByNameNotIn() {
+        breakfast.addFood(food1);
+        foodListBefore = breakfast.getFoodList();
+        assertEquals(1, foodListBefore.get(0));
+        assertEquals(food1, foodList.get(0));
+        breakfast.removeFoodByName("orange");
+        foodList = breakfast.getFoodList();
+        assertEquals(1, foodList.size());
+        assertEquals(food1, foodList.get(0));
     }
 
     @Test
