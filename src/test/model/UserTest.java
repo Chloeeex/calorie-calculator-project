@@ -11,16 +11,15 @@ public class UserTest {
 
     @BeforeEach
     public void setUp() {
-        u1 = new User("Kristen", 1111);
+        u1 = new User("Kristen");
     }
 
     @Test
     public void testConstructor() {
         assertEquals("Kristen", u1.getName());
-        assertEquals(1111, u1.getID());
-        assertEquals(null, u1.getWeight());
-        assertEquals(null, u1.getHeight());
-        assertEquals(null, u1.getAge());
+        assertEquals(0.0, u1.getWeight());
+        assertEquals(0.0, u1.getHeight());
+        assertEquals(0, u1.getAge());
     }
 
     @Test

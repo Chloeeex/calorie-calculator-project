@@ -9,11 +9,10 @@ public class User {
     private double height;
     private int age;
 
-    // EFFECTS: create a new user with a name and an id, 
+    // EFFECTS: create a new user with a name, 
     // and weight, height, and age being null
-    public User(String name, int id) {
+    public User(String name) {
         this.name = name;
-        this.id = id;
         weight = 0.0;
         height = 0.0;
         age = 0;
@@ -53,10 +52,6 @@ public class User {
 
     public String getName() {
         return name;
-    }
-
-    public int getID() {
-        return id;
     }
 
 }
