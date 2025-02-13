@@ -60,34 +60,39 @@ public class CalorieCalculator {
         if (user == null) {
             System.out.println("please register first!");
         } else {
-        System.out.println("what is your height in cm?");
-        String stringHeight = input.nextLine();
-        double height = Double.parseDouble(stringHeight);
-        user.setHeight(height);
-        System.out.println("your height has been updated!");
+            System.out.println("what is your height in cm?");
+            String stringHeight = input.nextLine();
+            double height = Double.parseDouble(stringHeight);
+            user.setHeight(height);
+            System.out.println("your height has been updated!");
 
-        System.out.println("what is your weight in kg?");
-        String stringWeight = input.nextLine();
-        double weight = Double.parseDouble(stringWeight);
-        user.setWeight(weight);
-        System.out.println("your weight has been updated!");
+            System.out.println("what is your weight in kg?");
+            String stringWeight = input.nextLine();
+            double weight = Double.parseDouble(stringWeight);
+            user.setWeight(weight);
+            System.out.println("your weight has been updated!");
 
-        System.out.println("what is your age?");
-        String stringAge = input.next();
-        int age = Integer.parseInt(stringAge);
-        user.setAge(age);
-        System.out.println("your age has been updated!");
-        System.out.println("all information has been updated!");
+            System.out.println("what is your age?");
+            String stringAge = input.next();
+            int age = Integer.parseInt(stringAge);
+            user.setAge(age);
+            System.out.println("your age has been updated!");
+            System.out.println("all information has been updated!");
         }
 
     }
 
-    // MODIFIES: this
-    // EFFECTS: add food to a specified meal and to the over food collection
-    public void addFoodToMeal() {
+    // MODIFIES: food
+    // EFFECTS: make a new food, add nutrition info, and add it into a meal and the
+    // food collection
+    public void processNewFood() {
         Food food = null;
         System.out.println("what is the name of this food?");
         String foodName = input.next();
+        System.out.println("how much did you eat (in g)?");
+        String stringMass = input.next();
+        double mass = Double.parseDouble(stringMass);
+
         System.out.println("this food is a kind of:");
         System.out.println("v: vegetable");
         System.out.println("f: fruit");
@@ -96,18 +101,49 @@ public class CalorieCalculator {
         System.out.println("wm: white meat");
         String command = input.next();
         if (command == "v") {
-            food = new Food(foodName, "vegetable");
+            food = new Food(foodName, mass, "vegetable");
         } else if (command == "f") {
-            food = new Food(foodName, "fruit");
+            food = new Food(foodName, mass, "fruit");
         } else if (command == "g") {
-            food = new Food(foodName, "grain");
+            food = new Food(foodName, mass, "grain");
         } else if (command == "rm") {
-            food = new Food(foodName, "rm");
+            food = new Food(foodName, mass, "rm");
         } else if (command == "wm") {
-            food = new Food(foodName, "wm");
+            food = new Food(foodName, mass, "wm");
         } else {
             System.out.println("sorry...this kind of food is not supported");
         }
+
+        addNutritionInfo(food);
+        addFoodToMeal(food);
+    }
+
+    // MODIFIES: food
+    // EFFECTS: add nutrition information of food
+    public void addNutritionInfo(Food food) {
+        System.out.println("how much calorie does this food have in kcal/100g?");
+        String stringCalorie = input.next();
+        double calorie = Double.parseDouble(stringCalorie);
+        food.setCalorie(calorie);
+        System.out.println("how much carbohydrate content does this food have in g/100g?");
+        String stringCarbo = input.next();
+        double carbo = Double.parseDouble(stringCarbo);
+        food.setCarbohydrate(carbo);
+        System.out.println("how much protein content does this food have in g/100g?");
+        String stringProtein = input.next();
+        double protein = Double.parseDouble(stringProtein);
+        food.setProtein(protein);
+        System.out.println("how much fat content does this food have in g/100g?");
+        String stringFat = input.next();
+        double fat = Double.parseDouble(stringFat);
+        food.setFat(fat);
+        System.out.println("nutrition information of this food is recorded!");
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add food to a specified meal and to the food collection
+    public void addFoodToMeal(Food food) {
 
         collection.addFood(food);
 
@@ -116,7 +152,7 @@ public class CalorieCalculator {
         System.out.println("l: lunch");
         System.out.println("d: dinner");
         System.out.println("s: snacks");
-        command = input.next();
+        String command = input.next();
         if (command == "b") {
             breakfast.addFood(food);
         } else if (command == "l") {
@@ -141,7 +177,7 @@ public class CalorieCalculator {
     // EFFECTS: print all food added to meals
     public void viewMeals() {
 
-    }  
+    }
 
     // EFFECTS: get a suggestion of food on specified categories
     public void getSuggestion() {
