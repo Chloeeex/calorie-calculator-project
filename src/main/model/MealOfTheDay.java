@@ -69,4 +69,9 @@ public class MealOfTheDay {
     public List<Food> getFoodList() {
         return this.foodList;
     }
+
+    // EFFECTS: return list of names of all food in this meal
+    public List<String> getFoodNameList() {
+        return null;
+    }
 }

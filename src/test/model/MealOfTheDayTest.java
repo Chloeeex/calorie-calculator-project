@@ -57,8 +57,8 @@ public class MealOfTheDayTest {
     public void testRemoveFoodNotIn() {
         breakfast.addFood(food1);
         foodListBefore = breakfast.getFoodList();
-        assertEquals(1, foodListBefore.get(0));
-        assertEquals(food1, foodList.get(0));
+        assertEquals(1, foodListBefore.size());
+        assertEquals(food1, foodListBefore.get(0));
         breakfast.removeFood(food2);
         foodList = breakfast.getFoodList();
         assertEquals(1, foodList.size());
@@ -71,22 +71,24 @@ public class MealOfTheDayTest {
     public void testRemoveFoodByNameAlreadyIn() {
         breakfast.addFood(food1);
         breakfast.addFood(food2);
-        breakfast.removeFoodByName("orange");
+        Boolean success = breakfast.removeFoodByName("orange");
         foodList = breakfast.getFoodList();
         assertEquals(1, foodList.size());
         assertEquals(food1, foodList.get(0));
+        assertTrue(success);
     }
 
     @Test
     public void testRemoveFoodByNameNotIn() {
         breakfast.addFood(food1);
         foodListBefore = breakfast.getFoodList();
-        assertEquals(1, foodListBefore.get(0));
-        assertEquals(food1, foodList.get(0));
-        breakfast.removeFoodByName("orange");
+        assertEquals(1, foodListBefore.size());
+        assertEquals(food1, foodListBefore.get(0));
+        Boolean success = breakfast.removeFoodByName("orange");
         foodList = breakfast.getFoodList();
         assertEquals(1, foodList.size());
         assertEquals(food1, foodList.get(0));
+        assertFalse(success);
     }
 
     @Test
@@ -96,5 +98,16 @@ public class MealOfTheDayTest {
         double totalCalories = breakfast.calculateCalories();
         assertEquals(153, totalCalories);
 
+    }
+
+    @Test
+    public void testGetFoodNameList() {
+        breakfast.addFood(food1);
+        breakfast.addFood(food2);
+        List<String> foodNameList = breakfast.getFoodNameList();
+        foodList = breakfast.getFoodList();
+        assertEquals(foodList.size(), foodNameList.size());
+        assertEquals(food1.getName(), foodNameList.get(0));
+        assertEquals(food2.getName(), foodNameList.get(1));
     }
 }
