@@ -1,27 +1,38 @@
 package model;
 
 // Represent a food with name, mass(g), protein content(g/100g), fat content(g/100g), 
-// carbohydrate content(g/100g), calorie(kcal), and category
+// carbohydrate content(g/100g), calorie(kcal/100g), and category
 public class Food {
-    String name;
-    double mass;
-    double protein;
-    double fat;
-    double carbohydrate;
-    double calorie;
-    String category;
+    private String name;
+    private double mass;
+    private double protein;
+    private double fat;
+    private double carbohydrate;
+    private double calorie;
+    private String category;
 
-    // EFFECTS: create a new food with a name, mass, and calorie
-    // with protein content, fat content, carbohydrate content, and
-    // category being empty
-    public Food(String name, double mass, double calorie) {
+    // EFFECTS: create a new food with a name, mass, and category
+    // with protein content, fat content, carbohydrate content, calorie
+    // being empty
+    public Food(String name, double mass, String category) {
         this.name = name;
         this.mass = mass;
         this.protein = 0;
         this.fat = 0;
         this.carbohydrate = 0;
-        this.calorie = calorie;
-        this.category = null;
+        this.calorie = 0;
+        this.category = category;
+    }
+
+    // EFFECTS: create a new food with a name and category for test purpose
+    public Food(String name, String category) {
+        this.name = name;
+        this.mass = 0;
+        this.protein = 0;
+        this.fat = 0;
+        this.carbohydrate = 0;
+        this.calorie = 0;
+        this.category = category;
     }
 
     // MODIFIES: this
@@ -47,10 +58,16 @@ public class Food {
 
 
     // MODIFIES: this
-    // EFFECTS: classify this food into a category
+    // EFFECTS: classify this food into category
     public void setCategory(String category) {
         this.category = category;
 
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add calorie of this food in kcal/100g
+    public void setCalorie(double calorie) {
+        this.calorie = calorie;
     }
 
     // getters

@@ -7,11 +7,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class FoodTest {
     Food food1;
-    Food food2;
 
     @BeforeEach
     public void setUp() {
-        food1 = new Food("tomato", 100, 15);
+        food1 = new Food("tomato", 100, "vegetable");
 
     }
 
@@ -22,8 +21,8 @@ public class FoodTest {
         assertEquals(0, food1.getProtein());
         assertEquals(0, food1.getFat());
         assertEquals(0, food1.getCarbohydrate());
-        assertEquals(15, food1.getCalorie());
-        assertEquals(null, food1.getCategory());
+        assertEquals(0, food1.getCalorie());
+        assertEquals("vegetable", food1.getCategory());
         
     }
 
@@ -32,10 +31,11 @@ public class FoodTest {
         food1.setProtein(0.9);
         food1.setFat(0.2);
         food1.setCarbohydrate(3.3);
-        food1.setCategory("vegetable");
+        food1.setCalorie(15);
         assertEquals(0.9, food1.getProtein());
         assertEquals(0.2, food1.getFat());
         assertEquals(3.3, food1.getCarbohydrate());
+        assertEquals(15, food1.getCalorie());
         assertEquals("vegetable", food1.getCategory());
 
     }

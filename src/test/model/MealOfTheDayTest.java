@@ -2,7 +2,7 @@ package model;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,8 +16,10 @@ public class MealOfTheDayTest {
     @BeforeEach
     public void setUp() {
         breakfast = new MealOfTheDay("Breakfast");
-        food1 = new Food("apple", 200, 53);
-        food2 = new Food("orange", 100, 47);
+        food1 = new Food("apple", 200, "fruit");
+        food2 = new Food("orange", 100, "fruit");
+        food1.setCalorie(53);
+        food2.setCalorie(47);
 
     }
 
