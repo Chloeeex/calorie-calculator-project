@@ -1,16 +1,37 @@
 package ui;
 
+import java.util.Scanner;
+
+import model.FoodCollection;
+import model.MealOfTheDay;
+import model.User;
+
 // Represent the calorie calculator application
 public class CalorieCalculator {
 
+    private User user;
+    private MealOfTheDay breakfast;
+    private MealOfTheDay lunch;
+    private MealOfTheDay dinner;
+    private MealOfTheDay snacks;
+    private FoodCollection collection;
+    private Scanner input;
+
     // EFFECTS: run the calorie callculator application
     public CalorieCalculator() {
-
+        start();
     }
 
     // EFFECTS: process the use input
     public void start() {
+        boolean isRunning = true;
+        String command = null;
 
+        while (isRunning) {
+            displayOptions();
+            command = input.next();
+
+        }
     }
 
     // EFFECTS: display available options
@@ -26,12 +47,37 @@ public class CalorieCalculator {
     // MODIFIES: this
     // EFFECTS: register a new user for this app
     public void register() {
-
+        System.out.println("please provide your name: ");
+        String name = input.next();
+        user = new User(name);
+        System.out.println("you have been registered as a new user!");
     }
 
     // MODIFIES: this
     // EFFECTS: update information about the user
     public void updateUserInfo() {
+        if (user == null) {
+            System.out.println("please register first!");
+        } else {
+        System.out.println("what is your height in cm?");
+        String stringHeight = input.nextLine();
+        double height = Double.parseDouble(stringHeight);
+        user.setHeight(height);
+        System.out.println("your height has been updated!");
+
+        System.out.println("what is your weight in kg?");
+        String stringWeight = input.nextLine();
+        double weight = Double.parseDouble(stringWeight);
+        user.setWeight(weight);
+        System.out.println("your weight has been updated!");
+
+        System.out.println("what is your age?");
+        String stringAge = input.next();
+        int age = Integer.parseInt(stringAge);
+        user.setAge(age);
+        System.out.println("your age has been updated!");
+        System.out.println("all information has been updated!");
+        }
 
     }
 
