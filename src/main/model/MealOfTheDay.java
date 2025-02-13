@@ -72,6 +72,10 @@ public class MealOfTheDay {
 
     // EFFECTS: return list of names of all food in this meal
     public List<String> getFoodNameList() {
-        return null;
+        List<String> foodNameList = new ArrayList<>();
+        for (Food f : foodList) {
+            foodNameList.add(f.getName());
+        }
+        return foodNameList;
     }
 }
