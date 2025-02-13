@@ -27,14 +27,27 @@ public class MealOfTheDay {
     // EFFECTS: remove a food from this meal, if food is 
     // already in this meal, do nothing
     public void removeFood(Food food) {
-
+        if (foodList.contains(food)) {
+            foodList.remove(food);
+        }
     }
 
     // MODIFIES: this
-    // EFFECTS: remove food that has name foodName from this meal, 
-    // if food is not in this meal, do nothing
-    public void removeFoodByName(String foodName) {
-
+    // EFFECTS: remove food that has name foodName from this meal and retun true,
+    // if food is not in this meal, do nothing and return false
+    public Boolean removeFoodByName(String foodName) {
+        Food food = null;
+        for (Food f : foodList) {
+            if (f.getName() == foodName) {
+                food = f;
+            }
+        }
+        if (food != null) {
+        foodList.remove(food);
+        return true;
+        } else {
+            return false;
+        }
     }
 
     // REQUIRES: this is not empty
