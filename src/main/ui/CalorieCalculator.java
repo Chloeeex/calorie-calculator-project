@@ -20,6 +20,7 @@ public class CalorieCalculator {
 
     // EFFECTS: run the calorie callculator application
     public CalorieCalculator() {
+        input = new Scanner(System.in);
         start();
     }
 
@@ -32,17 +33,45 @@ public class CalorieCalculator {
             displayOptions();
             command = input.next();
 
+            if (command.equals("close")) {
+                System.out.println("closing the app...");
+                isRunning = false;
+            } else {
+                processCommand(command);
+            }
+
         }
     }
 
     // EFFECTS: display available options
     public void displayOptions() {
-
+        System.out.println("what would you like to do today?");
+        System.out.println("r: register as a new user");
+        System.out.println("u: update user information");
+        System.out.println("add: add a new food to a meal");
+        System.out.println("remove: remove a food from a meal");
+        System.out.println("view: view all food eaten today");
+        System.out.println("s: suggest a new meal based on types of food selected");
+        System.out.println("close: close the app");
     }
 
     // EFFECTS: process user command
-    public void processCommand() {
-
+    public void processCommand(String command) {
+        if (command.equals("r")) {
+            register();
+        } else if (command.equals("u")) {
+            updateUserInfo();
+        } else if (command.equals("add")) {
+            processNewFood();
+        } else if (command.equals("remove")) {
+            removeFoodFromMeal();
+        } else if (command.equals("view")) {
+            viewMeals();
+        } else if (command.equals("s")) {
+            generateSuggestion();
+        } else {
+            System.out.println("invalid command...");
+        }
     }
 
     // MODIFIES: this
@@ -61,20 +90,17 @@ public class CalorieCalculator {
             System.out.println("please register first!");
         } else {
             System.out.println("what is your height in cm?");
-            String stringHeight = input.nextLine();
-            double height = Double.parseDouble(stringHeight);
+            double height = input.nextDouble();
             user.setHeight(height);
             System.out.println("your height has been updated!");
 
             System.out.println("what is your weight in kg?");
-            String stringWeight = input.nextLine();
-            double weight = Double.parseDouble(stringWeight);
+            double weight = input.nextDouble();
             user.setWeight(weight);
             System.out.println("your weight has been updated!");
 
             System.out.println("what is your age?");
-            String stringAge = input.next();
-            int age = Integer.parseInt(stringAge);
+            int age = input.nextInt();
             user.setAge(age);
             System.out.println("your age has been updated!");
             System.out.println("all information has been updated!");
@@ -90,8 +116,7 @@ public class CalorieCalculator {
         System.out.println("what is the name of this food?");
         String foodName = input.next();
         System.out.println("how much did you eat (in g)?");
-        String stringMass = input.next();
-        double mass = Double.parseDouble(stringMass);
+        double mass = input.nextDouble();
 
         System.out.println("this food is a kind of:");
         System.out.println("v: vegetable");
@@ -100,15 +125,15 @@ public class CalorieCalculator {
         System.out.println("rm: red meat");
         System.out.println("wm: white meat");
         String command = input.next();
-        if (command == "v") {
+        if (command.equals("v")) {
             food = new Food(foodName, mass, "vegetable");
-        } else if (command == "f") {
+        } else if (command.equals("f")) {
             food = new Food(foodName, mass, "fruit");
-        } else if (command == "g") {
+        } else if (command.equals("g")) {
             food = new Food(foodName, mass, "grain");
-        } else if (command == "rm") {
+        } else if (command.equals("rm")) {
             food = new Food(foodName, mass, "rm");
-        } else if (command == "wm") {
+        } else if (command.equals("wm")) {
             food = new Food(foodName, mass, "wm");
         } else {
             System.out.println("sorry...this kind of food is not supported");
@@ -122,20 +147,16 @@ public class CalorieCalculator {
     // EFFECTS: add nutrition information of food
     public void addNutritionInfo(Food food) {
         System.out.println("how much calorie does this food have in kcal/100g?");
-        String stringCalorie = input.next();
-        double calorie = Double.parseDouble(stringCalorie);
+        double calorie = input.nextDouble();
         food.setCalorie(calorie);
         System.out.println("how much carbohydrate content does this food have in g/100g?");
-        String stringCarbo = input.next();
-        double carbo = Double.parseDouble(stringCarbo);
+        double carbo = input.nextDouble();
         food.setCarbohydrate(carbo);
         System.out.println("how much protein content does this food have in g/100g?");
-        String stringProtein = input.next();
-        double protein = Double.parseDouble(stringProtein);
+        double protein = input.nextDouble();
         food.setProtein(protein);
         System.out.println("how much fat content does this food have in g/100g?");
-        String stringFat = input.next();
-        double fat = Double.parseDouble(stringFat);
+        double fat = input.nextDouble();
         food.setFat(fat);
         System.out.println("nutrition information of this food is recorded!");
 
@@ -153,13 +174,13 @@ public class CalorieCalculator {
         System.out.println("d: dinner");
         System.out.println("s: snacks");
         String command = input.next();
-        if (command == "b") {
+        if (command.equals("b")) {
             breakfast.addFood(food);
-        } else if (command == "l") {
+        } else if (command.equals("l")) {
             lunch.addFood(food);
-        } else if (command == "d") {
+        } else if (command.equals("d")) {
             dinner.addFood(food);
-        } else if (command == "s") {
+        } else if (command.equals("s")) {
             snacks.addFood(food);
         } else {
             System.out.println("please specify which meal you want to add this food to");
@@ -178,13 +199,13 @@ public class CalorieCalculator {
         System.out.println("d: dinner");
         System.out.println("s: snacks");
         String command = input.next();
-        if (command == "b") {
+        if (command.equals("b")) {
             meal = breakfast;
-        } else if (command == "l") {
+        } else if (command.equals("l")) {
             meal = lunch;
-        } else if (command == "d") {
+        } else if (command.equals("d")) {
             meal = dinner;
-        } else if (command == "s") {
+        } else if (command.equals("s")) {
             meal = snacks;
         } else {
             System.out.println("please specify which meal you want to remove a food");
