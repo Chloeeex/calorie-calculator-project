@@ -199,7 +199,14 @@ public class CalorieCalculator {
 
     // EFFECTS: print all food added to meals
     public void viewMeals() {
-
+        System.out.println("breakfast: ");
+        System.out.println(breakfast.getFoodNameList());
+        System.out.println("lunch: ");
+        System.out.println(lunch.getFoodNameList());
+        System.out.println("dinner: ");
+        System.out.println(dinner.getFoodNameList());
+        System.out.println("snacks: ");
+        System.out.println(snacks.getFoodNameList());
     }
 
     // EFFECTS: get a suggestion of food on specified categories
