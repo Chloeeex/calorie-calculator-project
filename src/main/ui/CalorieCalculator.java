@@ -209,8 +209,24 @@ public class CalorieCalculator {
         System.out.println(snacks.getFoodNameList());
     }
 
-    // EFFECTS: get a suggestion of food on specified categories
-    public void getSuggestion() {
-
+    // EFFECTS: generate a suggestion of food on specified categories
+    public void generateSuggestion() {
+        System.out.println("how many types of vegetable do you want for this meal?");
+        String vString = input.next();
+        int v = Integer.parseInt(vString);
+        System.out.println("how many types of fruit do you want for this meal?");
+        String fString = input.next();
+        int f = Integer.parseInt(fString);
+        System.out.println("how many types of grain do you want for this meal?");
+        String gString = input.next();
+        int g = Integer.parseInt(gString);
+        System.out.println("how many types of red meat do you want for this meal?");
+        String rmString = input.next();
+        int rm = Integer.parseInt(rmString);
+        System.out.println("how many types of white meat do you want for this meal?");
+        String wmString = input.next();
+        int wm = Integer.parseInt(wmString);
+        System.out.println("generating new combination...");
+        FoodCollection combination = collection.suggestCombination(v, f, g, rm, wm);
     }
 }
