@@ -171,7 +171,30 @@ public class CalorieCalculator {
     // MODIFIES: this
     // EFFECTS: remove food from a specified meal
     public void removeFoodFromMeal() {
-
+        MealOfTheDay meal = null;
+        System.out.println("which meal do you want to remove a food from?");
+        System.out.println("b: breakfast");
+        System.out.println("l: lunch");
+        System.out.println("d: dinner");
+        System.out.println("s: snacks");
+        String command = input.next();
+        if (command == "b") {
+            meal = breakfast;
+        } else if (command == "l") {
+            meal = lunch;
+        } else if (command == "d") {
+            meal = dinner;
+        } else if (command == "s") {
+            meal = snacks;
+        } else {
+            System.out.println("please specify which meal you want to remove a food");
+        }
+        System.out.println("what is the name of food you want to remove?");
+        String foodName = input.next();
+        Boolean success = meal.removeFoodByName(foodName);
+        if (!success) {
+            System.out.println("this food is not in " + meal.getType());
+        }
     }
 
     // EFFECTS: print all food added to meals
