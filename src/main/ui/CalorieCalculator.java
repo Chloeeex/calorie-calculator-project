@@ -2,6 +2,7 @@ package ui;
 
 import java.util.Scanner;
 
+import model.Food;
 import model.FoodCollection;
 import model.MealOfTheDay;
 import model.User;
@@ -84,6 +85,50 @@ public class CalorieCalculator {
     // MODIFIES: this
     // EFFECTS: add food to a specified meal and to the over food collection
     public void addFoodToMeal() {
+        Food food = null;
+        System.out.println("what is the name of this food?");
+        String foodName = input.next();
+        System.out.println("this food is a kind of:");
+        System.out.println("v: vegetable");
+        System.out.println("f: fruit");
+        System.out.println("g: grain");
+        System.out.println("rm: red meat");
+        System.out.println("wm: white meat");
+        String command = input.next();
+        if (command == "v") {
+            food = new Food(foodName, "vegetable");
+        } else if (command == "f") {
+            food = new Food(foodName, "fruit");
+        } else if (command == "g") {
+            food = new Food(foodName, "grain");
+        } else if (command == "rm") {
+            food = new Food(foodName, "rm");
+        } else if (command == "wm") {
+            food = new Food(foodName, "wm");
+        } else {
+            System.out.println("sorry...this kind of food is not supported");
+        }
+
+        collection.addFood(food);
+
+        System.out.println("do you want to add this food into:");
+        System.out.println("b: breakfast");
+        System.out.println("l: lunch");
+        System.out.println("d: dinner");
+        System.out.println("s: snacks");
+        command = input.next();
+        if (command == "b") {
+            breakfast.addFood(food);
+        } else if (command == "l") {
+            lunch.addFood(food);
+        } else if (command == "d") {
+            dinner.addFood(food);
+        } else if (command == "s") {
+            snacks.addFood(food);
+        } else {
+            System.out.println("please specify which meal you want to add this food to");
+        }
+        System.out.println("this food has been added!");
 
     }
 
