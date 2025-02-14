@@ -163,10 +163,10 @@ public class CalorieCalculator {
         }
         System.out.println("new food has been made!");
         return true;
-    } // TODO: change the constructor of Food to exlude category to specify later?
+    } 
 
-    // MODIFIES: food // TODO: modifies this or food?
-    // EFFECTS: add nutrition information of food
+    // MODIFIES: food
+    // EFFECTS: add nutrition information to food
     public void addNutritionInfo(Food food) {
         System.out.println("how much calorie does this food have in kcal/100g?");
         double calorie = input.nextDouble();
@@ -213,8 +213,7 @@ public class CalorieCalculator {
     }
 
     // MODIFIES: this
-    // EFFECTS: remove a food from a specified meal, return true if food is successfully removed, 
-    // return true, otherwise return false
+    // EFFECTS: remove a food from a specified meal
     public void removeFoodFromMeal() {
         MealOfTheDay meal = null;
         System.out.println("which meal do you want to remove a food from?");
@@ -241,8 +240,7 @@ public class CalorieCalculator {
         while (true) {
             System.out.println("what is the name of food you want to remove?");
             String foodName = input.next();
-            Boolean success = meal.removeFoodByName(foodName);
-            if (success) {
+            if (meal.removeFoodByName(foodName)) {
                 System.out.println("this food has been removed from " + meal.getType());
                 break;
             } else {
