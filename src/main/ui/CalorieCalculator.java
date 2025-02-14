@@ -11,6 +11,7 @@ import model.User;
 public class CalorieCalculator {
 
     private User user;
+    private Food food;
     private MealOfTheDay breakfast;
     private MealOfTheDay lunch;
     private MealOfTheDay dinner;
@@ -21,6 +22,11 @@ public class CalorieCalculator {
     // EFFECTS: run the calorie callculator application
     public CalorieCalculator() {
         input = new Scanner(System.in);
+        breakfast = new MealOfTheDay("breakfast");
+        lunch = new MealOfTheDay("lunch");
+        dinner = new MealOfTheDay("dinner");
+        snacks = new MealOfTheDay("snacks");
+        collection = new FoodCollection();
         start();
     }
 
@@ -62,7 +68,7 @@ public class CalorieCalculator {
         } else if (command.equals("u")) {
             updateUserInfo();
         } else if (command.equals("add")) {
-            processNewFood();
+            processFoodAddition();
         } else if (command.equals("remove")) {
             removeFoodFromMeal();
         } else if (command.equals("view")) {
@@ -108,16 +114,32 @@ public class CalorieCalculator {
 
     }
 
-    // MODIFIES: food
+    // MODIFIES: this
     // EFFECTS: make a new food, add nutrition info, and add it into a meal and the
     // food collection
-    public void processNewFood() {
-        Food food = null;
+    public void processFoodAddition() {
+        Boolean successMadeNewFood = makeNewFood();
+        while (!successMadeNewFood) {
+            successMadeNewFood = makeNewFood();
+        }
+
+        addNutritionInfo(food);
+
+        Boolean successAddFood = addFoodToMeal(food);
+        while (!successAddFood) {
+            addFoodToMeal(food);
+            successAddFood = addFoodToMeal(food);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: make a new food in this, return true if the food is successfuly made, 
+    // return false if not
+    public Boolean makeNewFood() {
         System.out.println("what is the name of this food?");
         String foodName = input.next();
         System.out.println("how much did you eat (in g)?");
         double mass = input.nextDouble();
-
         System.out.println("this food is a kind of:");
         System.out.println("v: vegetable");
         System.out.println("f: fruit");
@@ -137,13 +159,13 @@ public class CalorieCalculator {
             food = new Food(foodName, mass, "wm");
         } else {
             System.out.println("sorry...this kind of food is not supported");
+            return false;
         }
+        System.out.println("new food has been made!");
+        return true;
+    } // TODO: change the constructor of Food to exlude category to specify later?
 
-        addNutritionInfo(food);
-        addFoodToMeal(food);
-    }
-
-    // MODIFIES: food
+    // MODIFIES: food // TODO: modifies this or food?
     // EFFECTS: add nutrition information of food
     public void addNutritionInfo(Food food) {
         System.out.println("how much calorie does this food have in kcal/100g?");
@@ -163,16 +185,15 @@ public class CalorieCalculator {
     }
 
     // MODIFIES: this
-    // EFFECTS: add food to a specified meal and to the food collection
-    public void addFoodToMeal(Food food) {
-
-        collection.addFood(food);
-
+    // EFFECTS: add food to a specified meal and to the food collection, return true if the 
+    // food is successfully added, return false if not
+    public Boolean addFoodToMeal(Food food) {
         System.out.println("do you want to add this food into:");
         System.out.println("b: breakfast");
         System.out.println("l: lunch");
         System.out.println("d: dinner");
         System.out.println("s: snacks");
+        collection.addFood(food);
         String command = input.next();
         if (command.equals("b")) {
             breakfast.addFood(food);
@@ -183,14 +204,17 @@ public class CalorieCalculator {
         } else if (command.equals("s")) {
             snacks.addFood(food);
         } else {
-            System.out.println("please specify which meal you want to add this food to");
+            System.out.println("please specify which meal you want to add this food to.");
+            return false;
         }
         System.out.println("this food has been added!");
+        return true;
 
     }
 
     // MODIFIES: this
-    // EFFECTS: remove food from a specified meal
+    // EFFECTS: remove a food from a specified meal, return true if food is successfully removed, 
+    // return true, otherwise return false
     public void removeFoodFromMeal() {
         MealOfTheDay meal = null;
         System.out.println("which meal do you want to remove a food from?");
@@ -199,24 +223,34 @@ public class CalorieCalculator {
         System.out.println("d: dinner");
         System.out.println("s: snacks");
         String command = input.next();
-        if (command.equals("b")) {
-            meal = breakfast;
-        } else if (command.equals("l")) {
-            meal = lunch;
-        } else if (command.equals("d")) {
-            meal = dinner;
-        } else if (command.equals("s")) {
-            meal = snacks;
-        } else {
-            System.out.println("please specify which meal you want to remove a food");
-        }
-        System.out.println("what is the name of food you want to remove?");
-        String foodName = input.next();
-        Boolean success = meal.removeFoodByName(foodName);
-        if (!success) {
-            System.out.println("this food is not in " + meal.getType());
+        Boolean invalidCommand = false;
+        do {
+            if (command.equals("b")) {
+                meal = breakfast;
+            } else if (command.equals("l")) {
+                meal = lunch;
+            } else if (command.equals("d")) {
+                meal = dinner;
+            } else if (command.equals("s")) {
+                meal = snacks;
+            } else {
+                System.out.println("please specify which meal you want to remove a food");
+                invalidCommand = true;
+            }
+        } while (invalidCommand);
+        while (true) {
+            System.out.println("what is the name of food you want to remove?");
+            String foodName = input.next();
+            Boolean success = meal.removeFoodByName(foodName);
+            if (success) {
+                System.out.println("this food has been removed from " + meal.getType());
+                break;
+            } else {
+                System.out.println("this food is not in " + meal.getType());
+            }
         }
     }
+    
 
     // EFFECTS: print all food added to meals
     public void viewMeals() {
@@ -233,20 +267,20 @@ public class CalorieCalculator {
     // EFFECTS: generate a suggestion of food on specified categories
     public void generateSuggestion() {
         System.out.println("how many types of vegetable do you want for this meal?");
-        String vString = input.next();
-        int v = Integer.parseInt(vString);
+        System.out.println("there are currently " + collection.getVegeListSize() + " vegetables available");
+        int v = input.nextInt();
         System.out.println("how many types of fruit do you want for this meal?");
-        String fString = input.next();
-        int f = Integer.parseInt(fString);
+        System.out.println("there are currently " + collection.getFruitListSize() + " fruits available");
+        int f = input.nextInt();
         System.out.println("how many types of grain do you want for this meal?");
-        String gString = input.next();
-        int g = Integer.parseInt(gString);
+        System.out.println("there are currently " + collection.getGrainListSize() + " grain available");
+        int g = input.nextInt();
         System.out.println("how many types of red meat do you want for this meal?");
-        String rmString = input.next();
-        int rm = Integer.parseInt(rmString);
+        System.out.println("there are currently " + collection.getRedMeatListSize() + " red meat available");
+        int rm = input.nextInt();
         System.out.println("how many types of white meat do you want for this meal?");
-        String wmString = input.next();
-        int wm = Integer.parseInt(wmString);
+        System.out.println("there are currently " + collection.getWhiteMeatListSize() + " white meat available");
+        int wm = input.nextInt();
         System.out.println("generating new combination...");
         FoodCollection combination = collection.suggestCombination(v, f, g, rm, wm);
     }
