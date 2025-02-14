@@ -56,14 +56,6 @@ public class Food {
 
     }
 
-
-    // MODIFIES: this
-    // EFFECTS: classify this food into category
-    public void setCategory(String category) {
-        this.category = category;
-
-    }
-
     // MODIFIES: this
     // EFFECTS: add calorie of this food in kcal/100g
     public void setCalorie(double calorie) {
