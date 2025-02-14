@@ -8,24 +8,25 @@ public class MealOfTheDay {
     private String type;
     private List<Food> foodList;
 
-    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner, snacks) and 
+    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner,
+    // snacks) and
     // an empty food list
-    public MealOfTheDay(String type) { 
+    public MealOfTheDay(String type) {
         this.type = type;
         foodList = new ArrayList<>();
     }
 
-    // REQUIRES: food is NOT already in this meal
     // MODIFIES: this
-    // EFFECTS: add the food into this meal
+    // EFFECTS: add the food into this meal, 
+    // if food is already in this meal, do nothing
     public void addFood(Food food) {
-        foodList.add(food);
+            foodList.add(food);
 
     }
 
     // MODIFIES: this
-    // EFFECTS: remove a food from this meal, if food is 
-    // already in this meal, do nothing
+    // EFFECTS: remove a food from this meal, if food is
+    // not in this meal, do nothing
     public void removeFood(Food food) {
         if (foodList.contains(food)) {
             foodList.remove(food);
@@ -38,15 +39,16 @@ public class MealOfTheDay {
     public Boolean removeFoodByName(String foodName) {
         Food food = null;
         for (Food f : foodList) {
-            if (f.getName() == foodName) {
+            String fname = f.getName();
+            if (fname.equals(foodName)) {
                 food = f;
             }
         }
-        if (food != null) {
-        foodList.remove(food);
-        return true;
-        } else {
+        if (food == null) {
             return false;
+        } else {
+            foodList.remove(food);
+            return true;
         }
     }
 
@@ -58,7 +60,7 @@ public class MealOfTheDay {
             double massIn100g = f.getMass() / 100;
             totalCalories += f.getCalorie() * massIn100g;
         }
-        return totalCalories; 
+        return totalCalories;
     }
 
     // getters

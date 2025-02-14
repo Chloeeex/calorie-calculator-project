@@ -33,12 +33,21 @@ public class MealOfTheDayTest {
     }
 
     @Test
-    public void testAddFood() {
+    public void testAddFoodNotIn() {
         breakfast.addFood(food1);
         foodList = breakfast.getFoodList();
         assertEquals(1, foodList.size());
         assertEquals(food1, foodList.get(0));
 
+    }
+
+    @Test
+    public void testAddFoodAlreadyIn() {
+        breakfast.addFood(food2);
+        breakfast.addFood(food2);
+        foodList = breakfast.getFoodList();
+        assertEquals(1, foodList.size());
+        assertEquals(food2, foodList.get(0));
     }
 
     @Test
