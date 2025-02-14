@@ -154,7 +154,7 @@ public class FoodCollection {
     }
 
     public int getVegeListSize() {
-        return 0;
+        return vegeList.size();
     }
 
     public List<Food> getFruitList() {
@@ -162,7 +162,7 @@ public class FoodCollection {
     }
 
     public int getFruitListSize() {
-        return 0;
+        return fruitList.size();
     }
 
     public List<Food> getGrainList() {
@@ -170,7 +170,7 @@ public class FoodCollection {
     }
 
     public int getGrainListSize() {
-        return 0;
+        return grainList.size();
     }
 
     public List<Food> getRedMeatList() {
@@ -178,7 +178,7 @@ public class FoodCollection {
     }
 
     public int getRedMeatListSize() {
-        return 0;
+        return redMeatList.size();
     }
 
     public List<Food> getWhiteMeatList() {
@@ -186,7 +186,7 @@ public class FoodCollection {
     }
 
     public int getWhiteMeatListSize() {
-        return 0;
+        return whiteMeatList.size();
     }
 
 }
