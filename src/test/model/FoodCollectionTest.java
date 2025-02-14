@@ -69,9 +69,29 @@ public class FoodCollectionTest {
     public void testAddFoodAlreadyIn() {
         collection.addFood(apple);
         collection.addFood(apple);
+        collection.addFood(pepper);
+        collection.addFood(pepper);
+        collection.addFood(rice);
+        collection.addFood(rice);
+        collection.addFood(beef);
+        collection.addFood(beef);
+        collection.addFood(fish);
+        collection.addFood(fish);
         List<Food> fruitList = collection.getFruitList();
+        List<Food> vegeList = collection.getVegeList();
+        List<Food> grainList = collection.getGrainList();
+        List<Food> redMeatList = collection.getRedMeatList();
+        List<Food> whiteMeatList = collection.getWhiteMeatList();
         assertEquals(1, fruitList.size());
+        assertEquals(1, vegeList.size());
+        assertEquals(1, grainList.size());
+        assertEquals(1, redMeatList.size());
+        assertEquals(1, whiteMeatList.size());
         assertEquals(apple, fruitList.get(0));
+        assertEquals(pepper, vegeList.get(0));
+        assertEquals(rice, grainList.get(0));
+        assertEquals(beef, redMeatList.get(0));
+        assertEquals(fish, whiteMeatList.get(0));
     }
 
     @Test
@@ -107,6 +127,21 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void testSuggestVegeChooseZero() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> vegeSuggestion = collection.suggestVege(0);
+        assertTrue(vegeSuggestion.isEmpty());
+    }
+
+    @Test
     public void testSuggestFruit() {
         collection.addFood(apple);
         collection.addFood(banana);
@@ -121,6 +156,21 @@ public class FoodCollectionTest {
         assertEquals(1, fruitSuggestion.size());
         Food fruit = fruitSuggestion.get(0);
         assertEquals("fruit", fruit.getCategory());
+    }
+
+    @Test
+    public void testSuggestFruitChooseZero() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> fruitSuggestion = collection.suggestFruit(0);
+        assertTrue(fruitSuggestion.isEmpty());
     }
 
     @Test
@@ -141,6 +191,21 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void testSuggestGrainChooseZero() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> grainSuggestion = collection.suggestGrain(0);
+        assertTrue(grainSuggestion.isEmpty());
+    }
+
+    @Test
     public void voidtestSuggestRedMeat() {
         collection.addFood(apple);
         collection.addFood(banana);
@@ -158,6 +223,21 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void voidtestSuggestRedMeatChooseZero() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> redMeatSuggestion = collection.suggestRedMeat(0);
+        assertTrue(redMeatSuggestion.isEmpty());
+    }
+
+    @Test
     public void voidtestSuggestWhiteMeat() {
         collection.addFood(apple);
         collection.addFood(banana);
@@ -172,6 +252,21 @@ public class FoodCollectionTest {
         assertEquals(1, whiteMeatSuggestion.size());
         Food whiteMeat = whiteMeatSuggestion.get(0);
         assertEquals("whiteMeat", whiteMeat.getCategory());
+    }
+
+    @Test
+    public void voidtestSuggestWhiteMeatChooseZero() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        List<Food> whiteMeatSuggestion = collection.suggestWhiteMeat(0);
+        assertTrue(whiteMeatSuggestion.isEmpty());
     }
 
     @Test
