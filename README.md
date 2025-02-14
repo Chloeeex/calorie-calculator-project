@@ -16,4 +16,4 @@ Another feature of this application is that it recommends a combination of ingre
 - As a user, I want to be able to remove a food from my meal of the day
 - As a user, I want to be able to change information about a food in my meal of the day
 - As a user, I want to be able to view the list of all food consumed a day
-- As a user, I want to be able to select type of ingredients that I want to get a suggested combination on
+- As a user, I want to be able to specify number of types of ingredients that I want to get a suggested combination on
