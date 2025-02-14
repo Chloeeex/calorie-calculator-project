@@ -185,7 +185,7 @@ public class FoodCollectionTest {
         collection.addFood(chicken);
         collection.addFood(rice);
         collection.addFood(bread);
-        FoodCollection combo = collection.suggesCombination(2, 0, 1, 0, 1);
+        FoodCollection combo = collection.suggestCombination(2, 0, 1, 0, 1);
         List<Food> vegeList = combo.getVegeList();
         List<Food> fruitList = combo.getFruitList();
         List<Food> grainList = combo.getGrainList();
@@ -209,7 +209,7 @@ public class FoodCollectionTest {
         collection.addFood(chicken);
         collection.addFood(rice);
         collection.addFood(bread);
-        FoodCollection combo = collection.suggesCombination(1, 1, 1, 1, 1);
+        FoodCollection combo = collection.suggestCombination(1, 1, 1, 1, 1);
         List<Food> vegeList = combo.getVegeList();
         List<Food> fruitList = combo.getFruitList();
         List<Food> grainList = combo.getGrainList();
@@ -220,5 +220,23 @@ public class FoodCollectionTest {
         assertEquals(1, grainList.size());
         assertEquals(1, redMeatList.size());
         assertEquals(1, whiteMeatList.size());
+    }
+
+    @Test
+    public void testGetListsSizes() {
+        collection.addFood(apple);
+        collection.addFood(banana);
+        collection.addFood(pepper);
+        collection.addFood(cucumber);
+        collection.addFood(beef);
+        collection.addFood(lamb);
+        collection.addFood(chicken);
+        collection.addFood(rice);
+        collection.addFood(bread);
+        assertEquals(2, collection.getVegeListSize());
+        assertEquals(2, collection.getFruitListSize());
+        assertEquals(2, collection.getRedMeatListSize());
+        assertEquals(1, collection.getWhiteMeatListSize());
+        assertEquals(2, collection.getGrainListSize());
     }
 }

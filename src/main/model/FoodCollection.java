@@ -76,7 +76,7 @@ public class FoodCollection {
     }
 
     // REQUIRES: n <= number of fruits in this food collection
-    // EFFECTS: suggest random n kinds of starch from this food collection
+    // EFFECTS: suggest random n kinds of fruit from this food collection
     public List<Food> suggestFruit(int n) {
         List<Food> fruitSuggestion = new ArrayList<>();
         Collections.shuffle(fruitList);
@@ -133,7 +133,7 @@ public class FoodCollection {
 
     // EFFECTS: suggest a combinition with v vegetables, f fruits, g grain,
     // rm red meat, wm white meat, from this food collection
-    public FoodCollection suggesCombination(int v, int f, int g, int rm, int wm) {
+    public FoodCollection suggestCombination(int v, int f, int g, int rm, int wm) {
         FoodCollection combo = new FoodCollection();
         List<Food> vegeSuggestion = this.suggestVege(v);
         List<Food> fruitSuggestion = this.suggestFruit(f);
@@ -153,20 +153,40 @@ public class FoodCollection {
         return vegeList;
     }
 
+    public int getVegeListSize() {
+        return 0;
+    }
+
     public List<Food> getFruitList() {
         return fruitList;
+    }
+
+    public int getFruitListSize() {
+        return 0;
     }
 
     public List<Food> getGrainList() {
         return grainList;
     }
 
+    public int getGrainListSize() {
+        return 0;
+    }
+
     public List<Food> getRedMeatList() {
         return redMeatList;
     }
 
+    public int getRedMeatListSize() {
+        return 0;
+    }
+
     public List<Food> getWhiteMeatList() {
         return whiteMeatList;
+    }
+
+    public int getWhiteMeatListSize() {
+        return 0;
     }
 
 }
