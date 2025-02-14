@@ -20,7 +20,9 @@ public class MealOfTheDay {
     // EFFECTS: add the food into this meal, 
     // if food is already in this meal, do nothing
     public void addFood(Food food) {
-            foodList.add(food);
+            if (!foodList.contains(food)) {
+                foodList.add(food);
+            }
 
     }
 
