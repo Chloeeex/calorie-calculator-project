@@ -127,7 +127,6 @@ public class CalorieCalculator {
 
         Boolean successAddFood = addFoodToMeal(food);
         while (!successAddFood) {
-            addFoodToMeal(food);
             successAddFood = addFoodToMeal(food);
         }
     }
@@ -141,11 +140,7 @@ public class CalorieCalculator {
         System.out.println("how much did you eat (in g)?");
         double mass = input.nextDouble();
         System.out.println("this food is a kind of:");
-        System.out.println("v: vegetable");
-        System.out.println("f: fruit");
-        System.out.println("g: grain");
-        System.out.println("rm: red meat");
-        System.out.println("wm: white meat");
+        displayFoodCategories();
         String command = input.next();
         if (command.equals("v")) {
             food = new Food(foodName, mass, "vegetable");
@@ -164,6 +159,7 @@ public class CalorieCalculator {
         System.out.println("new food has been made!");
         return true;
     } 
+
 
     // MODIFIES: food
     // EFFECTS: add nutrition information to food
@@ -189,10 +185,7 @@ public class CalorieCalculator {
     // food is successfully added, return false if not
     public Boolean addFoodToMeal(Food food) {
         System.out.println("do you want to add this food into:");
-        System.out.println("b: breakfast");
-        System.out.println("l: lunch");
-        System.out.println("d: dinner");
-        System.out.println("s: snacks");
+        displayMeals();
         collection.addFood(food);
         String command = input.next();
         if (command.equals("b")) {
@@ -215,41 +208,42 @@ public class CalorieCalculator {
     // MODIFIES: this
     // EFFECTS: remove a food from a specified meal
     public void removeFoodFromMeal() {
-        MealOfTheDay meal = null;
-        System.out.println("which meal do you want to remove a food from?");
-        System.out.println("b: breakfast");
-        System.out.println("l: lunch");
-        System.out.println("d: dinner");
-        System.out.println("s: snacks");
-        String command = input.next();
-        Boolean invalidCommand = false;
-        do {
-            if (command.equals("b")) {
-                meal = breakfast;
-            } else if (command.equals("l")) {
-                meal = lunch;
-            } else if (command.equals("d")) {
-                meal = dinner;
-            } else if (command.equals("s")) {
-                meal = snacks;
-            } else {
-                System.out.println("please specify which meal you want to remove a food");
-                invalidCommand = true;
-            }
-        } while (invalidCommand);
-        while (true) {
-            System.out.println("what is the name of food you want to remove?");
-            String foodName = input.next();
-            if (meal.removeFoodByName(foodName)) {
-                System.out.println("this food has been removed from " + meal.getType());
-                break;
-            } else {
-                System.out.println("this food is not in " + meal.getType());
-            }
+        MealOfTheDay meal = specifyMealToRemoveFood();
+        System.out.println("what is the name of food you want to remove?");
+        String foodName = input.next();
+        if (meal.removeFoodByName(foodName)) {
+            System.out.println("this food has been removed from " + meal.getType());
+        } else {
+            System.out.println("this food is not in " + meal.getType());
         }
     }
-    
 
+    // EFFECTS: specify a meal to remove a food from
+    public MealOfTheDay specifyMealToRemoveFood() {
+        MealOfTheDay meal = null;
+        System.out.println("which meal do you want to remove a food from?");
+        displayMeals();
+        while (true) {
+            String command = input.next();
+            if (command.equals("b")) {
+                meal = breakfast;
+                break;
+            } else if (command.equals("l")) {
+                meal = lunch;
+                break;
+            } else if (command.equals("d")) {
+                meal = dinner;
+                break;
+            } else if (command.equals("s")) {
+                meal = snacks;
+                break;
+            } else {
+                System.out.println("please specify which meal you want to remove a food");
+            }
+        } 
+        return meal;
+    }
+    
     // EFFECTS: print all food added to meals
     public void viewMeals() {
         System.out.println("breakfast: ");
@@ -281,5 +275,22 @@ public class CalorieCalculator {
         int wm = input.nextInt();
         System.out.println("generating new combination...");
         FoodCollection combination = collection.suggestCombination(v, f, g, rm, wm);
+    }
+
+    // EFFECTS: display categories that could be assigned to a new food
+    public void displayFoodCategories() {
+        System.out.println("v: vegetable");
+        System.out.println("f: fruit"); 
+        System.out.println("g: grain"); 
+        System.out.println("rm: red meat"); 
+        System.out.println("wm: white meat");
+    }
+
+    // EFFECTS: display name of meals that can be selected
+    public void displayMeals() {
+        System.out.println("b: breakfast");
+        System.out.println("l: lunch");
+        System.out.println("d: dinner");
+        System.out.println("s: snacks");
     }
 }
