@@ -19,7 +19,7 @@ public class CalorieCalculator {
     private FoodCollection collection;
     private Scanner input;
 
-    // EFFECTS: run the calorie callculator application
+    // EFFECTS: initialize and run the calorie callculator application
     public CalorieCalculator() {
         input = new Scanner(System.in);
         breakfast = new MealOfTheDay("breakfast");
@@ -132,7 +132,7 @@ public class CalorieCalculator {
     }
 
     // MODIFIES: this
-    // EFFECTS: make a new food in this, return true if the food is successfuly made, 
+    // EFFECTS: make a new food, return true if the food is successfuly made, 
     // return false if not
     public Boolean makeNewFood() {
         System.out.println("what is the name of this food?");
@@ -161,7 +161,7 @@ public class CalorieCalculator {
     } 
 
 
-    // MODIFIES: food
+    // MODIFIES: this
     // EFFECTS: add nutrition information to food
     public void addNutritionInfo(Food food) {
         System.out.println("how much calorie does this food have in kcal/100g?");
@@ -185,7 +185,7 @@ public class CalorieCalculator {
     // food is successfully added, return false if not
     public Boolean addFoodToMeal(Food food) {
         System.out.println("do you want to add this food into:");
-        displayMeals();
+        displayMealOptions();
         collection.addFood(food);
         String command = input.next();
         if (command.equals("b")) {
@@ -209,6 +209,11 @@ public class CalorieCalculator {
     // EFFECTS: remove a food from a specified meal
     public void removeFoodFromMeal() {
         MealOfTheDay meal = specifyMealToRemoveFood();
+        if (meal.isMealEmpty()) {
+            System.out.println("there is no food can be removed from " + meal.getType());
+            return;
+        }
+
         System.out.println("what is the name of food you want to remove?");
         String foodName = input.next();
         if (meal.removeFoodByName(foodName)) {
@@ -222,7 +227,7 @@ public class CalorieCalculator {
     public MealOfTheDay specifyMealToRemoveFood() {
         MealOfTheDay meal = null;
         System.out.println("which meal do you want to remove a food from?");
-        displayMeals();
+        displayMealOptions();
         while (true) {
             String command = input.next();
             if (command.equals("b")) {
@@ -256,7 +261,9 @@ public class CalorieCalculator {
         System.out.println(snacks.getFoodNameList());
     }
 
-    // EFFECTS: generate a suggestion of food on specified categories
+    // REQUIRES: the number of food wanted in each category 
+    // can not exceed the number of currently available food
+    // EFFECTS: generate a combination of food given number of food wanted in each cateory
     public void generateSuggestion() {
         System.out.println("how many types of vegetable do you want for this meal?");
         System.out.println("there are currently " + collection.getVegeListSize() + " vegetables available");
@@ -287,7 +294,7 @@ public class CalorieCalculator {
     }
 
     // EFFECTS: display name of meals that can be selected
-    public void displayMeals() {
+    public void displayMealOptions() {
         System.out.println("b: breakfast");
         System.out.println("l: lunch");
         System.out.println("d: dinner");
