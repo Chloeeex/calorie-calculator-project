@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Represent a collection of food
+// Represent a collection of food, with each food being in specific category
 public class FoodCollection {
     List<Food> vegeList;
     List<Food> fruitList;
@@ -13,8 +13,7 @@ public class FoodCollection {
     List<Food> whiteMeatList;
 
     // EFFECTS: create a new food collection, with empty list of vegetable, fruit,
-    // grain,
-    // red meat, and white meat
+    // grain, red meat, and white meat
     public FoodCollection() {
         vegeList = new ArrayList<>();
         fruitList = new ArrayList<>();
@@ -25,7 +24,7 @@ public class FoodCollection {
 
     // MODIFIES: this
     // EFFECTS: add food into the food collection, corresponding to the food's
-    // category
+    // category,
     // if food is already in collection, do nothing
     public void addFood(Food food) {
         String category = food.getCategory();
@@ -89,7 +88,7 @@ public class FoodCollection {
         return fruitSuggestion;
     }
 
-    // REQUIRES: n <= number of starch in this food collection
+    // REQUIRES: n <= number of grain in this food collection
     // EFFECTS: suggest random n kinds of grain from this food collection
     public List<Food> suggestGrain(int n) {
         List<Food> grainSuggestion = new ArrayList<>();
@@ -131,6 +130,8 @@ public class FoodCollection {
         return whiteMeatSuggestion;
     }
 
+    // REQUIRES: v, f, g, rm, wm <= number of vegetables, fruits, grain, red meat, white meat
+    // in this food collection
     // EFFECTS: suggest a combinition with v vegetables, f fruits, g grain,
     // rm red meat, wm white meat, from this food collection
     public FoodCollection suggestCombination(int v, int f, int g, int rm, int wm) {
