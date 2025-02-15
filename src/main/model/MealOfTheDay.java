@@ -56,7 +56,7 @@ public class MealOfTheDay {
 
     // EFFECTS: return true if this meal has no food in it
     public Boolean isMealEmpty() {
-        return false;
+        return foodList.isEmpty();
     }
 
     // REQUIRES: this is not empty
