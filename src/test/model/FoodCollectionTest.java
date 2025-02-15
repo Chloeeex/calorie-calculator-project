@@ -95,6 +95,44 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void testAddFoodSameName() {
+        Food apple2 = new Food("apple", 10, "fruit");
+        collection.addFood(apple);
+        collection.addFood(apple2);
+        List<Food> fruitList = collection.getFruitList();
+        assertEquals(1, fruitList.size());
+        assertEquals(apple, fruitList.get(0));
+
+        Food cucumber2 = new Food("cucumber", 10, "vegetable");
+        collection.addFood(cucumber);
+        collection.addFood(cucumber2);
+        List<Food> vegeList = collection.getVegeList();
+        assertEquals(1, vegeList.size());
+        assertEquals(cucumber, vegeList.get(0));
+
+        Food rice2 = new Food("rice", 10, "grain");
+        collection.addFood(rice);
+        collection.addFood(rice2);
+        List<Food> grainList = collection.getGrainList();
+        assertEquals(1, grainList.size());
+        assertEquals(rice, grainList.get(0));
+
+        Food lamb2 = new Food("lamb", 10, "redMeat");
+        collection.addFood(lamb);
+        collection.addFood(lamb2);
+        List<Food> redMeatList = collection.getRedMeatList();
+        assertEquals(1, redMeatList.size());
+        assertEquals(lamb, redMeatList.get(0));
+
+        Food fish2 = new Food("fish", 10, "whiteMeat");
+        collection.addFood(fish);
+        collection.addFood(fish2);
+        List<Food> whiteMeatList = collection.getWhiteMeatList();
+        assertEquals(1, whiteMeatList.size());
+        assertEquals(fish, whiteMeatList.get(0));
+    }
+
+    @Test
     public void testAddFoodList() {
         List<Food> testList = new ArrayList<>();
         testList.add(apple);
@@ -106,6 +144,7 @@ public class FoodCollectionTest {
         assertEquals(1, vegeList.size());
         assertEquals(apple, fruitList.get(0));
         assertEquals(cucumber, vegeList.get(0));
+        
     }
 
   

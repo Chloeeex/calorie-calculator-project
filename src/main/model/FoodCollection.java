@@ -25,7 +25,7 @@ public class FoodCollection {
     // MODIFIES: this
     // EFFECTS: add food into the food collection, corresponding to the food's
     // category,
-    // if food is already in collection, do nothing
+    // if food with same name is already in collection, do nothing
     public void addFood(Food food) {
         String category = food.getCategory();
         if (category.equals("vegetable")) {
