@@ -6,11 +6,11 @@ import java.util.List;
 
 // Represent a collection of food, with each food being in specific category
 public class FoodCollection {
-    List<Food> vegeList;
-    List<Food> fruitList;
-    List<Food> grainList;
-    List<Food> redMeatList;
-    List<Food> whiteMeatList;
+    private List<Food> vegeList;
+    private List<Food> fruitList;
+    private List<Food> grainList;
+    private List<Food> redMeatList;
+    private List<Food> whiteMeatList;
 
     // EFFECTS: create a new food collection, with empty list of vegetable, fruit,
     // grain, red meat, and white meat
