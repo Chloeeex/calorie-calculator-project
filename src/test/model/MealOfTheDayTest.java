@@ -59,7 +59,6 @@ public class MealOfTheDayTest {
         assertEquals(1, foodList.size());
         assertEquals(food2, foodList.get(0));
 
-
     }
 
     @Test
@@ -119,6 +118,12 @@ public class MealOfTheDayTest {
         double totalCalories = breakfast.calculateCalories();
         assertEquals(153, totalCalories);
 
+    }
+
+    @Test
+    public void testCalculateCaloriesNoFoodInMeal() {
+        double totalCalories = breakfast.calculateCalories();
+        assertEquals(0, totalCalories);
     }
 
     @Test

@@ -8,8 +8,7 @@ public class MealOfTheDay {
     private String type;
     private List<Food> foodList;
 
-    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner,
-    // snacks) and
+    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner, snacks) and
     // an empty food list
     public MealOfTheDay(String type) {
         this.type = type;
@@ -59,7 +58,6 @@ public class MealOfTheDay {
         return foodList.isEmpty();
     }
 
-    // REQUIRES: this is not empty
     // EFFECTS: calculate total calories intake of this meal (in kcal)
     public double calculateCalories() {
         double totalCalories = 0;
