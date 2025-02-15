@@ -154,6 +154,30 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void testAddFoodName() {
+        collection.addFoodName(apple);
+        collection.addFoodName(rice);
+        collection.addFoodName(pepper);
+        collection.addFoodName(chicken);
+        collection.addFoodName(lamb);
+        List<String> fruitNameList = collection.getFruitNameList();
+        List<String> grainNameList = collection.getGrainNameList();
+        List<String> vegeNameList = collection.getVegeNameList();
+        List<String> redMeatNameList = collection.getRedMeatNameList();
+        List<String> whiteMeatNameList = collection.getWhiteMeatNameList();
+        assertEquals(1, fruitNameList.size());
+        assertEquals(1, grainNameList.size());
+        assertEquals(1, vegeNameList.size());
+        assertEquals(1, redMeatNameList.size());
+        assertEquals(1, whiteMeatNameList.size());
+        assertEquals("apple", fruitNameList.get(0));
+        assertEquals("rice", grainNameList.get(0));
+        assertEquals("pepper", vegeNameList.get(0));
+        assertEquals("chicken", whiteMeatNameList.get(0));
+        assertEquals("lamb", redMeatNameList.get(0));
+    }
+
+    @Test
     public void testAddFoodList() {
         List<Food> testList = new ArrayList<>();
         testList.add(apple);

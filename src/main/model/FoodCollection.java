@@ -67,6 +67,13 @@ public class FoodCollection {
         }
     }
 
+    // REQUIRES: name of food is NOT already in this collection
+    // MODIFIES: this
+    // EFFECTS: add name of food in the list of food names according to food's category
+    public void addFoodName(Food food) {
+
+    }
+
     // REQUIRES: foodList is not empty
     // MODIFIES: this
     // EFFECTS: add a list of food and their names into this food collection
