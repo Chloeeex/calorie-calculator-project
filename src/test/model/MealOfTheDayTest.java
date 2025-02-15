@@ -101,6 +101,18 @@ public class MealOfTheDayTest {
     }
 
     @Test
+    public void testIsMealEmpty() {
+        assertTrue(breakfast.isMealEmpty());
+        foodList = breakfast.getFoodList();
+        assertTrue(foodList.isEmpty());
+
+        breakfast.addFood(food2);
+        assertFalse(breakfast.isMealEmpty());
+        foodList = breakfast.getFoodList();
+        assertFalse(foodList.isEmpty());
+    }
+
+    @Test
     public void testCalculateCalories() {
         breakfast.addFood(food1);
         breakfast.addFood(food2);

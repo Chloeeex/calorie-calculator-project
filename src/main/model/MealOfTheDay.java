@@ -20,9 +20,9 @@ public class MealOfTheDay {
     // EFFECTS: add the food into this meal, 
     // if food is already in this meal, do nothing
     public void addFood(Food food) {
-            if (!foodList.contains(food)) {
-                foodList.add(food);
-            }
+        if (!foodList.contains(food)) {
+            foodList.add(food);
+        }
 
     }
 
@@ -52,6 +52,11 @@ public class MealOfTheDay {
             foodList.remove(food);
             return true;
         }
+    }
+
+    // EFFECTS: return true if this meal has no food in it
+    public Boolean isMealEmpty() {
+        return false;
     }
 
     // REQUIRES: this is not empty
