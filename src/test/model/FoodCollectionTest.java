@@ -58,10 +58,16 @@ public class FoodCollectionTest {
         collection.addFood(cucumber);
         List<Food> vegeList = collection.getVegeList();
         List<Food> fruitList = collection.getFruitList();
+        List<String> vegeNameList = collection.getVegeNameList();
+        List<String> fruitNameList = collection.getFruitNameList();
         assertEquals(1, fruitList.size());
+        assertEquals(1, fruitNameList.size());
         assertEquals(apple, fruitList.get(0));
+        assertEquals("apple", fruitNameList.get(0));
         assertEquals(1, vegeList.size());
+        assertEquals(1, vegeNameList.size());
         assertEquals(cucumber, vegeList.get(0));
+        assertEquals("cucumber", vegeNameList.get(0));
 
     }
 
@@ -100,36 +106,51 @@ public class FoodCollectionTest {
         collection.addFood(apple);
         collection.addFood(apple2);
         List<Food> fruitList = collection.getFruitList();
+        List<String> fruitNameList = collection.getFruitNameList();
         assertEquals(1, fruitList.size());
         assertEquals(apple, fruitList.get(0));
+        assertEquals(1, fruitNameList.size());
+        assertEquals("apple", fruitNameList.get(0));
 
         Food cucumber2 = new Food("cucumber", 10, "vegetable");
         collection.addFood(cucumber);
         collection.addFood(cucumber2);
         List<Food> vegeList = collection.getVegeList();
+        List<String> vegeNameList = collection.getVegeNameList();
         assertEquals(1, vegeList.size());
         assertEquals(cucumber, vegeList.get(0));
+        assertEquals(1, vegeNameList.size());
+        assertEquals("cucumber", vegeNameList.get(0));
 
         Food rice2 = new Food("rice", 10, "grain");
         collection.addFood(rice);
         collection.addFood(rice2);
         List<Food> grainList = collection.getGrainList();
+        List<String> grainNameList = collection.getGrainNameList();
         assertEquals(1, grainList.size());
         assertEquals(rice, grainList.get(0));
+        assertEquals(1, grainNameList.size());
+        assertEquals("rice", grainNameList.get(0));
 
         Food lamb2 = new Food("lamb", 10, "redMeat");
         collection.addFood(lamb);
         collection.addFood(lamb2);
         List<Food> redMeatList = collection.getRedMeatList();
+        List<String> redMeatNameList = collection.getRedMeatNameList();
         assertEquals(1, redMeatList.size());
         assertEquals(lamb, redMeatList.get(0));
+        assertEquals(1, redMeatNameList.size());
+        assertEquals("lamb", redMeatNameList.get(0));
 
         Food fish2 = new Food("fish", 10, "whiteMeat");
         collection.addFood(fish);
         collection.addFood(fish2);
         List<Food> whiteMeatList = collection.getWhiteMeatList();
+        List<String> whiteMeatNameList = collection.getWhiteMeatNameList();
         assertEquals(1, whiteMeatList.size());
         assertEquals(fish, whiteMeatList.get(0));
+        assertEquals(1, whiteMeatNameList.size());
+        assertEquals("fish", whiteMeatNameList.get(0));
     }
 
     @Test
@@ -140,10 +161,16 @@ public class FoodCollectionTest {
         collection.addFoodList(testList);
         List<Food> vegeList = collection.getVegeList();
         List<Food> fruitList = collection.getFruitList();
+        List<String> vegeNameList = collection.getVegeNameList();
+        List<String> fruitNameList = collection.getFruitNameList();
         assertEquals(1, fruitList.size());
         assertEquals(1, vegeList.size());
+        assertEquals(1, fruitNameList.size());
+        assertEquals(1, vegeNameList.size());
         assertEquals(apple, fruitList.get(0));
         assertEquals(cucumber, vegeList.get(0));
+        assertEquals("apple", fruitNameList.get(0));
+        assertEquals("cucumber", vegeNameList.get(0));
         
     }
 
