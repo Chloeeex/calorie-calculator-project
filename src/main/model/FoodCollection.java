@@ -11,49 +11,65 @@ public class FoodCollection {
     private List<Food> grainList;
     private List<Food> redMeatList;
     private List<Food> whiteMeatList;
+    private List<String> vegeNameList;
+    private List<String> fruitNameList;
+    private List<String> grainNameList;
+    private List<String> redMeatNameList;
+    private List<String> whiteMeatNameList;
 
     // EFFECTS: create a new food collection, with empty list of vegetable, fruit,
-    // grain, red meat, and white meat
+    // grain, red meat, white meat, and empty list of names of food in each category
     public FoodCollection() {
         vegeList = new ArrayList<>();
         fruitList = new ArrayList<>();
         grainList = new ArrayList<>();
         redMeatList = new ArrayList<>();
         whiteMeatList = new ArrayList<>();
+        vegeNameList = new ArrayList<>();
+        fruitNameList = new ArrayList<>();
+        grainNameList = new ArrayList<>();
+        redMeatNameList = new ArrayList<>();
+        whiteMeatNameList = new ArrayList<>();
     }
 
     // MODIFIES: this
-    // EFFECTS: add food into the food collection, corresponding to the food's
+    // EFFECTS: add food and its name into the food collection, corresponding to the food's
     // category,
     // if food with same name is already in collection, do nothing
     public void addFood(Food food) {
         String category = food.getCategory();
+        String foodName = food.getName();
         if (category.equals("vegetable")) {
-            if (!vegeList.contains(food)) {
+            if (!vegeList.contains(food) && !vegeNameList.contains(foodName)) {
                 vegeList.add(food);
+                vegeNameList.add(foodName);
             }
         } else if (category.equals("fruit")) {
-            if (!fruitList.contains(food)) {
+            if (!fruitList.contains(food) && !fruitNameList.contains(foodName)) {
                 fruitList.add(food);
+                fruitNameList.add(foodName);
             }
         } else if (category.equals("grain")) {
-            if (!grainList.contains(food)) {
+            if (!grainList.contains(food) && !grainNameList.contains(foodName)) {
                 grainList.add(food);
+                grainNameList.add(foodName);
             }
         } else if (category.equals("redMeat")) {
-            if (!redMeatList.contains(food)) {
+            if (!redMeatList.contains(food) && !redMeatNameList.contains(foodName)) {
                 redMeatList.add(food);
+                redMeatNameList.add(foodName);
             }
         } else {
-            if (!whiteMeatList.contains(food)) {
+            if (!whiteMeatList.contains(food) && !whiteMeatNameList.contains(foodName)) {
                 whiteMeatList.add(food);
+                whiteMeatNameList.add(foodName);
             }
         }
     }
 
     // REQUIRES: foodList is not empty
     // MODIFIES: this
-    // EFFECTS: add a list of food into this food collection
+    // EFFECTS: add a list of food and their names into this food collection
     public void addFoodList(List<Food> foodList) {
         for (Food f : foodList) {
             this.addFood(f);
@@ -188,6 +204,26 @@ public class FoodCollection {
 
     public int getWhiteMeatListSize() {
         return whiteMeatList.size();
+    }
+
+    public List<String> getVegeNameList() {
+        return vegeNameList;
+    }
+
+    public List<String> getFruitNameList() {
+        return fruitNameList;
+    }
+
+    public List<String> getGrainNameList() {
+        return grainNameList;
+    }
+
+    public List<String> getRedMeatNameList() {
+        return redMeatNameList;
+    }
+
+    public List<String> getWhiteMeatNameList() {
+        return whiteMeatNameList;
     }
 
 }
