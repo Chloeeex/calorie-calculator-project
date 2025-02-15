@@ -1,10 +1,9 @@
 package model;
 
-// Represent a user with name, id, weight(kg), height(cm), and age
+// Represent a user with name, weight(kg), height(cm), and age
 public class User {
 
     private String name;
-    private int id;
     private double weight;
     private double height;
     private int age;
