@@ -67,10 +67,10 @@ public class FoodCollection {
         }
     }
 
-    // REQUIRES: name of food is NOT already in this collection
-    // MODIFIES: this
-    // EFFECTS: add name of food in the list of food names according to food's category
-    public void addFoodName(Food food) {
+    // MODIFIES: foodList, foodNameList
+    // EFFECTS: add food into foodList and name of food into foodNameList, if already in foodList
+    // and foodNameList, do nothing
+    public void addFoodToLists(Food food, List<Food> foodList, List<String> foodNameList) {
 
     }
 
