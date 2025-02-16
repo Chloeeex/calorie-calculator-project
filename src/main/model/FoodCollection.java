@@ -38,32 +38,16 @@ public class FoodCollection {
     // if food with same name is already in collection, do nothing
     public void addFood(Food food) {
         String category = food.getCategory();
-        String foodName = food.getName();
         if (category.equals("vegetable")) {
-            if (!vegeList.contains(food) && !vegeNameList.contains(foodName)) {
-                vegeList.add(food);
-                vegeNameList.add(foodName);
-            }
+            addFoodToLists(food, vegeList, vegeNameList);
         } else if (category.equals("fruit")) {
-            if (!fruitList.contains(food) && !fruitNameList.contains(foodName)) {
-                fruitList.add(food);
-                fruitNameList.add(foodName);
-            }
+            addFoodToLists(food, fruitList, fruitNameList);
         } else if (category.equals("grain")) {
-            if (!grainList.contains(food) && !grainNameList.contains(foodName)) {
-                grainList.add(food);
-                grainNameList.add(foodName);
-            }
+            addFoodToLists(food, grainList, grainNameList);
         } else if (category.equals("redMeat")) {
-            if (!redMeatList.contains(food) && !redMeatNameList.contains(foodName)) {
-                redMeatList.add(food);
-                redMeatNameList.add(foodName);
-            }
+            addFoodToLists(food, redMeatList, redMeatNameList);
         } else {
-            if (!whiteMeatList.contains(food) && !whiteMeatNameList.contains(foodName)) {
-                whiteMeatList.add(food);
-                whiteMeatNameList.add(foodName);
-            }
+            addFoodToLists(food, whiteMeatList, whiteMeatNameList);
         }
     }
 
@@ -71,7 +55,11 @@ public class FoodCollection {
     // EFFECTS: add food into foodList and name of food into foodNameList, if already in foodList
     // and foodNameList, do nothing
     public void addFoodToLists(Food food, List<Food> foodList, List<String> foodNameList) {
-
+        String foodName = food.getName();
+        if (!foodList.contains(food) && !foodNameList.contains(foodName)) {
+            foodList.add(food);
+            foodNameList.add(foodName);
+        }
     }
 
     // REQUIRES: foodList is not empty
