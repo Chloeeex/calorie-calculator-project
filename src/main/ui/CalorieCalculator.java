@@ -149,9 +149,9 @@ public class CalorieCalculator {
         } else if (command.equals("g")) {
             food = new Food(foodName, mass, "grain");
         } else if (command.equals("rm")) {
-            food = new Food(foodName, mass, "rm");
+            food = new Food(foodName, mass, "redMeat");
         } else if (command.equals("wm")) {
-            food = new Food(foodName, mass, "wm");
+            food = new Food(foodName, mass, "whiteMeat");
         } else {
             System.out.println("sorry...this kind of food is not supported");
             return false;
