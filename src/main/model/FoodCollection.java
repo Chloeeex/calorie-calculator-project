@@ -4,8 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represent a collection of food, with each food being in specific category
-public class FoodCollection {
+public class FoodCollection implements Writable {
     private List<Food> vegeList;
     private List<Food> fruitList;
     private List<Food> grainList;
@@ -219,6 +224,22 @@ public class FoodCollection {
 
     public List<String> getWhiteMeatNameList() {
         return whiteMeatNameList;
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: return foods in this food collection as a JSON array
+    public JSONArray foodsToJson() {
+        return null;
+    }
+
+    // EFFECTS: return food names in this food collection as a JSON array
+    public JSONArray foodNamesToJson() {
+        return null;
     }
 
 }

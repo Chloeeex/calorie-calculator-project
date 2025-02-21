@@ -1,8 +1,12 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represent a food with name, mass(g), protein content(g/100g), fat content(g/100g), 
 // carbohydrate content(g/100g), calorie(kcal/100g), and category
-public class Food {
+public class Food implements Writable {
     private String name;
     private double mass;
     private double protein;
@@ -89,6 +93,11 @@ public class Food {
 
     public String getCategory() {
         return this.category;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
     }
 
 }

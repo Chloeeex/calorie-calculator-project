@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represent a user with name, weight(kg), height(cm), and age
-public class User {
+public class User implements Writable{
 
     private String name;
     private double weight;
@@ -51,6 +55,11 @@ public class User {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null; 
     }
 
 }

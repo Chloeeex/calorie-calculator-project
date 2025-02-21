@@ -3,8 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represent a list of food consumed a meal, with a type (breakfast, lunch, dinner, snacks)
-public class MealOfTheDay {
+public class MealOfTheDay implements Writable {
     private String type;
     private List<Food> foodList;
 
@@ -84,5 +89,15 @@ public class MealOfTheDay {
             foodNameList.add(f.getName());
         }
         return foodNameList;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+ 
+    // EFFECTS: return foods in this meal as a JSON array
+    public JSONArray foodsToJson() {
+        return null;
     }
 }
