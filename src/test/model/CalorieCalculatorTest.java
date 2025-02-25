@@ -86,14 +86,16 @@ public class CalorieCalculatorTest {
     public void testAddFoodTo() {
         tcc.makeNewFood("apple", 100, "fruit");
         food = tcc.getFood();
-        assertTrue(tcc.addFoodTo(food, "breakfast"));
-        assertTrue(tcc.addFoodTo(food, "lunch"));
-        assertTrue(tcc.addFoodTo(food, "dinner"));
-        assertTrue(tcc.addFoodTo(food, "snacks"));
+        tcc.addFoodTo(food, "breakfast");
+        tcc.addFoodTo(food, "lunch");
+        tcc.addFoodTo(food, "dinner");
+        tcc.addFoodTo(food, "snacks");
         breakfast = tcc.getBreakfast();
         lunch = tcc.getLunch();
         dinner = tcc.getDinner();
         snacks = tcc.getSnacks();
+        collection = tcc.getFoodCollection();
+        assertFalse(collection.isFoodCollectionEmpty());
         assertFalse(breakfast.isMealEmpty());
         assertFalse(lunch.isMealEmpty());
         assertFalse(dinner.isMealEmpty());
@@ -108,10 +110,10 @@ public class CalorieCalculatorTest {
         tcc.addFoodTo(food, "lunch");
         tcc.addFoodTo(food, "dinner");
         tcc.addFoodTo(food, "snacks");
-        assertTrue(tcc.removeFoodByNameFrom("apple", "breakfast"));
-        assertTrue(tcc.removeFoodByNameFrom("apple", "lunch"));
-        assertTrue(tcc.removeFoodByNameFrom("apple", "dinner"));
-        assertTrue(tcc.removeFoodByNameFrom("apple", "snacks"));
+        tcc.removeFoodByNameFrom("apple", "breakfast");
+        tcc.removeFoodByNameFrom("apple", "lunch");
+        tcc.removeFoodByNameFrom("apple", "dinner");
+        tcc.removeFoodByNameFrom("apple", "snacks");
         breakfast = tcc.getBreakfast();
         lunch = tcc.getLunch();
         dinner = tcc.getDinner();
@@ -120,6 +122,14 @@ public class CalorieCalculatorTest {
         assertTrue(lunch.isMealEmpty());
         assertTrue(dinner.isMealEmpty());
         assertTrue(snacks.isMealEmpty());
+    }
+
+    @Test
+    public void testGetMeal() {
+        assertEquals(tcc.getBreakfast(), tcc.getMeal("breakfast"));
+        assertEquals(tcc.getLunch(), tcc.getMeal("lunch"));
+        assertEquals(tcc.getDinner(), tcc.getMeal("dinner"));
+        assertEquals(tcc.getSnacks(), tcc.getMeal("snacks"));
     }
 
 }

@@ -58,6 +58,7 @@ public class CalorieCalculator {
     // MODIFIES: this
     // EFFECTS: add food to meal with mealType and the food collection
     public void addFoodTo(Food food, String mealType){
+        foodCollection.addFood(food);
         if (mealType.equals("breakfast")) {
             breakfast.addFood(food);
         } else if (mealType.equals("lunch")) {
@@ -98,6 +99,11 @@ public class CalorieCalculator {
 
     public MealOfTheDay getSnacks() {
         return snacks;
+    }
+
+    // EFFECTS: get meal that has type mealType in this calorie calculator
+    public MealOfTheDay getMeal(String mealType) {
+
     }
 
     public User getUser() {
