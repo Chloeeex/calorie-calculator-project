@@ -204,6 +204,51 @@ public class FoodCollectionTest {
         assertFalse(collection.isFoodCollectionEmpty());
     }
 
+    @Test
+    public void testIsThereNoVege() {
+        assertTrue(collection.isThereNoVege());
+        collection.addFood(apple);
+        assertTrue(collection.isThereNoVege());
+        collection.addFood(pepper);
+        assertFalse(collection.isThereNoVege());
+    }
+
+    @Test
+    public void testIsThereNoFruit() {
+        assertTrue(collection.isThereNoFruit());
+        collection.addFood(lamb);
+        assertTrue(collection.isThereNoFruit());
+        collection.addFood(apple);
+        assertFalse(collection.isThereNoFruit());
+    }
+
+    @Test
+    public void testIsThereNoGrain() {
+        assertTrue(collection.isThereNoGrain());
+        collection.addFood(chicken);
+        assertTrue(collection.isThereNoGrain());
+        collection.addFood(rice);
+        assertFalse(collection.isThereNoGrain());
+    }
+
+    @Test
+    public void testIsThereNoRedMeat() {
+        assertTrue(collection.isThereNoRedMeat());
+        collection.addFood(cucumber);
+        assertTrue(collection.isThereNoRedMeat());
+        collection.addFood(beef);
+        assertFalse(collection.isThereNoRedMeat());
+    }
+
+    @Test
+    public void testIsThereNoWhiteMeat() {
+        assertTrue(collection.isThereNoWhiteMeat());
+        collection.addFood(lamb);
+        assertTrue(collection.isThereNoWhiteMeat());
+        collection.addFood(fish);
+        assertFalse(collection.isThereNoWhiteMeat());
+    }
+
   
     @Test
     public void testSuggestVege() {

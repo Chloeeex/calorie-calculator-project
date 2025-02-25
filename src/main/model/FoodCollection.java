@@ -81,6 +81,31 @@ public class FoodCollection implements Writable {
         return false;
     }
 
+    // EFFECTS: return true if there is no food nor food name in the vegetable lists
+    public Boolean isThereNoVege() {
+        return false;
+    }
+
+    // EFFECTS: return true if there is no food nor food name in the fruit lists
+    public Boolean isThereNoFruit() {
+        return false;
+    }
+
+    // EFFECTS: return true if there is no food nor food name in the grain lists
+    public Boolean isThereNoGrain() {
+        return false;
+    }
+
+    // EFFECTS: return true if there is no food nor food name in the red meat lists
+    public Boolean isThereNoRedMeat() {
+        return false;
+    }
+
+    // EFFECTS: return true if there is no food nor food name in the white meat lists
+    public Boolean isThereNoWhiteMeat() {
+        return false;
+    }
+
     // REQUIRES: n <= number of vegetables in this food collection
     // EFFECTS: suggest random n kinds of vegetables from this food collection
     public List<Food> suggestVege(int n) {
