@@ -78,31 +78,49 @@ public class FoodCollection implements Writable {
 
     // EFFECTS: return true if there is no food nor food name in this food collection
     public Boolean isFoodCollectionEmpty() {
+        if (isThereNoFruit() && isThereNoVege() && isThereNoGrain() && isThereNoRedMeat() && isThereNoWhiteMeat()) {
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: return true if there is no food nor food name in the vegetable lists
     public Boolean isThereNoVege() {
+        if (vegeList.isEmpty() && vegeNameList.isEmpty()) {
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: return true if there is no food nor food name in the fruit lists
     public Boolean isThereNoFruit() {
+        if (fruitList.isEmpty() && fruitNameList.isEmpty()) {
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: return true if there is no food nor food name in the grain lists
     public Boolean isThereNoGrain() {
+        if (grainList.isEmpty() && grainNameList.isEmpty()) {
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: return true if there is no food nor food name in the red meat lists
     public Boolean isThereNoRedMeat() {
+        if (redMeatList.isEmpty() && redMeatNameList.isEmpty()) {
+            return true;
+        }
         return false;
     }
 
     // EFFECTS: return true if there is no food nor food name in the white meat lists
     public Boolean isThereNoWhiteMeat() {
+        if (whiteMeatList.isEmpty() && whiteMeatNameList.isEmpty()) {
+            return true;
+        }
         return false;
     }
 
