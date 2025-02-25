@@ -65,24 +65,25 @@ public class CalorieCalculator {
             lunch.addFood(food);
         } else if (mealType.equals("dinner")) {
             dinner.addFood(food);
-        } else if (mealType.equals("snacks")) {
+        } else {
             snacks.addFood(food);
         }
     }
 
     // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
     // MODIFIES: this
-    // EFFECTS: remove food with foodMeal from meal with mealName
-    public void removeFoodByNameFrom(String foodName, String mealType) {
+    // EFFECTS: remove food with foodMeal from meal with mealName, 
+    // return true if food is successfully removed
+    public Boolean removeFoodByNameFrom(String foodName, String mealType) {
         if (mealType.equals("breakfast")) {
-            breakfast.removeFoodByName(foodName);
+            return breakfast.removeFoodByName(foodName);
         } else if (mealType.equals("lunch")) {
-            lunch.removeFoodByName(foodName);
+            return lunch.removeFoodByName(foodName);
         } else if (mealType.equals("dinner")) {
-            dinner.removeFoodByName(foodName);
-        } else if (mealType.equals("snacks")) {
-            snacks.removeFoodByName(foodName);
-        }
+            return dinner.removeFoodByName(foodName);
+        } else {
+            return snacks.removeFoodByName(foodName);
+        } 
     }
 
     public MealOfTheDay getBreakfast() {
@@ -110,11 +111,9 @@ public class CalorieCalculator {
             return lunch;
         } else if (mealType.equals("dinner")) {
             return dinner;
-        } else if (mealType.equals("snacks")) {
-            return snacks;
         } else {
-            return null;
-        }
+            return snacks;
+        } 
     }
 
     public User getUser() {
