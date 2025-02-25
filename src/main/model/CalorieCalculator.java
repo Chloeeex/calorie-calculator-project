@@ -101,9 +101,20 @@ public class CalorieCalculator {
         return snacks;
     }
 
+    // REQUIRES: mealType must be one of "breakfast", "lunch", "dinner", "snacks"
     // EFFECTS: get meal that has type mealType in this calorie calculator
     public MealOfTheDay getMeal(String mealType) {
-
+        if (mealType.equals("breakfast")) {
+            return breakfast;
+        } else if (mealType.equals("lunch")) {
+            return lunch;
+        } else if (mealType.equals("dinner")) {
+            return dinner;
+        } else if (mealType.equals("snacks")) {
+            return snacks;
+        } else {
+            return null;
+        }
     }
 
     public User getUser() {
