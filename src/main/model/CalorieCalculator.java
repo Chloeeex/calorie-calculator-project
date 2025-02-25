@@ -3,82 +3,117 @@ package model;
 // represent a calorie calculator
 public class CalorieCalculator {
 
+    String name;
+    User user;
+    Food food;
+    MealOfTheDay breakfast;
+    MealOfTheDay lunch;
+    MealOfTheDay dinner;
+    MealOfTheDay snacks;
+    FoodCollection foodCollection;
+
     // construct a new calorie calculator with a name and no user, 
     // empty meals(breakfast, lunch, dinner, snacks), no food, and empty food collection
     public CalorieCalculator(String name) {
-
+        this.name = name;
+        user = null;
+        food = null;
+        breakfast = new MealOfTheDay("breakfast");
+        lunch = new MealOfTheDay("lunch");
+        dinner = new MealOfTheDay("dinner");
+        snacks = new MealOfTheDay("snacks");
+        foodCollection = new FoodCollection();
     }
 
     // MODIFIES: this
     // EFFECTS: make a new user for this calorie calculator
     public void register(String name) {
-
+        this.user = new User(name);
     }
 
     // MODIFIES: this
     // EFFECTS: update height, weight, and age of user of this calorie calculator
     public void updateUserInfo(double height, double weight, int age) {
-
+        user.setAge(age);
+        user.setHeight(height);
+        user.setWeight(weight);
     }
 
     // MODIFIES: this
     // EFFECTS: make a new food in this calorie calculator
     public void makeNewFood(String name, double mass, String category) {
-
+        food = new Food(name, mass, category);
     }
 
     // MODIFIES: food
     // EFFECTS: add nutrition information to food
     public void addNutritionInfo(Food food, double fat, double protein, double carbo, double calorie) {
-
+        food.setCalorie(calorie);
+        food.setCarbohydrate(carbo);
+        food.setFat(fat);
+        food.setProtein(protein);
     }
 
     // REQUIRES: meal with mealType must be present in this calorie calculator
     // MODIFIES: this
-    // EFFECTS: add food to meal with mealType and the food collection, 
-    // return true if food has been successfully added
-    public Boolean addFoodTo(Food food, String mealType){
-        return false;
+    // EFFECTS: add food to meal with mealType and the food collection
+    public void addFoodTo(Food food, String mealType){
+        if (mealType.equals("breakfast")) {
+            breakfast.addFood(food);
+        } else if (mealType.equals("lunch")) {
+            lunch.addFood(food);
+        } else if (mealType.equals("dinner")) {
+            dinner.addFood(food);
+        } else if (mealType.equals("snacks")) {
+            snacks.addFood(food);
+        }
     }
 
     // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
     // MODIFIES: this
-    // EFFECTS: remove food with foodMeal from meal with mealName, 
-    // return true if food has been successfully removed
-    public Boolean removeFoodByNameFrom(String foodName, String mealType) {
-        return false;
+    // EFFECTS: remove food with foodMeal from meal with mealName
+    public void removeFoodByNameFrom(String foodName, String mealType) {
+        if (mealType.equals("breakfast")) {
+            breakfast.removeFoodByName(foodName);
+        } else if (mealType.equals("lunch")) {
+            lunch.removeFoodByName(foodName);
+        } else if (mealType.equals("dinner")) {
+            dinner.removeFoodByName(foodName);
+        } else if (mealType.equals("snacks")) {
+            snacks.removeFoodByName(foodName);
+        }
     }
 
     public MealOfTheDay getBreakfast() {
-        return null;
+        return breakfast;
     }
 
     public MealOfTheDay getLunch() {
-        return null;
+        return lunch;
     }
 
     public MealOfTheDay getDinner() {
-        return null;
+        return dinner;
     }
 
     public MealOfTheDay getSnacks() {
-        return null;
+        return snacks;
     }
 
     public User getUser() {
-        return null;
+        return user;
     }
 
     public FoodCollection getFoodCollection() {
-        return null;
+        return foodCollection;
     }
 
     public String getName() {
-        return null;
+        return name;
     }
 
     public Food getFood() {
-        return null;
+        return food;
     }
 
 }
