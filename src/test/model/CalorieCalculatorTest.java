@@ -1,0 +1,125 @@
+package model;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CalorieCalculatorTest {
+
+    CalorieCalculator tcc;
+    MealOfTheDay breakfast;
+    MealOfTheDay lunch;
+    MealOfTheDay dinner;
+    MealOfTheDay snacks;
+    FoodCollection collection;
+    Food food;
+
+    @BeforeEach
+    public void setUp() {
+        tcc = new CalorieCalculator("a");
+    }
+
+    @Test
+    public void testConstructor() {
+        assertEquals("a", tcc.getName());
+        assertEquals(null, tcc.getUser());
+        breakfast = tcc.getBreakfast();
+        lunch = tcc.getLunch();
+        dinner = tcc.getDinner();
+        snacks = tcc.getSnacks();
+        collection = tcc.getFoodCollection();
+        food = tcc.getFood();
+        assertTrue(breakfast.isMealEmpty());
+        assertTrue(lunch.isMealEmpty());
+        assertTrue(dinner.isMealEmpty());
+        assertTrue(snacks.isMealEmpty());
+        assertTrue(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
+    public void testRegister() {
+        tcc.register("Kristen");
+        User user = tcc.getUser();
+        assertEquals("Kristen", user.getName());
+        assertEquals(0, user.getAge());
+        assertEquals(0, user.getHeight());
+        assertEquals(0, user.getWeight());
+
+    }
+
+    @Test
+    public void testUpdateUserInfo() {
+        tcc.register("Kristen");
+        tcc.updateUserInfo(168, 50, 21);
+        User user = tcc.getUser();
+        assertEquals(168, user.getHeight());
+        assertEquals(50, user.getWeight());
+        assertEquals(21, user.getAge());
+    }
+
+    @Test
+    public void testMakeNewFood() {
+        tcc.makeNewFood("apple", 100, "fruit");
+        food = tcc.getFood();
+        assertEquals("apple", food.getName());
+        assertEquals(100, food.getMass());
+        assertEquals("fruit", food.getCategory());
+        assertEquals(0, food.getCalorie());
+        assertEquals(0, food.getCarbohydrate());
+        assertEquals(0, food.getFat());
+        assertEquals(0, food.getProtein());
+    }
+
+    @Test
+    public void testAddNutritionInfo() {
+        tcc.makeNewFood("apple", 100, "fruit");
+        food = tcc.getFood();
+        tcc.addNutritionInfo(food, 1, 1, 1, 1);
+        assertEquals(1, food.getCalorie());
+        assertEquals(1, food.getCarbohydrate());
+        assertEquals(1, food.getFat());
+        assertEquals(1, food.getProtein());
+    }
+
+    @Test
+    public void testAddFoodTo() {
+        tcc.makeNewFood("apple", 100, "fruit");
+        food = tcc.getFood();
+        assertTrue(tcc.addFoodTo(food, "breakfast"));
+        assertTrue(tcc.addFoodTo(food, "lunch"));
+        assertTrue(tcc.addFoodTo(food, "dinner"));
+        assertTrue(tcc.addFoodTo(food, "snacks"));
+        breakfast = tcc.getBreakfast();
+        lunch = tcc.getLunch();
+        dinner = tcc.getDinner();
+        snacks = tcc.getSnacks();
+        assertFalse(breakfast.isMealEmpty());
+        assertFalse(lunch.isMealEmpty());
+        assertFalse(dinner.isMealEmpty());
+        assertFalse(snacks.isMealEmpty());
+    }
+
+    @Test
+    public void testRemoveFoodByNameFrom() {
+        tcc.makeNewFood("apple", 100, "fruit");
+        food = tcc.getFood();
+        tcc.addFoodTo(food, "breakfast");
+        tcc.addFoodTo(food, "lunch");
+        tcc.addFoodTo(food, "dinner");
+        tcc.addFoodTo(food, "snacks");
+        assertTrue(tcc.removeFoodByNameFrom("apple", "breakfast"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "lunch"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "dinner"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "snacks"));
+        breakfast = tcc.getBreakfast();
+        lunch = tcc.getLunch();
+        dinner = tcc.getDinner();
+        snacks = tcc.getSnacks();
+        assertTrue(breakfast.isMealEmpty());
+        assertTrue(lunch.isMealEmpty());
+        assertTrue(dinner.isMealEmpty());
+        assertTrue(snacks.isMealEmpty());
+    }
+
+}
