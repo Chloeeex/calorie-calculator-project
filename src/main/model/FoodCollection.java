@@ -76,6 +76,11 @@ public class FoodCollection implements Writable {
         }
     }
 
+    // EFFECTS: return true if there is no food nor food name in this food collection
+    public Boolean isFoodCollectionEmpty() {
+        return false;
+    }
+
     // REQUIRES: n <= number of vegetables in this food collection
     // EFFECTS: suggest random n kinds of vegetables from this food collection
     public List<Food> suggestVege(int n) {
@@ -232,12 +237,12 @@ public class FoodCollection implements Writable {
         return null;
     }
 
-    // EFFECTS: return foods in this food collection as a JSON array
+    // EFFECTS: return food that belong to one category in this food collection as a JSON array
     public JSONArray foodsToJson() {
         return null;
     }
 
-    // EFFECTS: return food names in this food collection as a JSON array
+    // EFFECTS: return food names in one category in this food collection as a JSON array
     public JSONArray foodNamesToJson() {
         return null;
     }

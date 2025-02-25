@@ -197,6 +197,13 @@ public class FoodCollectionTest {
         
     }
 
+    @Test
+    public void testIsFoodCollectionEmpty() {
+        assertTrue(collection.isFoodCollectionEmpty());
+        collection.addFood(apple);
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
   
     @Test
     public void testSuggestVege() {
