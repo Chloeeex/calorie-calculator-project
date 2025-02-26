@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // represent a calorie calculator
-public class CalorieCalculator {
+public class CalorieCalculator implements Writable {
 
     String name;
     User user;
@@ -70,6 +74,13 @@ public class CalorieCalculator {
         }
     }
 
+    // REQUIRES: food is not already in food collection of this calorie calculator
+    // MODIFIES: this
+    // EFFECTS: add food into food collection of this calorie calculator
+    public void addFoodToCollection(Food food) {
+
+    }
+
     // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
     // MODIFIES: this
     // EFFECTS: remove food with foodMeal from meal with mealName, 
@@ -84,6 +95,11 @@ public class CalorieCalculator {
         } else {
             return snacks.removeFoodByName(foodName);
         } 
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
     }
 
     public MealOfTheDay getBreakfast() {

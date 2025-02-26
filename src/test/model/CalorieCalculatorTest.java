@@ -103,6 +103,15 @@ public class CalorieCalculatorTest {
     }
 
     @Test
+    public void testAddFoodToCollection() {
+        tcc.makeNewFood("apple", 100, "fruit");
+        food = tcc.getFood();
+        tcc.addFoodToCollection(food);
+        collection = tcc.getFoodCollection();
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
     public void testRemoveFoodByNameFrom() {
         tcc.makeNewFood("apple", 100, "fruit");
         food = tcc.getFood();
@@ -110,10 +119,10 @@ public class CalorieCalculatorTest {
         tcc.addFoodTo(food, "lunch");
         tcc.addFoodTo(food, "dinner");
         tcc.addFoodTo(food, "snacks");
-        tcc.removeFoodByNameFrom("apple", "breakfast");
-        tcc.removeFoodByNameFrom("apple", "lunch");
-        tcc.removeFoodByNameFrom("apple", "dinner");
-        tcc.removeFoodByNameFrom("apple", "snacks");
+        assertTrue(tcc.removeFoodByNameFrom("apple", "breakfast"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "lunch"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "dinner"));
+        assertTrue(tcc.removeFoodByNameFrom("apple", "snacks"));
         breakfast = tcc.getBreakfast();
         lunch = tcc.getLunch();
         dinner = tcc.getDinner();
