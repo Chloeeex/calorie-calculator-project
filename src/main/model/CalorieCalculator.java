@@ -9,7 +9,6 @@ public class CalorieCalculator implements Writable {
 
     String name;
     User user;
-    Food food;
     MealOfTheDay breakfast;
     MealOfTheDay lunch;
     MealOfTheDay dinner;
@@ -21,7 +20,6 @@ public class CalorieCalculator implements Writable {
     public CalorieCalculator(String name) {
         this.name = name;
         user = null;
-        food = null;
         breakfast = new MealOfTheDay("breakfast");
         lunch = new MealOfTheDay("lunch");
         dinner = new MealOfTheDay("dinner");
@@ -43,10 +41,9 @@ public class CalorieCalculator implements Writable {
         user.setWeight(weight);
     }
 
-    // MODIFIES: this
-    // EFFECTS: make a new food in this calorie calculator
-    public void makeNewFood(String name, double mass, String category) {
-        food = new Food(name, mass, category);
+    // EFFECTS: make a new food
+    public Food makeNewFood(String name, double mass, String category) {
+        return new Food(name, mass, category);
     }
 
     // MODIFIES: food
@@ -62,7 +59,7 @@ public class CalorieCalculator implements Writable {
     // MODIFIES: this
     // EFFECTS: add food to meal with mealType and the food collection
     public void addFoodTo(Food food, String mealType){
-        foodCollection.addFood(food);
+        addFoodToCollection(food);
         if (mealType.equals("breakfast")) {
             breakfast.addFood(food);
         } else if (mealType.equals("lunch")) {
@@ -144,8 +141,5 @@ public class CalorieCalculator implements Writable {
         return name;
     }
 
-    public Food getFood() {
-        return food;
-    }
 
 }

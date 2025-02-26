@@ -106,24 +106,22 @@ public class CalorieCalculatorApp {
     // EFFECTS: make a new food, add nutrition info, and add it into a meal and the
     // food collection
     public void processFoodAddition() {
-        Boolean successMadeNewFood = makeNewFood();
-        while (!successMadeNewFood) {
-            successMadeNewFood = makeNewFood();
+        Food NewFood = makeNewFood();
+        while (NewFood == null) {
+            NewFood = makeNewFood();
         }
 
-        Food food = cc.getFood();
-        addNutritionInfo(food);
+        addNutritionInfo(NewFood);
 
-        Boolean successAddFood = addFoodToMeal(food);
+        Boolean successAddFood = addFoodToMeal(NewFood);
         while (!successAddFood) {
-            successAddFood = addFoodToMeal(food);
+            successAddFood = addFoodToMeal(NewFood);
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: make a new food, return true if the food is successfuly made, 
-    // return false if not
-    public Boolean makeNewFood() {
+    // EFFECTS: make a new food, return the new food if the food is successfuly made, 
+    // return null if not
+    public Food makeNewFood() {
         System.out.println("what is the name of this food?");
         String foodName = input.next();
         System.out.println("how much did you eat (in g)?");
@@ -131,23 +129,25 @@ public class CalorieCalculatorApp {
         System.out.println("this food is a kind of:");
         displayFoodCategories();
         String command = input.next();
+        Food food = null;
         if (command.equals("v")) {
-            cc.makeNewFood(foodName, mass, "vegetable");
+            food = cc.makeNewFood(foodName, mass, "vegetable");
         } else if (command.equals("f")) {
-            cc.makeNewFood(foodName, mass, "fruit");
+            food = cc.makeNewFood(foodName, mass, "fruit");
         } else if (command.equals("g")) {
-            cc.makeNewFood(foodName, mass, "grain");
+            food = cc.makeNewFood(foodName, mass, "grain");
         } else if (command.equals("rm")) {
-            cc.makeNewFood(foodName, mass, "redMeat");
+            food = cc.makeNewFood(foodName, mass, "redMeat");
         } else if (command.equals("wm")) {
-            cc.makeNewFood(foodName, mass, "whiteMeat");
+            food = cc.makeNewFood(foodName, mass, "whiteMeat");
         } else {
             System.out.println("sorry...this kind of food is not supported");
-            return false;
+            return null;
         }
         System.out.println("new food has been made!");
-        return true;
+        return food;
     } 
+    // TODO:
 
 
     // MODIFIES: this

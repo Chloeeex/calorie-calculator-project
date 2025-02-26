@@ -29,7 +29,6 @@ public class CalorieCalculatorTest {
         dinner = tcc.getDinner();
         snacks = tcc.getSnacks();
         collection = tcc.getFoodCollection();
-        food = tcc.getFood();
         assertTrue(breakfast.isMealEmpty());
         assertTrue(lunch.isMealEmpty());
         assertTrue(dinner.isMealEmpty());
@@ -60,8 +59,7 @@ public class CalorieCalculatorTest {
 
     @Test
     public void testMakeNewFood() {
-        tcc.makeNewFood("apple", 100, "fruit");
-        food = tcc.getFood();
+        food = tcc.makeNewFood("apple", 100, "fruit");
         assertEquals("apple", food.getName());
         assertEquals(100, food.getMass());
         assertEquals("fruit", food.getCategory());
@@ -73,8 +71,7 @@ public class CalorieCalculatorTest {
 
     @Test
     public void testAddNutritionInfo() {
-        tcc.makeNewFood("apple", 100, "fruit");
-        food = tcc.getFood();
+        food = tcc.makeNewFood("apple", 100, "fruit");
         tcc.addNutritionInfo(food, 1, 1, 1, 1);
         assertEquals(1, food.getCalorie());
         assertEquals(1, food.getCarbohydrate());
@@ -84,8 +81,7 @@ public class CalorieCalculatorTest {
 
     @Test
     public void testAddFoodTo() {
-        tcc.makeNewFood("apple", 100, "fruit");
-        food = tcc.getFood();
+        food = tcc.makeNewFood("apple", 100, "fruit");
         tcc.addFoodTo(food, "breakfast");
         tcc.addFoodTo(food, "lunch");
         tcc.addFoodTo(food, "dinner");
@@ -104,8 +100,7 @@ public class CalorieCalculatorTest {
 
     @Test
     public void testAddFoodToCollection() {
-        tcc.makeNewFood("apple", 100, "fruit");
-        food = tcc.getFood();
+        food = tcc.makeNewFood("apple", 100, "fruit");
         tcc.addFoodToCollection(food);
         collection = tcc.getFoodCollection();
         assertFalse(collection.isFoodCollectionEmpty());
@@ -113,8 +108,7 @@ public class CalorieCalculatorTest {
 
     @Test
     public void testRemoveFoodByNameFrom() {
-        tcc.makeNewFood("apple", 100, "fruit");
-        food = tcc.getFood();
+        food = tcc.makeNewFood("apple", 100, "fruit");
         tcc.addFoodTo(food, "breakfast");
         tcc.addFoodTo(food, "lunch");
         tcc.addFoodTo(food, "dinner");
