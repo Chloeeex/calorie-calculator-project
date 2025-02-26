@@ -78,7 +78,7 @@ public class CalorieCalculator implements Writable {
     // MODIFIES: this
     // EFFECTS: add food into food collection of this calorie calculator
     public void addFoodToCollection(Food food) {
-
+        foodCollection.addFood(food);
     }
 
     // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
