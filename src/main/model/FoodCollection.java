@@ -130,17 +130,28 @@ public class FoodCollection implements Writable {
     }
 
     // EFFECTS: return true if collection is same as this
-    public Boolean CompareCollections(FoodCollection collection) {
+    public Boolean compareCollections(FoodCollection collection) {
         return false;
     }
 
     // EFFECTS: return true if fl1 and fl2 contain the same food
-    public Boolean CompareFoodLists(List<Food> fl1, List<Food> fl2) {
+    public Boolean compareFoodLists(List<Food> fl1, List<Food> fl2) {
         return false;
     }
 
     // EFFECTS: return true if fnl1 and fnl2 contain the same food names
-    public Boolean CompareNameLists(List<String> fnl1, List<String> fnl2) {
+    public Boolean compareNameLists(List<String> fnl1, List<String> fnl2) {
+        if (fnl1.size() == fnl2.size()) {
+            if (fnl1.isEmpty() && fnl2.isEmpty()) {
+                return true;
+            }
+            for (int index = 0; index <= fnl1.size()-1; index++) {
+                if (!fnl1.get(index).equals(fnl2.get(index))) {
+                    return false;
+                }
+            }
+            return true;
+        }
         return false;
     }
     

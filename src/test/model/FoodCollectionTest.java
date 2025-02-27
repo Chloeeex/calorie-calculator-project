@@ -314,18 +314,18 @@ public class FoodCollectionTest {
     public void testCompareCollectionsDifferent() {
         FoodCollection collec2 = new FoodCollection();
         collec2.addFood(pepper);
-        assertFalse(collection.CompareCollections(collec2));
+        assertFalse(collection.compareCollections(collec2));
         collection.addFood(beef);
-        assertFalse(collection.CompareCollections(collec2));
+        assertFalse(collection.compareCollections(collec2));
     }
 
     @Test
     public void testCompareCollectionsSame() {
         FoodCollection collec2 = new FoodCollection();
-        assertTrue(collection.CompareCollections(collec2));
+        assertTrue(collection.compareCollections(collec2));
         collection.addFood(fish);
         collec2.addFood(fish);
-        assertTrue(collection.CompareCollections(collec2));
+        assertTrue(collection.compareCollections(collec2));
     }
 
     @Test
@@ -335,7 +335,7 @@ public class FoodCollectionTest {
         fl1.add(apple);
         fl2.add(apple);
         fl2.add(banana);
-        assertFalse(collection.CompareFoodLists(fl1, fl2));
+        assertFalse(collection.compareFoodLists(fl1, fl2));
     }
 
     @Test
@@ -344,20 +344,20 @@ public class FoodCollectionTest {
         List<Food> fl2 = new ArrayList<>();
         fl1.add(apple);
         fl2.add(banana);
-        assertFalse(collection.CompareFoodLists(fl1, fl2));
+        assertFalse(collection.compareFoodLists(fl1, fl2));
     }
 
     @Test
     public void testCompareFoodListsSame() {
         List<Food> fl1 = new ArrayList<>();
         List<Food> fl2 = new ArrayList<>();
-        assertTrue(collection.CompareFoodLists(fl1, fl2));
+        assertTrue(collection.compareFoodLists(fl1, fl2));
         fl1.add(beef);
         fl2.add(beef);
-        assertTrue(collection.CompareFoodLists(fl1, fl2));
+        assertTrue(collection.compareFoodLists(fl1, fl2));
         fl1.add(rice);
         fl2.add(rice);
-        assertTrue(collection.CompareFoodLists(fl1, fl2));
+        assertTrue(collection.compareFoodLists(fl1, fl2));
 
     }
 
@@ -368,7 +368,7 @@ public class FoodCollectionTest {
         fnl1.add("lamb");
         fnl2.add("lamb");
         fnl2.add("beef");
-        assertFalse(collection.CompareNameLists(fnl1, fnl2));
+        assertFalse(collection.compareNameLists(fnl1, fnl2));
     }
 
     @Test
@@ -379,20 +379,20 @@ public class FoodCollectionTest {
         fnl2.add("lamb");
         fnl1.add("beef");
         fnl2.add("rice");
-        assertFalse(collection.CompareNameLists(fnl1, fnl2));
+        assertFalse(collection.compareNameLists(fnl1, fnl2));
     }
 
     @Test
     public void testCompareNameListsSame() {
         List<String> fnl1 = new ArrayList<>();
         List<String> fnl2 = new ArrayList<>();
-        assertTrue(collection.CompareNameLists(fnl1, fnl2));
+        assertTrue(collection.compareNameLists(fnl1, fnl2));
         fnl1.add("lamb");
         fnl2.add("lamb");
-        assertTrue(collection.CompareNameLists(fnl1, fnl2));
+        assertTrue(collection.compareNameLists(fnl1, fnl2));
         fnl1.add("fish");
         fnl2.add("fish");
-        assertTrue(collection.CompareNameLists(fnl1, fnl2));
+        assertTrue(collection.compareNameLists(fnl1, fnl2));
     }
 
     @Test

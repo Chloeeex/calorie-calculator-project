@@ -68,7 +68,17 @@ public class Food implements Writable {
 
     //EFFECTS: return true if this and food is the same
     public Boolean compareFood(Food food) {
-        return false;
+        if (this == null || food == null) {
+            return false;
+        }
+        return this.getName().equals(food.getName()) &&
+               this.getMass() == food.getMass() &&
+               this.getCategory().equals(food.getCategory()) &&
+               this.getCalorie() == food.getCalorie() &&
+               this.getCarbohydrate() == food.getCarbohydrate() &&
+               this.getFat() == food.getFat() &&
+               this.getProtein() == food.getProtein();
+
     }
 
     // getters
