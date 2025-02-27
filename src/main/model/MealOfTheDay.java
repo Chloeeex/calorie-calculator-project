@@ -63,6 +63,16 @@ public class MealOfTheDay implements Writable {
         return foodList.isEmpty();
     }
 
+    // EFFECTS: return true if this is same as meal
+    public Boolean compareMeals(MealOfTheDay meal) {
+        return false;
+    }
+
+    // EFFECTS: return true if fl1 and fl2 are the same
+    public Boolean compareFoodLists(List<Food> fl1, List<Food> fl2) {
+        return false;
+    }
+
     // EFFECTS: calculate total calories intake of this meal (in kcal)
     public double calculateCalories() {
         double totalCalories = 0;

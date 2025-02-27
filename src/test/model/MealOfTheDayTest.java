@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -109,6 +110,68 @@ public class MealOfTheDayTest {
         assertFalse(breakfast.isMealEmpty());
         foodList = breakfast.getFoodList();
         assertFalse(foodList.isEmpty());
+    }
+
+    @Test
+    public void testCompareMealsDifferentByType() {
+        breakfast.addFood(food1);
+        breakfast.addFood(food2);
+        MealOfTheDay lunch = new MealOfTheDay("lunch");
+        lunch.addFood(food1);
+        lunch.addFood(food2);
+        assertFalse(breakfast.compareMeals(lunch));
+    }
+
+    @Test
+    public void testCompareMealsDifferentByContain() {
+        MealOfTheDay breakfast2 = new MealOfTheDay("breakfast");
+        breakfast.addFood(food1);
+        breakfast2.addFood(food2);
+        assertFalse(breakfast.compareMeals(breakfast2));
+    }
+
+    @Test
+    public void testCompareMealsSame() {
+        MealOfTheDay breakfast2 = new MealOfTheDay("breakfast");
+        assertTrue(breakfast.compareMeals(breakfast2));
+        breakfast.addFood(food1);
+        breakfast.addFood(food2);
+        breakfast2.addFood(food1);
+        breakfast2.addFood(food2);
+        assertTrue(breakfast.compareMeals(breakfast2));
+    }
+
+    @Test
+    public void testCompareFoodListsDifferentBySize() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(food1);
+        fl1.add(food2);
+        fl2.add(food1);
+        assertFalse(breakfast.compareFoodLists(fl1, fl2));
+    }
+
+    @Test
+    public void testCompareFoodListDifferentByContain() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(food1);
+        fl2.add(food1);
+        fl1.add(food2);
+        Food food3 = new Food("banana", 10, "fruit");
+        fl2.add(food3);
+        assertFalse(breakfast.compareFoodLists(fl1, fl2));
+    }
+
+    @Test
+    public void testCompareFoodListSame() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(food1);
+        fl2.add(food1);
+        fl1.add(food2);
+        fl2.add(food2);
+        assertTrue(breakfast.compareFoodLists(fl1, fl2));
     }
 
     @Test
