@@ -66,6 +66,11 @@ public class Food implements Writable {
         this.calorie = calorie;
     }
 
+    //EFFECTS: return true if this and food is the same
+    public Boolean compareFood(Food food) {
+        return false;
+    }
+
     // getters
     public String getName() {
         return this.name;
