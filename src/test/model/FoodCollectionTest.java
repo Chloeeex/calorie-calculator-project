@@ -198,9 +198,37 @@ public class FoodCollectionTest {
     }
 
     @Test
-    public void testIsFoodCollectionEmpty() {
+    public void testIsFoodCollectionEmptyHasFruit() {
         assertTrue(collection.isFoodCollectionEmpty());
         collection.addFood(apple);
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
+    public void testIsFoodCollectionEmptyHasVege() {
+        assertTrue(collection.isFoodCollectionEmpty());
+        collection.addFood(cucumber);
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
+    public void testIsFoodCollectionEmptyHasGrain() {
+        assertTrue(collection.isFoodCollectionEmpty());
+        collection.addFood(rice);
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
+    public void testIsFoodCollectionEmptyHasRedMeat() {
+        assertTrue(collection.isFoodCollectionEmpty());
+        collection.addFood(beef);
+        assertFalse(collection.isFoodCollectionEmpty());
+    }
+
+    @Test
+    public void testIsFoodCollectionEmptyHasWhiteMeat() {
+        assertTrue(collection.isFoodCollectionEmpty());
+        collection.addFood(fish);
         assertFalse(collection.isFoodCollectionEmpty());
     }
 
@@ -280,6 +308,91 @@ public class FoodCollectionTest {
         collection.addFood(bread);
         List<Food> vegeSuggestion = collection.suggestVege(0);
         assertTrue(vegeSuggestion.isEmpty());
+    }
+
+    @Test
+    public void testCompareCollectionsDifferent() {
+        FoodCollection collec2 = new FoodCollection();
+        collec2.addFood(pepper);
+        assertFalse(collection.CompareCollections(collec2));
+        collection.addFood(beef);
+        assertFalse(collection.CompareCollections(collec2));
+    }
+
+    @Test
+    public void testCompareCollectionsSame() {
+        FoodCollection collec2 = new FoodCollection();
+        assertTrue(collection.CompareCollections(collec2));
+        collection.addFood(fish);
+        collec2.addFood(fish);
+        assertTrue(collection.CompareCollections(collec2));
+    }
+
+    @Test
+    public void testCompareFoodListsDifferentSize() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(apple);
+        fl2.add(apple);
+        fl2.add(banana);
+        assertFalse(collection.CompareFoodLists(fl1, fl2));
+    }
+
+    @Test
+    public void testCompareFoodListsDifferentContain() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(apple);
+        fl2.add(banana);
+        assertFalse(collection.CompareFoodLists(fl1, fl2));
+    }
+
+    @Test
+    public void testCompareFoodListsSame() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        assertTrue(collection.CompareFoodLists(fl1, fl2));
+        fl1.add(beef);
+        fl2.add(beef);
+        assertTrue(collection.CompareFoodLists(fl1, fl2));
+        fl1.add(rice);
+        fl2.add(rice);
+        assertTrue(collection.CompareFoodLists(fl1, fl2));
+
+    }
+
+    @Test
+    public void testCompareNameListsDifferentSize() {
+        List<String> fnl1 = new ArrayList<>();
+        List<String> fnl2 = new ArrayList<>();
+        fnl1.add("lamb");
+        fnl2.add("lamb");
+        fnl2.add("beef");
+        assertFalse(collection.CompareNameLists(fnl1, fnl2));
+    }
+
+    @Test
+    public void testCompareNameListsDifferentContain() {
+        List<String> fnl1 = new ArrayList<>();
+        List<String> fnl2 = new ArrayList<>();
+        fnl1.add("lamb");
+        fnl2.add("lamb");
+        fnl1.add("beef");
+        fnl2.add("rice");
+        assertFalse(collection.CompareNameLists(fnl1, fnl2));
+    }
+
+    @Test
+    public void testCompareNameListsSame() {
+        List<String> fnl1 = new ArrayList<>();
+        List<String> fnl2 = new ArrayList<>();
+        assertTrue(collection.CompareNameLists(fnl1, fnl2));
+        fnl1.add("lamb");
+        fnl2.add("lamb");
+        assertTrue(collection.CompareNameLists(fnl1, fnl2));
+        fnl1.add("fish");
+        fnl2.add("fish");
+        assertTrue(collection.CompareNameLists(fnl1, fnl2));
     }
 
     @Test

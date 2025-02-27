@@ -84,45 +84,66 @@ public class FoodCollection implements Writable {
         return false;
     }
 
-    // EFFECTS: return true if there is no food nor food name in the vegetable lists
+    // REQUIRES: if a food is is vegelist its name must be in vege name list
+    // EFFECTS: return true if there is no food the vegetable lists
     public Boolean isThereNoVege() {
-        if (vegeList.isEmpty() && vegeNameList.isEmpty()) {
+        if (vegeList.isEmpty()) {
             return true;
         }
         return false;
     }
 
+    // REQUIRES: if a food is is fruitlist its name must be in fruit name list
     // EFFECTS: return true if there is no food nor food name in the fruit lists
     public Boolean isThereNoFruit() {
-        if (fruitList.isEmpty() && fruitNameList.isEmpty()) {
+        if (fruitList.isEmpty()) {
             return true;
         }
         return false;
     }
 
+    // REQUIRES: if a food is in grain list its name must be in grain name list
     // EFFECTS: return true if there is no food nor food name in the grain lists
     public Boolean isThereNoGrain() {
-        if (grainList.isEmpty() && grainNameList.isEmpty()) {
+        if (grainList.isEmpty()) {
             return true;
         }
         return false;
     }
 
+    // REQUIRES: if a food is in red meat list its name must be in red meat name list
     // EFFECTS: return true if there is no food nor food name in the red meat lists
     public Boolean isThereNoRedMeat() {
-        if (redMeatList.isEmpty() && redMeatNameList.isEmpty()) {
+        if (redMeatList.isEmpty()) {
             return true;
         }
         return false;
     }
 
+    // REQUIRES: if a food is in white meat list its name must be in white meat name list
     // EFFECTS: return true if there is no food nor food name in the white meat lists
     public Boolean isThereNoWhiteMeat() {
-        if (whiteMeatList.isEmpty() && whiteMeatNameList.isEmpty()) {
+        if (whiteMeatList.isEmpty()) {
             return true;
         }
         return false;
     }
+
+    // EFFECTS: return true if collection is same as this
+    public Boolean CompareCollections(FoodCollection collection) {
+        return false;
+    }
+
+    // EFFECTS: return true if fl1 and fl2 contain the same food
+    public Boolean CompareFoodLists(List<Food> fl1, List<Food> fl2) {
+        return false;
+    }
+
+    // EFFECTS: return true if fnl1 and fnl2 contain the same food names
+    public Boolean CompareNameLists(List<String> fnl1, List<String> fnl2) {
+        return false;
+    }
+    
 
     // REQUIRES: n <= number of vegetables in this food collection
     // EFFECTS: suggest random n kinds of vegetables from this food collection
