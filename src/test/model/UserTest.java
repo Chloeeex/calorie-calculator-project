@@ -40,4 +40,46 @@ public class UserTest {
         assertEquals(21, u1.getAge());
     }
 
+    @Test
+    public void testCompareUsersDifferentByName() {
+        User u2 = new User("Chloe");
+        assertTrue(u1.compareUsers(u2));
+    }
+
+    @Test
+    public void testCompareUsersDifferentByWeight() {
+        u1.setWeight(55);
+        u1.setHeight(168);
+        u1.setAge(21);
+        User u2 = new User("Kristen");
+        u2.setWeight(54);
+        u2.setHeight(168);
+        u2.setAge(21);
+        assertFalse(u1.compareUsers(u2));
+    }
+
+    @Test
+    public void testCompareUsersDifferentByHeight() {
+        u1.setWeight(55);
+        u1.setHeight(168);
+        u1.setAge(21);
+        User u2 = new User("Kristen");
+        u2.setWeight(55);
+        u2.setHeight(167);
+        u2.setAge(21);
+        assertFalse(u1.compareUsers(u2));
+    }
+
+    @Test
+    public void testCompareUsersDifferentByAge() {
+        u1.setWeight(55);
+        u1.setHeight(168);
+        u1.setAge(21);
+        User u2 = new User("Kristen");
+        u2.setWeight(55);
+        u2.setHeight(168);
+        u2.setAge(20);
+        assertFalse(u1.compareUsers(u2));
+    }
+
 }

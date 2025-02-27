@@ -40,6 +40,11 @@ public class User implements Writable{
         this.age = age;
     }
 
+    // EFFECTS: return true if this and user is the same
+    public Boolean compareUsers(User user) {
+        return false;
+    }
+
     // getters
     public double getWeight() {
         return weight;
