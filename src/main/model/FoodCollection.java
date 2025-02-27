@@ -131,11 +131,31 @@ public class FoodCollection implements Writable {
 
     // EFFECTS: return true if collection is same as this
     public Boolean compareCollections(FoodCollection collection) {
-        return false;
+        return this.compareFoodLists(vegeList, collection.getVegeList()) &&
+               this.compareFoodLists(fruitList, collection.getFruitList()) &&
+               this.compareFoodLists(grainList, collection.getGrainList()) &&
+               this.compareFoodLists(redMeatList, collection.getRedMeatList()) &&
+               this.compareFoodLists(whiteMeatList, collection.getWhiteMeatList()) &&
+               this.compareNameLists(vegeNameList, collection.getVegeNameList()) &&
+               this.compareNameLists(fruitNameList, collection.getFruitNameList()) &&
+               this.compareNameLists(grainNameList, collection.getGrainNameList()) &&
+               this.compareNameLists(redMeatNameList, collection.getRedMeatNameList()) &&
+               this.compareNameLists(whiteMeatNameList, collection.getWhiteMeatNameList());
     }
 
     // EFFECTS: return true if fl1 and fl2 contain the same food
     public Boolean compareFoodLists(List<Food> fl1, List<Food> fl2) {
+        if (fl1.size() == fl2.size()) {
+            if (fl1.isEmpty() && fl2.isEmpty()) {
+                return true;
+            }
+            for (int index = 0; index <= fl1.size()-1; index++) {
+                if (!fl1.get(index).compareFood(fl2.get(index))) {
+                    return false;
+                }
+            }
+            return true;
+        }
         return false;
     }
 
