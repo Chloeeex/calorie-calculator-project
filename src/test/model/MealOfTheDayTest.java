@@ -17,7 +17,7 @@ public class MealOfTheDayTest {
 
     @BeforeEach
     public void setUp() {
-        breakfast = new MealOfTheDay("Breakfast");
+        breakfast = new MealOfTheDay("breakfast");
         food1 = new Food("apple", 200, "fruit");
         food2 = new Food("orange", 100, "fruit");
         food1.setCalorie(53);
@@ -27,7 +27,7 @@ public class MealOfTheDayTest {
 
     @Test
     public void testConstructor() {
-        assertEquals("Breakfast", breakfast.getType());
+        assertEquals("breakfast", breakfast.getType());
         foodList = breakfast.getFoodList();
         assertTrue(foodList.isEmpty());
 
