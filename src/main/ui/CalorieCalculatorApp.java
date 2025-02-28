@@ -275,6 +275,17 @@ public class CalorieCalculatorApp {
         FoodCollection combination = collection.suggestCombination(v, f, g, rm, wm);
     }
 
+    // EFFECTS: save this calorie calculator to file
+    public void saveCalorieCalculator() {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: load calorie calculator from file
+    public void loadCalorieCalculator() {
+        
+    }
+
     // EFFECTS: display categories that could be assigned to a new food
     public void displayFoodCategories() {
         System.out.println("v: vegetable");
