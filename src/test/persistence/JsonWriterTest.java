@@ -18,7 +18,8 @@ public class JsonWriterTest {
     public void testWriterFileNotFound() {
         try {
             CalorieCalculator cc = new CalorieCalculator("a");
-            JsonWriter writer = new JsonWriter("abcd");
+            JsonWriter writer = new JsonWriter("./data\testNonExistingFile.json");
+            writer.open();
             fail("exception should have been thrown");
         } catch (IOException e) {
             System.out.println("pass");

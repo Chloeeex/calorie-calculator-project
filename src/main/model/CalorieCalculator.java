@@ -98,7 +98,11 @@ public class CalorieCalculator implements Writable {
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", name);
+        if (user != null) {
         jsonObject.put("user", user.toJson());
+        } else {
+            jsonObject.put("user", JSONObject.NULL);
+        }
         jsonObject.put("breakfast", breakfast.toJson());
         jsonObject.put("lunch", lunch.toJson());
         jsonObject.put("dinner", dinner.toJson());

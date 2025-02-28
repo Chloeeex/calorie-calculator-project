@@ -119,6 +119,7 @@ public class Food implements Writable {
         json.put("protein", protein);
         json.put("fat", fat);
         json.put("carbohydrate", carbohydrate);
+        json.put("calorie", calorie);
         return json;
     }
 

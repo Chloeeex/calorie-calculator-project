@@ -1,0 +1,104 @@
+{
+    "lunch": {
+        "foodList": [{
+            "mass": 100,
+            "protein": 1,
+            "name": "pear",
+            "fat": 1,
+            "calorie": 1,
+            "category": "fruit",
+            "carbohydrate": 1
+        }],
+        "type": "lunch"
+    },
+    "name": "a",
+    "breakfast": {
+        "foodList": [],
+        "type": "breakfast"
+    },
+    "snacks": {
+        "foodList": [
+            {
+                "mass": 100,
+                "protein": 0,
+                "name": "bread",
+                "fat": 0,
+                "calorie": 0,
+                "category": "grain",
+                "carbohydrate": 0
+            },
+            {
+                "mass": 100,
+                "protein": 0,
+                "name": "fish",
+                "fat": 0,
+                "calorie": 0,
+                "category": "whiteMeat",
+                "carbohydrate": 0
+            }
+        ],
+        "type": "snacks"
+    },
+    "user": {
+        "name": "Kristen",
+        "weight": 50,
+        "age": 21,
+        "height": 168
+    },
+    "dinner": {
+        "foodList": [{
+            "mass": 100,
+            "protein": 0,
+            "name": "pumpkin",
+            "fat": 0,
+            "calorie": 0,
+            "category": "vegetable",
+            "carbohydrate": 0
+        }],
+        "type": "dinner"
+    },
+    "foodCollection": {
+        "vegeNameList": ["pumpkin"],
+        "grainList": [{
+            "mass": 100,
+            "protein": 0,
+            "name": "bread",
+            "fat": 0,
+            "calorie": 0,
+            "category": "grain",
+            "carbohydrate": 0
+        }],
+        "redMeatList": [],
+        "fruitList": [{
+            "mass": 100,
+            "protein": 1,
+            "name": "pear",
+            "fat": 1,
+            "calorie": 1,
+            "category": "fruit",
+            "carbohydrate": 1
+        }],
+        "whiteMeatList": [{
+            "mass": 100,
+            "protein": 0,
+            "name": "fish",
+            "fat": 0,
+            "calorie": 0,
+            "category": "whiteMeat",
+            "carbohydrate": 0
+        }],
+        "grainNameList": ["bread"],
+        "redMeatNameList": [],
+        "vegeList": [{
+            "mass": 100,
+            "protein": 0,
+            "name": "pumpkin",
+            "fat": 0,
+            "calorie": 0,
+            "category": "vegetable",
+            "carbohydrate": 0
+        }],
+        "fruitNameList": ["pear"],
+        "whiteMeatNameList": ["fish"]
+    }
+}

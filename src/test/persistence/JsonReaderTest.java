@@ -61,7 +61,7 @@ public class JsonReaderTest {
             cc.addFoodTo(pepper, "dinner");
 
             Food banana = cc.makeNewFood("banana", 100, "fruit");
-            cc.addNutritionInfo(apple, 0.3, 0.5, 4.0, 60);
+            cc.addNutritionInfo(banana, 0.3, 0.5, 4.0, 60);
             cc.addFoodTo(banana, "snacks");
 
             assertEquals("a", rc.getName());

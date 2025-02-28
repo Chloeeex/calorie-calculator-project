@@ -1,0 +1,32 @@
+{
+    "lunch": {
+        "foodList": [],
+        "type": "lunch"
+    },
+    "name": "a",
+    "breakfast": {
+        "foodList": [],
+        "type": "breakfast"
+    },
+    "snacks": {
+        "foodList": [],
+        "type": "snacks"
+    },
+    "user": null,
+    "dinner": {
+        "foodList": [],
+        "type": "dinner"
+    },
+    "foodCollection": {
+        "vegeNameList": [],
+        "grainList": [],
+        "redMeatList": [],
+        "fruitList": [],
+        "whiteMeatList": [],
+        "grainNameList": [],
+        "redMeatNameList": [],
+        "vegeList": [],
+        "fruitNameList": [],
+        "whiteMeatNameList": []
+    }
+}
