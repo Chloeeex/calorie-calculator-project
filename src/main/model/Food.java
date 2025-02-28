@@ -112,7 +112,14 @@ public class Food implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("mass", mass);
+        json.put("category", category);
+        json.put("protein", protein);
+        json.put("fat", fat);
+        json.put("carbohydrate", carbohydrate);
+        return json;
     }
 
 }

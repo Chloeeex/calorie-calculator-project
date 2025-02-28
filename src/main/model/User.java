@@ -42,7 +42,10 @@ public class User implements Writable{
 
     // EFFECTS: return true if this and user is the same
     public Boolean compareUsers(User user) {
-        return false;
+        return this.name.equals(user.getName()) &&
+               this.weight == user.getWeight() &&
+               this.height == user.getHeight() &&
+               this.age == user.getAge();
     }
 
     // getters
@@ -64,7 +67,12 @@ public class User implements Writable{
 
     @Override
     public JSONObject toJson() {
-        return null; 
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", name);
+        jsonObject.put("height", height);
+        jsonObject.put("weight", weight);
+        jsonObject.put("age", age);
+        return jsonObject; 
     }
 
 }

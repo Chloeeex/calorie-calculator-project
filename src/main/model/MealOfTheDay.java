@@ -115,11 +115,22 @@ public class MealOfTheDay implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("type", type);
+        jsonObject.put("foodList", foodsToJson());
+        return jsonObject;
     }
  
+    // based on thingiesToJson method in WorkRoom class
+    //  in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
     // EFFECTS: return foods in this meal as a JSON array
     public JSONArray foodsToJson() {
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (Food f : foodList) {
+            jsonArray.put(f.toJson());
+        }
+
+        return jsonArray;
     }
 }

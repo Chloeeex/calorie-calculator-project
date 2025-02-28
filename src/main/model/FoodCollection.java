@@ -329,17 +329,42 @@ public class FoodCollection implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("vegeList", foodsToJson(vegeList));
+        jsonObject.put("fruitList", foodsToJson(fruitList));
+        jsonObject.put("grainList", foodsToJson(grainList));
+        jsonObject.put("redMeatList", foodsToJson(redMeatList));
+        jsonObject.put("whiteMeatList", foodsToJson(whiteMeatList));
+        jsonObject.put("vegeNameList", foodNamesToJson(vegeNameList));
+        jsonObject.put("fruitNameList", foodNamesToJson(fruitNameList));
+        jsonObject.put("grainNameList", foodNamesToJson(grainNameList));
+        jsonObject.put("redMeatNameList", foodNamesToJson(redMeatNameList));
+        jsonObject.put("whiteMeatNameList", foodNamesToJson(whiteMeatNameList));
+        return jsonObject;
     }
 
+    // based on thingiesToJson method in WorkRoom class
+    //  in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
     // EFFECTS: return food that belong to one category in this food collection as a JSON array
-    public JSONArray foodsToJson() {
-        return null;
+    public JSONArray foodsToJson(List<Food> foodList) {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Food f : foodList) {
+            jsonArray.put(f.toJson());
+        }
+
+        return jsonArray;
     }
 
     // EFFECTS: return food names in one category in this food collection as a JSON array
-    public JSONArray foodNamesToJson() {
-        return null;
+    public JSONArray foodNamesToJson(List<String> foodNameList) {
+        JSONArray jsonArray = new JSONArray();
+
+        for (String s : foodNameList) {
+            jsonArray.put(s);
+        }
+
+        return jsonArray;
     }
 
 }
