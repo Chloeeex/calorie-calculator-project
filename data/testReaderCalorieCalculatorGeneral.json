@@ -1,0 +1,115 @@
+{"name" : "a",
+    "user" : {
+        "name" : "Kristen",
+        "weight" : 55,
+        "height" : 168,
+        "age" : 21
+    },
+    "breakfast" : {
+        "type" : "breakfast",
+        "foodList" : [
+            {
+                "name" : "apple",
+                "mass" : 100,
+                "category" : "fruit",
+                "calorie" : 40,
+                "protein" : 0.2,
+                "fat" : 0.2,
+                "carbohydrate" : 3.2
+            }
+        ]
+    },
+    "lunch" : {
+        "type" : "lunch",
+        "foodList" : [
+            {
+                "name" : "chicken",
+                "mass" : 100,
+                "category" : "whiteMeat",
+                "calorie" : 150,
+                "protein" : 20,
+                "fat" : 20,
+                "carbohydrate" : 5
+            }
+        ]
+    },
+    "dinner" : {
+        "type" : "dinner",
+        "foodList" : [
+            {
+                "name" : "pepper",
+                "mass" : 100,
+                "category" : "vegetable",
+                "calorie" : 30,
+                "protein" : 0.5,
+                "fat" : 0.1,
+                "carbohydrate" : 2.1
+            }
+        ]
+    },
+    "snacks" : {
+        "type" : "snacks",
+        "foodList" : [
+            {
+                "name" : "banana",
+                "mass" : 100,
+                "category" : "fruit",
+                "calorie" : 60,
+                "protein" : 0.5,
+                "fat" : 0.3,
+                "carbohydrate" : 4.0
+            }
+        ]
+    },
+    "foodCollection" : {
+        "vegeList" : [
+            {
+                "name" : "pepper",
+                "mass" : 100,
+                "category" : "vegetable",
+                "calorie" : 30,
+                "protein" : 0.5,
+                "fat" : 0.1,
+                "carbohydrate" : 2.1
+            }
+        ],
+        "fruitList" : [
+            {
+                "name" : "apple",
+                "mass" : 100,
+                "category" : "fruit",
+                "calorie" : 40,
+                "protein" : 0.2,
+                "fat" : 0.2,
+                "carbohydrate" : 3.2
+            },
+            {
+                "name" : "banana",
+                "mass" : 100,
+                "category" : "fruit",
+                "calorie" : 60,
+                "protein" : 0.5,
+                "fat" : 0.3,
+                "carbohydrate" : 4.0
+            }
+        ],
+        "grainList" : [],
+        "redMeatList" : [],
+        "whiteMeatList" : [
+            {
+                "name" : "chicken",
+                "mass" : 100,
+                "category" : "whiteMeat",
+                "calorie" : 150,
+                "protein" : 20,
+                "fat" : 20,
+                "carbohydrate" : 5
+            }
+        ],
+        "vegeNameList" : [ "pepper" ],
+        "fruitNameList" : [ "apple", "banana"],
+        "grainNameList" : [],
+        "redMeatNameList" : [],
+        "whiteMeatNameList" : [ "chicken" ]
+    }
+}
