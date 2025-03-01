@@ -1,5 +1,7 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.CalorieCalculator;
@@ -7,17 +9,24 @@ import model.Food;
 import model.FoodCollection;
 import model.MealOfTheDay;
 import model.User;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Represent the calorie calculator application
 public class CalorieCalculatorApp {
 
+    private static final String JSON_STORE = "./data/calorieCalculator.json";
     private CalorieCalculator cc;
+    private JsonWriter writer;
+    private JsonReader reader;
     private Scanner input;
 
     // EFFECTS: initialize and run the calorie callculator application
     public CalorieCalculatorApp() {
         input = new Scanner(System.in);
         cc = new CalorieCalculator("name");
+        writer = new JsonWriter(JSON_STORE);
+        reader = new JsonReader(JSON_STORE);
         start();
     }
 
@@ -49,6 +58,8 @@ public class CalorieCalculatorApp {
         System.out.println("remove: remove a food from a meal");
         System.out.println("view: view all food eaten today");
         System.out.println("s: suggest a new meal based on types of food selected");
+        System.out.println("save: save calorie calculator to file");
+        System.out.println("load: load calorie calculator from file");
         System.out.println("close: close the app");
     }
 
@@ -66,6 +77,10 @@ public class CalorieCalculatorApp {
             viewMeals();
         } else if (command.equals("s")) {
             generateSuggestion();
+        } else if (command.equals("save")) {
+            saveCalorieCalculator();
+        } else if (command.equals("load")) {
+            loadCalorieCalculator();
         } else {
             System.out.println("invalid command...");
         }
@@ -277,13 +292,25 @@ public class CalorieCalculatorApp {
 
     // EFFECTS: save this calorie calculator to file
     public void saveCalorieCalculator() {
-
+        try {
+            writer.open();
+            writer.write(cc);
+            writer.close();
+            System.out.println("calorie calculator: " + cc.getName() + "has been saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("can't save calorie calculator");
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: load calorie calculator from file
     public void loadCalorieCalculator() {
-        
+        try {
+            this.cc = reader.read();
+            System.out.println("calorie calculator: " + cc.getName() + "has been loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("can't load calorie calculator");
+        }
     }
 
     // EFFECTS: display categories that could be assigned to a new food
