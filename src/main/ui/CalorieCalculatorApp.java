@@ -85,6 +85,8 @@ public class CalorieCalculatorApp {
             loadCalorieCalculator();
         } else if (command.equals("check")) {
             printUserInfo();
+        } else if (command.equals("collection")) {
+            viewFoodCollection();
         } else {
             System.out.println("invalid command...");
         }
@@ -297,7 +299,12 @@ public class CalorieCalculatorApp {
 
     // EFFECTS: print all food added to food collection
     public void viewFoodCollection() {
-        
+        FoodCollection collection = cc.getFoodCollection();
+        System.out.println("vegetables: " + collection.getVegeNameList());
+        System.out.println("fruits: " + collection.getFruitNameList());
+        System.out.println("grains: " + collection.getGrainNameList());
+        System.out.println("red meat: " + collection.getRedMeatNameList());
+        System.out.println("white meat: " + collection.getWhiteMeatNameList());
     }
 
     // REQUIRES: the number of food wanted in each category

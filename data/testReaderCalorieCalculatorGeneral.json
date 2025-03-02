@@ -30,6 +30,15 @@
                 "protein" : 20,
                 "fat" : 20,
                 "carbohydrate" : 5
+            },
+            {
+                "name" : "rice",
+                "mass" : 100,
+                "category" : "grain",
+                "calorie" : 200,
+                "protein" : 8,
+                "fat" : 5,
+                "carbohydrate" : 80
             }
         ]
     },
@@ -44,6 +53,15 @@
                 "protein" : 0.5,
                 "fat" : 0.1,
                 "carbohydrate" : 2.1
+            },
+            {
+                "name" : "beef",
+                "mass" : 100,
+                "category" : "redMeat",
+                "calorie" : 180,
+                "protein" : 30,
+                "fat" : 30,
+                "carbohydrate" : 5
             }
         ]
     },
@@ -93,8 +111,28 @@
                 "carbohydrate" : 4.0
             }
         ],
-        "grainList" : [],
-        "redMeatList" : [],
+        "grainList" : [
+            {
+                "name" : "rice",
+                "mass" : 100,
+                "category" : "grain",
+                "calorie" : 200,
+                "protein" : 8,
+                "fat" : 5,
+                "carbohydrate" : 80
+            }
+        ],
+        "redMeatList" : [
+            {
+                "name" : "beef",
+                "mass" : 100,
+                "category" : "redMeat",
+                "calorie" : 180,
+                "protein" : 30,
+                "fat" : 30,
+                "carbohydrate" : 5
+            }
+        ],
         "whiteMeatList" : [
             {
                 "name" : "chicken",
@@ -108,8 +146,8 @@
         ],
         "vegeNameList" : [ "pepper" ],
         "fruitNameList" : [ "apple", "banana"],
-        "grainNameList" : [],
-        "redMeatNameList" : [],
+        "grainNameList" : [ "rice" ],
+        "redMeatNameList" : [ "beef" ],
         "whiteMeatNameList" : [ "chicken" ]
     }
 }
