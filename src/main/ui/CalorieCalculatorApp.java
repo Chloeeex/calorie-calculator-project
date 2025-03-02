@@ -58,6 +58,7 @@ public class CalorieCalculatorApp {
         System.out.println("add: add a new food to a meal");
         System.out.println("remove: remove a food from a meal");
         System.out.println("view: view all food eaten today");
+        System.out.println("collection: view all food recorded");
         System.out.println("s: suggest a new meal based on types of food selected");
         System.out.println("save: save calorie calculator to file");
         System.out.println("load: load calorie calculator from file");
@@ -292,6 +293,11 @@ public class CalorieCalculatorApp {
         System.out.println(dinner.getFoodNameList());
         System.out.println("snacks: ");
         System.out.println(snacks.getFoodNameList());
+    }
+
+    // EFFECTS: print all food added to food collection
+    public void viewFoodCollection() {
+        
     }
 
     // REQUIRES: the number of food wanted in each category
