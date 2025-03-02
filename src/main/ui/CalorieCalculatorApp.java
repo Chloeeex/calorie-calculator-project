@@ -8,7 +8,6 @@ import model.CalorieCalculator;
 import model.Food;
 import model.FoodCollection;
 import model.MealOfTheDay;
-import model.User;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -54,6 +53,7 @@ public class CalorieCalculatorApp {
         System.out.println("what would you like to do today?");
         System.out.println("r: register as a new user");
         System.out.println("u: update user information");
+        System.out.println("check: check current user information");
         System.out.println("add: add a new food to a meal");
         System.out.println("remove: remove a food from a meal");
         System.out.println("view: view all food eaten today");
@@ -81,6 +81,8 @@ public class CalorieCalculatorApp {
             saveCalorieCalculator();
         } else if (command.equals("load")) {
             loadCalorieCalculator();
+        } else if (command.equals("check")) {
+            printUserInfo();
         } else {
             System.out.println("invalid command...");
         }
@@ -117,24 +119,30 @@ public class CalorieCalculatorApp {
 
     }
 
+    // EFFECTS: print current user information
+    public void printUserInfo() {
+
+    }
+
     // MODIFIES: this
     // EFFECTS: make a new food, add nutrition info, and add it into a meal and the
     // food collection
     public void processFoodAddition() {
-        Food NewFood = makeNewFood();
-        while (NewFood == null) {
-            NewFood = makeNewFood();
+        Food newFood = makeNewFood();
+        while (newFood == null) {
+            newFood = makeNewFood();
         }
 
-        addNutritionInfo(NewFood);
+        addNutritionInfo(newFood);
 
-        Boolean successAddFood = addFoodToMeal(NewFood);
+        Boolean successAddFood = addFoodToMeal(newFood);
         while (!successAddFood) {
-            successAddFood = addFoodToMeal(NewFood);
+            successAddFood = addFoodToMeal(newFood);
         }
     }
 
-    // EFFECTS: make a new food, return the new food if the food is successfuly made, 
+    // EFFECTS: make a new food, return the new food if the food is successfuly
+    // made,
     // return null if not
     public Food makeNewFood() {
         System.out.println("what is the name of this food?");
@@ -144,26 +152,23 @@ public class CalorieCalculatorApp {
         System.out.println("this food is a kind of:");
         displayFoodCategories();
         String command = input.next();
-        Food food = null;
         if (command.equals("v")) {
-            food = cc.makeNewFood(foodName, mass, "vegetable");
+            command = "vegetable";
         } else if (command.equals("f")) {
-            food = cc.makeNewFood(foodName, mass, "fruit");
+            command = "fruit";
         } else if (command.equals("g")) {
-            food = cc.makeNewFood(foodName, mass, "grain");
+            command = "grain";
         } else if (command.equals("rm")) {
-            food = cc.makeNewFood(foodName, mass, "redMeat");
+            command = "redMeat";
         } else if (command.equals("wm")) {
-            food = cc.makeNewFood(foodName, mass, "whiteMeat");
+            command = "whiteMeat";
         } else {
             System.out.println("sorry...this kind of food is not supported");
             return null;
         }
         System.out.println("new food has been made!");
-        return food;
-    } 
-    // TODO:
-
+        return cc.makeNewFood(foodName, mass, command);
+    }
 
     // MODIFIES: this
     // EFFECTS: add nutrition information to food
@@ -182,7 +187,8 @@ public class CalorieCalculatorApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: add food to a specified meal and to the food collection, return true if the 
+    // EFFECTS: add food to a specified meal and to the food collection, return true
+    // if the
     // food is successfully added, return false if not
     public Boolean addFoodToMeal(Food food) {
         System.out.println("do you want to add this food into:");
@@ -232,7 +238,7 @@ public class CalorieCalculatorApp {
         while (true) {
             String command = input.next();
             if (command.equals("b")) {
-                mealType = "breakfast"; 
+                mealType = "breakfast";
                 break;
             } else if (command.equals("l")) {
                 mealType = "lunch";
@@ -246,10 +252,10 @@ public class CalorieCalculatorApp {
             } else {
                 System.out.println("please specify which meal you want to remove a food");
             }
-        } 
+        }
         return mealType;
     }
-    
+
     // EFFECTS: print all food added to meals
     public void viewMeals() {
         MealOfTheDay breakfast = cc.getBreakfast();
@@ -266,9 +272,10 @@ public class CalorieCalculatorApp {
         System.out.println(snacks.getFoodNameList());
     }
 
-    // REQUIRES: the number of food wanted in each category 
+    // REQUIRES: the number of food wanted in each category
     // can not exceed the number of currently available food
-    // EFFECTS: generate a combination of food given number of food wanted in each cateory
+    // EFFECTS: generate a combination of food given number of food wanted in each
+    // cateory
     public void generateSuggestion() {
         FoodCollection collection = cc.getFoodCollection();
         System.out.println("how many types of vegetable do you want for this meal?");
@@ -296,7 +303,7 @@ public class CalorieCalculatorApp {
             writer.open();
             writer.write(cc);
             writer.close();
-            System.out.println("calorie calculator: " + cc.getName() + "has been saved to " + JSON_STORE);
+            System.out.println("calorie calculator: " + cc.getName() + " has been saved to " + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("can't save calorie calculator");
         }
@@ -307,7 +314,7 @@ public class CalorieCalculatorApp {
     public void loadCalorieCalculator() {
         try {
             this.cc = reader.read();
-            System.out.println("calorie calculator: " + cc.getName() + "has been loaded from " + JSON_STORE);
+            System.out.println("calorie calculator: " + cc.getName() + " has been loaded from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("can't load calorie calculator");
         }
@@ -316,9 +323,9 @@ public class CalorieCalculatorApp {
     // EFFECTS: display categories that could be assigned to a new food
     public void displayFoodCategories() {
         System.out.println("v: vegetable");
-        System.out.println("f: fruit"); 
-        System.out.println("g: grain"); 
-        System.out.println("rm: red meat"); 
+        System.out.println("f: fruit");
+        System.out.println("g: grain");
+        System.out.println("rm: red meat");
         System.out.println("wm: white meat");
     }
 
