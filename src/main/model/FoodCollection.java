@@ -308,6 +308,7 @@ public class FoodCollection implements Writable {
         return whiteMeatNameList;
     }
 
+    // EFFECTS: return this as a JSON object
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
@@ -339,6 +340,9 @@ public class FoodCollection implements Writable {
         return jsonArray;
     }
 
+    // based on thingiesToJson method in WorkRoom class
+    // in JSONSERIALIZATIONDEMO
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
     // EFFECTS: return food names in one category in this food collection as a JSON
     // array
     public JSONArray foodNamesToJson(List<String> foodNameList) {

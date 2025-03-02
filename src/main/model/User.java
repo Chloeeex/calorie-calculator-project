@@ -65,6 +65,7 @@ public class User implements Writable {
         return name;
     }
 
+    // EFFECTS: return this as a JSON object
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();

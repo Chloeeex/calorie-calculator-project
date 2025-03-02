@@ -8,8 +8,8 @@ import org.json.JSONObject;
 
 import model.CalorieCalculator;
 
-// // based on JsonWriter class in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
-// represent a writer that writes JSON representations of components of the calorie calculator into file
+// based on JsonWriter class in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
+// represent a writer that writes JSON representations of the calorie calculator into file
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;

@@ -13,7 +13,7 @@ import model.CalorieCalculator;
 import model.Food;
 
 // based on JsonReader class in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
-// represent a reader that reads JSON data of components of the calorie calculator from file
+// represent a reader that reads JSON data of the calorie calculator from file
 public class JsonReader {
     private String source;
 

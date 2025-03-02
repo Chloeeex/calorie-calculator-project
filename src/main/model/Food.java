@@ -110,6 +110,7 @@ public class Food implements Writable {
         return this.category;
     }
 
+    // EFFECTS: return this as a json object
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

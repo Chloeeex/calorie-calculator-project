@@ -111,6 +111,7 @@ public class MealOfTheDay implements Writable {
         return foodNameList;
     }
 
+    // EFFECTS: return this as a JSON object
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();

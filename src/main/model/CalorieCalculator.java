@@ -7,13 +7,13 @@ import persistence.Writable;
 // represent a calorie calculator
 public class CalorieCalculator implements Writable {
 
-    String name;
-    User user;
-    MealOfTheDay breakfast;
-    MealOfTheDay lunch;
-    MealOfTheDay dinner;
-    MealOfTheDay snacks;
-    FoodCollection foodCollection;
+    private String name;
+    private User user;
+    private MealOfTheDay breakfast;
+    private MealOfTheDay lunch;
+    private MealOfTheDay dinner;
+    private MealOfTheDay snacks;
+    private FoodCollection foodCollection;
 
     // construct a new calorie calculator with a name and no user, 
     // empty meals(breakfast, lunch, dinner, snacks), no food, and empty food collection
@@ -94,6 +94,7 @@ public class CalorieCalculator implements Writable {
         } 
     }
 
+    // EFFECTS: return this as a JSON object
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
