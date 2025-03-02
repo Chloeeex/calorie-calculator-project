@@ -8,6 +8,7 @@ import model.CalorieCalculator;
 import model.Food;
 import model.FoodCollection;
 import model.MealOfTheDay;
+import model.User;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -121,7 +122,28 @@ public class CalorieCalculatorApp {
 
     // EFFECTS: print current user information
     public void printUserInfo() {
-
+        User user = cc.getUser();
+        if (user == null) {
+            System.out.println("There is no user");
+            return;
+        }
+        System.out.println("user: ");
+        System.out.println("name: " + user.getName());
+        if (user.getWeight() <= 0) {
+            System.out.println("weight: not been added yet");
+        } else {
+            System.out.println("weight: " + user.getWeight() + " kg");
+        }
+        if (user.getHeight() <= 0) {
+            System.out.println("height: not been added yet");
+        } else {
+            System.out.println("height: " + user.getHeight() + " cm");
+        }
+        if (user.getAge() <= 0) {
+            System.out.println("age: not been added yet");
+        } else {
+            System.out.println("age: " + user.getAge());
+        }
     }
 
     // MODIFIES: this
