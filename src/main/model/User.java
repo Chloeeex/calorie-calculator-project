@@ -5,14 +5,14 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represent a user with name, weight(kg), height(cm), and age
-public class User implements Writable{
+public class User implements Writable {
 
     private String name;
     private double weight;
     private double height;
     private int age;
 
-    // EFFECTS: create a new user with a name, 
+    // EFFECTS: create a new user with a name,
     // and weight, height, and age being null
     public User(String name) {
         this.name = name;
@@ -42,10 +42,10 @@ public class User implements Writable{
 
     // EFFECTS: return true if this and user is the same
     public Boolean compareUsers(User user) {
-        return this.name.equals(user.getName()) &&
-               this.weight == user.getWeight() &&
-               this.height == user.getHeight() &&
-               this.age == user.getAge();
+        return this.name.equals(user.getName())
+                && this.weight == user.getWeight()
+                && this.height == user.getHeight()
+                && this.age == user.getAge();
     }
 
     // getters
@@ -72,7 +72,7 @@ public class User implements Writable{
         jsonObject.put("height", height);
         jsonObject.put("weight", weight);
         jsonObject.put("age", age);
-        return jsonObject; 
+        return jsonObject;
     }
 
 }

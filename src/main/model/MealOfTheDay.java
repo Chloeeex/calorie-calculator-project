@@ -13,7 +13,8 @@ public class MealOfTheDay implements Writable {
     private String type;
     private List<Food> foodList;
 
-    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner, snacks) and
+    // EFFECTS: create a new meal with a type (one of breakfast, lunch, dinner,
+    // snacks) and
     // an empty food list
     public MealOfTheDay(String type) {
         this.type = type;
@@ -21,7 +22,7 @@ public class MealOfTheDay implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: add the food into this meal, 
+    // EFFECTS: add the food into this meal,
     // if food is already in this meal, do nothing
     public void addFood(Food food) {
         if (!foodList.contains(food)) {
@@ -65,24 +66,21 @@ public class MealOfTheDay implements Writable {
 
     // EFFECTS: return true if this is same as meal
     public Boolean compareMeals(MealOfTheDay meal) {
-        return this.type.equals(meal.getType()) &&
-               compareFoodLists(foodList, meal.getFoodList());
+        return this.type.equals(meal.getType())
+                && compareFoodLists(foodList, meal.getFoodList());
     }
 
     // EFFECTS: return true if fl1 and fl2 are the same
     public Boolean compareFoodLists(List<Food> fl1, List<Food> fl2) {
-        if (fl1.size() == fl2.size()) {
-            if (fl1.isEmpty() && fl2.isEmpty()) {
-                return true;
-            }
-            for (int index = 0; index <= fl1.size()-1; index++) {
-                if (!fl1.get(index).compareFood(fl2.get(index))) {
-                    return false;
-                }
-            }
-            return true;
+        if (fl1.size() != fl2.size()) {
+            return false;
         }
-        return false;
+        for (int index = 0; index <= fl1.size() - 1; index++) {
+            if (!fl1.get(index).compareFood(fl2.get(index))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // EFFECTS: calculate total calories intake of this meal (in kcal)
@@ -120,9 +118,10 @@ public class MealOfTheDay implements Writable {
         jsonObject.put("foodList", foodsToJson());
         return jsonObject;
     }
- 
+
     // based on thingiesToJson method in WorkRoom class
-    //  in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
+    // in JSONSERIALIZATIONDEMO
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
     // EFFECTS: return foods in this meal as a JSON array
     public JSONArray foodsToJson() {
         JSONArray jsonArray = new JSONArray();

@@ -11,8 +11,6 @@ import org.json.JSONObject;
 
 import model.CalorieCalculator;
 import model.Food;
-import model.FoodCollection;
-import model.MealOfTheDay;
 
 // based on JsonReader class in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 // represent a reader that reads JSON data of components of the calorie calculator from file
@@ -60,7 +58,6 @@ public class JsonReader {
         return cc;
     }
 
-
     // EFFECTS: parse food from JSON object and return it
     private Food parseFood(JSONObject jsonObject) {
         String name = jsonObject.getString("name");
@@ -79,7 +76,8 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse food collection of vegetable from JSON object and add it to calorie calculator
+    // EFFECTS: parse food collection of vegetable from JSON object and add it to
+    // calorie calculator
     private void addFoodCollectionVege(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject fc = (JSONObject) jsonObject.get("foodCollection");
         JSONArray vl = fc.getJSONArray("vegeList");
@@ -90,7 +88,8 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse food collection of fruit from JSON object and add it to calorie calculator
+    // EFFECTS: parse food collection of fruit from JSON object and add it to
+    // calorie calculator
     private void addFoodCollectionFruit(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject fc = (JSONObject) jsonObject.get("foodCollection");
         JSONArray fl = fc.getJSONArray("fruitList");
@@ -101,7 +100,8 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse food collection of grain from JSON object and add it to calorie calculator
+    // EFFECTS: parse food collection of grain from JSON object and add it to
+    // calorie calculator
     private void addFoodCollectionGrain(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject fc = (JSONObject) jsonObject.get("foodCollection");
         JSONArray gl = fc.getJSONArray("grainList");
@@ -112,7 +112,8 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse food collection of red meat from JSON object and add it to calorie calculator
+    // EFFECTS: parse food collection of red meat from JSON object and add it to
+    // calorie calculator
     private void addFoodCollectionRedMeat(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject fc = (JSONObject) jsonObject.get("foodCollection");
         JSONArray rml = fc.getJSONArray("redMeatList");
@@ -123,7 +124,8 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse food collection of red meat from JSON object and add it to calorie calculator
+    // EFFECTS: parse food collection of red meat from JSON object and add it to
+    // calorie calculator
     private void addFoodCollectionWhiteMeat(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject fc = (JSONObject) jsonObject.get("foodCollection");
         JSONArray wml = fc.getJSONArray("whiteMeatList");
@@ -134,7 +136,7 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse breakfast from JSON object and add them to calorie calculator 
+    // EFFECTS: parse breakfast from JSON object and add them to calorie calculator
     private void addBreakfast(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject breakfast = (JSONObject) jsonObject.get("breakfast");
         JSONArray bfl = breakfast.getJSONArray("foodList");
@@ -145,7 +147,7 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse lunch from JSON object and add them to calorie calculator 
+    // EFFECTS: parse lunch from JSON object and add them to calorie calculator
     private void addLunch(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject lunch = (JSONObject) jsonObject.get("lunch");
         JSONArray lfl = lunch.getJSONArray("foodList");
@@ -156,7 +158,7 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse dinner from JSON object and add them to calorie calculator 
+    // EFFECTS: parse dinner from JSON object and add them to calorie calculator
     private void addDinner(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject dinner = (JSONObject) jsonObject.get("dinner");
         JSONArray dfl = dinner.getJSONArray("foodList");
@@ -167,7 +169,7 @@ public class JsonReader {
     }
 
     // MODIFIES: cc
-    // EFFECTS: parse lunch from JSON object and add them to calorie calculator 
+    // EFFECTS: parse lunch from JSON object and add them to calorie calculator
     private void addSnacks(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject snacks = (JSONObject) jsonObject.get("snacks");
         JSONArray sfl = snacks.getJSONArray("foodList");
@@ -182,12 +184,12 @@ public class JsonReader {
     private void addUser(CalorieCalculator cc, JSONObject jsonObject) {
         JSONObject u = (JSONObject) jsonObject.optJSONObject("user");
         if (u != null) {
-        String name = u.getString("name");
-        cc.register(name);
-        double height = u.getDouble("height");
-        double weight = u.getDouble("weight");
-        int age = u.getInt("age");
-        cc.updateUserInfo(height, weight, age);
+            String name = u.getString("name");
+            cc.register(name);
+            double height = u.getDouble("height");
+            double weight = u.getDouble("weight");
+            int age = u.getInt("age");
+            cc.updateUserInfo(height, weight, age);
         }
     }
 

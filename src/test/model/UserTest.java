@@ -43,7 +43,7 @@ public class UserTest {
     @Test
     public void testCompareUsersDifferentByName() {
         User u2 = new User("Chloe");
-        assertTrue(u1.compareUsers(u2));
+        assertFalse(u1.compareUsers(u2));
     }
 
     @Test
@@ -80,6 +80,18 @@ public class UserTest {
         u2.setHeight(168);
         u2.setAge(20);
         assertFalse(u1.compareUsers(u2));
+    }
+
+    @Test
+    public void testCompareUsersSame() {
+        u1.setWeight(55);
+        u1.setHeight(168);
+        u1.setAge(21);
+        User u2 = new User("Kristen");
+        u2.setWeight(55);
+        u2.setHeight(168);
+        u2.setAge(21);
+        assertTrue(u1.compareUsers(u2));
     }
 
 }

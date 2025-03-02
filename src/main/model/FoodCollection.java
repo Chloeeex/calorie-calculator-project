@@ -38,7 +38,8 @@ public class FoodCollection implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECTS: add food and its name into the food collection, corresponding to the food's
+    // EFFECTS: add food and its name into the food collection, corresponding to the
+    // food's
     // category,
     // if food with same name is already in collection, do nothing
     public void addFood(Food food) {
@@ -57,7 +58,8 @@ public class FoodCollection implements Writable {
     }
 
     // MODIFIES: foodList, foodNameList
-    // EFFECTS: add food into foodList and name of food into foodNameList, if already in foodList
+    // EFFECTS: add food into foodList and name of food into foodNameList, if
+    // already in foodList
     // and foodNameList, do nothing
     public void addFoodToLists(Food food, List<Food> foodList, List<String> foodNameList) {
         String foodName = food.getName();
@@ -76,7 +78,8 @@ public class FoodCollection implements Writable {
         }
     }
 
-    // EFFECTS: return true if there is no food nor food name in this food collection
+    // EFFECTS: return true if there is no food nor food name in this food
+    // collection
     public Boolean isFoodCollectionEmpty() {
         if (isThereNoFruit() && isThereNoVege() && isThereNoGrain() && isThereNoRedMeat() && isThereNoWhiteMeat()) {
             return true;
@@ -111,7 +114,8 @@ public class FoodCollection implements Writable {
         return false;
     }
 
-    // REQUIRES: if a food is in red meat list its name must be in red meat name list
+    // REQUIRES: if a food is in red meat list its name must be in red meat name
+    // list
     // EFFECTS: return true if there is no food nor food name in the red meat lists
     public Boolean isThereNoRedMeat() {
         if (redMeatList.isEmpty()) {
@@ -120,8 +124,10 @@ public class FoodCollection implements Writable {
         return false;
     }
 
-    // REQUIRES: if a food is in white meat list its name must be in white meat name list
-    // EFFECTS: return true if there is no food nor food name in the white meat lists
+    // REQUIRES: if a food is in white meat list its name must be in white meat name
+    // list
+    // EFFECTS: return true if there is no food nor food name in the white meat
+    // lists
     public Boolean isThereNoWhiteMeat() {
         if (whiteMeatList.isEmpty()) {
             return true;
@@ -131,50 +137,25 @@ public class FoodCollection implements Writable {
 
     // EFFECTS: return true if collection is same as this
     public Boolean compareCollections(FoodCollection collection) {
-        return this.compareFoodLists(vegeList, collection.getVegeList()) &&
-               this.compareFoodLists(fruitList, collection.getFruitList()) &&
-               this.compareFoodLists(grainList, collection.getGrainList()) &&
-               this.compareFoodLists(redMeatList, collection.getRedMeatList()) &&
-               this.compareFoodLists(whiteMeatList, collection.getWhiteMeatList()) &&
-               this.compareNameLists(vegeNameList, collection.getVegeNameList()) &&
-               this.compareNameLists(fruitNameList, collection.getFruitNameList()) &&
-               this.compareNameLists(grainNameList, collection.getGrainNameList()) &&
-               this.compareNameLists(redMeatNameList, collection.getRedMeatNameList()) &&
-               this.compareNameLists(whiteMeatNameList, collection.getWhiteMeatNameList());
+        return this.compareFoodLists(vegeList, collection.getVegeList())
+                && this.compareFoodLists(fruitList, collection.getFruitList())
+                && this.compareFoodLists(grainList, collection.getGrainList())
+                && this.compareFoodLists(redMeatList, collection.getRedMeatList())
+                && this.compareFoodLists(whiteMeatList, collection.getWhiteMeatList());
     }
 
     // EFFECTS: return true if fl1 and fl2 contain the same food
     public Boolean compareFoodLists(List<Food> fl1, List<Food> fl2) {
-        if (fl1.size() == fl2.size()) {
-            if (fl1.isEmpty() && fl2.isEmpty()) {
-                return true;
-            }
-            for (int index = 0; index <= fl1.size()-1; index++) {
-                if (!fl1.get(index).compareFood(fl2.get(index))) {
-                    return false;
-                }
-            }
-            return true;
+        if (fl1.size() != fl2.size()) {
+            return false;
         }
-        return false;
-    }
-
-    // EFFECTS: return true if fnl1 and fnl2 contain the same food names
-    public Boolean compareNameLists(List<String> fnl1, List<String> fnl2) {
-        if (fnl1.size() == fnl2.size()) {
-            if (fnl1.isEmpty() && fnl2.isEmpty()) {
-                return true;
+        for (int index = 0; index <= fl1.size() - 1; index++) {
+            if (!fl1.get(index).compareFood(fl2.get(index))) {
+                return false;
             }
-            for (int index = 0; index <= fnl1.size()-1; index++) {
-                if (!fnl1.get(index).equals(fnl2.get(index))) {
-                    return false;
-                }
-            }
-            return true;
         }
-        return false;
+        return true;
     }
-    
 
     // REQUIRES: n <= number of vegetables in this food collection
     // EFFECTS: suggest random n kinds of vegetables from this food collection
@@ -246,7 +227,8 @@ public class FoodCollection implements Writable {
         return whiteMeatSuggestion;
     }
 
-    // REQUIRES: v, f, g, rm, wm <= number of vegetables, fruits, grain, red meat, white meat
+    // REQUIRES: v, f, g, rm, wm <= number of vegetables, fruits, grain, red meat,
+    // white meat
     // in this food collection
     // EFFECTS: suggest a combinition with v vegetables, f fruits, g grain,
     // rm red meat, wm white meat, from this food collection
@@ -326,7 +308,6 @@ public class FoodCollection implements Writable {
         return whiteMeatNameList;
     }
 
-
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
@@ -344,8 +325,10 @@ public class FoodCollection implements Writable {
     }
 
     // based on thingiesToJson method in WorkRoom class
-    //  in JSONSERIALIZATIONDEMO https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
-    // EFFECTS: return food that belong to one category in this food collection as a JSON array
+    // in JSONSERIALIZATIONDEMO
+    // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
+    // EFFECTS: return food that belong to one category in this food collection as a
+    // JSON array
     public JSONArray foodsToJson(List<Food> foodList) {
         JSONArray jsonArray = new JSONArray();
 
@@ -356,7 +339,8 @@ public class FoodCollection implements Writable {
         return jsonArray;
     }
 
-    // EFFECTS: return food names in one category in this food collection as a JSON array
+    // EFFECTS: return food names in one category in this food collection as a JSON
+    // array
     public JSONArray foodNamesToJson(List<String> foodNameList) {
         JSONArray jsonArray = new JSONArray();
 

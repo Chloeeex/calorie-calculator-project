@@ -26,6 +26,12 @@ public class FoodTest {
     }
 
     @Test
+    public void testCompareFoodDifferentOneNull() {
+        Food food2 = null;
+        assertFalse(food1.compareFood(food2));
+    }
+
+    @Test
     public void testCompareFoodDifferentByCalorie() {
         food1.setCalorie(15);
         food1.setCarbohydrate(3.3);

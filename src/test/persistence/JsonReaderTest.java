@@ -4,7 +4,7 @@ import static org.junit.Assert.fail;
 
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import model.CalorieCalculator;
@@ -56,9 +56,17 @@ public class JsonReaderTest {
             cc.addNutritionInfo(chicken, 20, 20, 5, 150);
             cc.addFoodTo(chicken, "lunch");
 
+            Food rice = cc.makeNewFood("rice", 100, "grain");
+            cc.addNutritionInfo(rice, 5, 8, 80, 200);
+            cc.addFoodTo(rice, "lunch");
+
             Food pepper = cc.makeNewFood("pepper", 100, "vegetable");
             cc.addNutritionInfo(pepper, 0.1, 0.5, 2.1, 30);
             cc.addFoodTo(pepper, "dinner");
+
+            Food beef = cc.makeNewFood("beef", 100, "redMeat");
+            cc.addNutritionInfo(beef, 30, 30, 5, 180);
+            cc.addFoodTo(beef, "dinner");
 
             Food banana = cc.makeNewFood("banana", 100, "fruit");
             cc.addNutritionInfo(banana, 0.3, 0.5, 4.0, 60);

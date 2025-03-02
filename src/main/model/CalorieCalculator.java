@@ -58,7 +58,7 @@ public class CalorieCalculator implements Writable {
     // REQUIRES: meal with mealType must be present in this calorie calculator
     // MODIFIES: this
     // EFFECTS: add food to meal with mealType and the food collection
-    public void addFoodTo(Food food, String mealType){
+    public void addFoodTo(Food food, String mealType) {
         addFoodToCollection(food);
         if (mealType.equals("breakfast")) {
             breakfast.addFood(food);
@@ -99,7 +99,7 @@ public class CalorieCalculator implements Writable {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", name);
         if (user != null) {
-        jsonObject.put("user", user.toJson());
+            jsonObject.put("user", user.toJson());
         } else {
             jsonObject.put("user", JSONObject.NULL);
         }

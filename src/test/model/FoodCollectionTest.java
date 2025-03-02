@@ -317,6 +317,26 @@ public class FoodCollectionTest {
         assertFalse(collection.compareCollections(collec2));
         collection.addFood(beef);
         assertFalse(collection.compareCollections(collec2));
+        FoodCollection collec3 = new FoodCollection();
+        FoodCollection collec4 = new FoodCollection();
+        collec3.addFood(apple);
+        collec4.addFood(banana);
+        assertFalse(collec3.compareCollections(collec4));
+        FoodCollection collec5 = new FoodCollection();
+        FoodCollection collec6 = new FoodCollection();
+        collec5.addFood(fish);
+        collec6.addFood(chicken);
+        assertFalse(collec5.compareCollections(collec6));
+        FoodCollection collec7 = new FoodCollection();
+        FoodCollection collec8 = new FoodCollection();
+        collec7.addFood(rice);
+        collec8.addFood(bread);
+        assertFalse(collec7.compareCollections(collec8));
+        FoodCollection collec9 = new FoodCollection();
+        FoodCollection collec10 = new FoodCollection();
+        collec9.addFood(beef);
+        collec10.addFood(lamb);
+        assertFalse(collec9.compareCollections(collec10));
     }
 
     @Test
@@ -348,6 +368,18 @@ public class FoodCollectionTest {
     }
 
     @Test
+    public void testCompareFoodListsDifferentOneEmpty() {
+        List<Food> fl1 = new ArrayList<>();
+        List<Food> fl2 = new ArrayList<>();
+        fl1.add(apple);
+        assertFalse(collection.compareFoodLists(fl1, fl2));
+        List<Food> fl3 = new ArrayList<>();
+        List<Food> fl4 = new ArrayList<>();
+        fl4.add(apple);
+        assertFalse(collection.compareFoodLists(fl3, fl4));
+    }
+
+    @Test
     public void testCompareFoodListsSame() {
         List<Food> fl1 = new ArrayList<>();
         List<Food> fl2 = new ArrayList<>();
@@ -359,40 +391,6 @@ public class FoodCollectionTest {
         fl2.add(rice);
         assertTrue(collection.compareFoodLists(fl1, fl2));
 
-    }
-
-    @Test
-    public void testCompareNameListsDifferentSize() {
-        List<String> fnl1 = new ArrayList<>();
-        List<String> fnl2 = new ArrayList<>();
-        fnl1.add("lamb");
-        fnl2.add("lamb");
-        fnl2.add("beef");
-        assertFalse(collection.compareNameLists(fnl1, fnl2));
-    }
-
-    @Test
-    public void testCompareNameListsDifferentContain() {
-        List<String> fnl1 = new ArrayList<>();
-        List<String> fnl2 = new ArrayList<>();
-        fnl1.add("lamb");
-        fnl2.add("lamb");
-        fnl1.add("beef");
-        fnl2.add("rice");
-        assertFalse(collection.compareNameLists(fnl1, fnl2));
-    }
-
-    @Test
-    public void testCompareNameListsSame() {
-        List<String> fnl1 = new ArrayList<>();
-        List<String> fnl2 = new ArrayList<>();
-        assertTrue(collection.compareNameLists(fnl1, fnl2));
-        fnl1.add("lamb");
-        fnl2.add("lamb");
-        assertTrue(collection.compareNameLists(fnl1, fnl2));
-        fnl1.add("fish");
-        fnl2.add("fish");
-        assertTrue(collection.compareNameLists(fnl1, fnl2));
     }
 
     @Test
