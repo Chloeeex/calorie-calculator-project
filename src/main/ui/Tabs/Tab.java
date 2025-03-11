@@ -6,14 +6,15 @@ import ui.CalorieCalculatorGUI;
 
 // represent a tab
 public abstract class Tab extends JPanel {
+    private final CalorieCalculatorGUI controller;
 
     // REQUIRES: CalorieCalculatorGUI controller that holds this tab
     public Tab(CalorieCalculatorGUI controller) {
-
+        this.controller = controller;
     }
 
     // EFFECTS: return the CalorieCalculatorGUI controller for this tab
     public CalorieCalculatorGUI getController() {
-        return null;
+        return this.controller;
     }
 }
