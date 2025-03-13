@@ -35,6 +35,7 @@ public abstract class MealTab extends Tab
 
     private static final String addString = "Add";
     private static final String removeString = "Remove";
+    private JButton removeButton;
 
     // REQUIRES: CalorieCalculator controller that holds this tab
     // EFFECTS: make general page for meal that displays all foods added, plus add and remove button
@@ -65,7 +66,7 @@ public abstract class MealTab extends Tab
     private void placeButtons() {
         JButton addButton = new JButton(addString);
         addButton.addActionListener(new AddListener());
-        JButton removeButton = new JButton(removeString);
+        removeButton = new JButton(removeString);
         removeButton.addActionListener(new RemovedListener());
 
         JPanel buttonPanel = new JPanel();
@@ -106,6 +107,18 @@ public abstract class MealTab extends Tab
     }
 
     class RemovedListener implements ActionListener {
+        // MODIFIES: this
+        // EFFECTS: if a food is selected, remove selected food from this meal
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            Food food = (Food)listOfFood.getSelectedValue();
+            listModel.removeElement(food);
+            getController().getCalorieCalculator().removeFoodFrom(food, meal);
 
+            int size = listModel.getSize();
+            if (size == 0) {
+                removeButton.setEnabled(false);
+            }
+        }
     }
 }
