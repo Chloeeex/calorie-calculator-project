@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -40,7 +41,6 @@ public abstract class MealTab extends Tab
     public MealTab(CalorieCalculatorGUI controller, String meal) {
         super(controller);
         this.meal = meal;
-        infoPanel = new PanelToPutFoodInfo();
 
         setLayout(new BorderLayout());
 
@@ -55,26 +55,32 @@ public abstract class MealTab extends Tab
         listOfFood.setVisibleRowCount(20);
         JScrollPane listJScrollPane = new JScrollPane(listOfFood);
 
+        add(listJScrollPane, BorderLayout.CENTER);
+        placeButtons();
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: place Add button and remove button on this
+    private void placeButtons() {
         JButton addButton = new JButton(addString);
+        addButton.addActionListener(new AddListener());
+        JButton removeButton = new JButton(removeString);
+        removeButton.addActionListener(new RemovedListener());
 
-    }
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
+        buttonPanel.add(addButton);
+        buttonPanel.add(removeButton);
 
-    // MODIFIES: this
-    // EFFECTS: add Add button that will direct user to make and add a new food in meal when clicked
-    private void placeAddButton() {
-
-    }
-
-    // MODIFIES: this
-    // EFFECTS: add Remove button that removes selected food from meal when clicked
-    private void placeRemoveButton() {
-
+        this.add(buttonPanel, BorderLayout.PAGE_END);
     }
 
     // MODIFIES: this
     // EFFECTS: show a dialog with spaces to type info for making a new food,
-    // add food to meal
+    // add the food created to meal
     private void addFood(String meal) {
+        infoPanel = new PanelToPutFoodInfo();
         int result = JOptionPane.showConfirmDialog(this.getController(), infoPanel, "Enter New Food Info", 
                                                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (result == JOptionPane.OK_CANCEL_OPTION) {
@@ -90,41 +96,6 @@ public abstract class MealTab extends Tab
             getController().getCalorieCalculator().addFoodTo(food, meal);
             listModel.addElement(food);
         }
-    }
-
-    // EFFECTS: make the panel for putting food info and return it
-    private JPanel setPanelForInputFoodInfo() {
-        JPanel foodInfoInput = new JPanel(new GridLayout(7, 2));
-        JLabel inputName = new JLabel("Name:");
-        JTextField nameField = new JTextField();
-        foodInfoInput.add(inputName);
-        foodInfoInput.add(nameField);
-        JLabel inputCategory = new JLabel("Category: ");
-        String[] categoryStrings = {"vegetable", "fruit", "grain", "redMeat", "whiteMeat"};
-        JComboBox<String> categoryList = new JComboBox<>(categoryStrings);
-        foodInfoInput.add(inputCategory);
-        foodInfoInput.add(categoryList);
-        JLabel inputMass = new JLabel("Mass(g): ");
-        JTextField massField = new JTextField();
-        foodInfoInput.add(inputMass);
-        foodInfoInput.add(massField);
-        JLabel inputCalorie = new JLabel("Calorie(kcal/100g):");
-        JTextField calorieField = new JTextField();
-        foodInfoInput.add(inputCalorie);
-        foodInfoInput.add(calorieField);
-        JLabel inputCarbohydrate = new JLabel("Carbohydrate(g/100g):");
-        JTextField carbohydrateField = new JTextField();
-        foodInfoInput.add(inputCarbohydrate);
-        foodInfoInput.add(carbohydrateField);
-        JLabel inputProtein = new JLabel("Protein(g/100g):");
-        JTextField proteinField = new JTextField();
-        foodInfoInput.add(inputProtein);
-        foodInfoInput.add(proteinField);
-        JLabel inputFat = new JLabel("Fat(g/100g):");
-        JTextField fatField = new JTextField();
-        foodInfoInput.add(inputFat);
-        foodInfoInput.add(fatField);
-        return foodInfoInput;
     }
 
     class AddListener implements ActionListener {
