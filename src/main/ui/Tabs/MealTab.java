@@ -1,33 +1,28 @@
 package ui.Tabs;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import model.Food;
-import model.MealOfTheDay;
 import ui.CalorieCalculatorGUI;
 import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
 
 // TODO: add reference to ListDemo
 
 // Represent the tab for a meal in general
-public abstract class MealTab extends Tab 
-                              implements ListSelectionListener {
+public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
     private JList listOfFood;
     private DefaultListModel listModel;
@@ -67,7 +62,7 @@ public abstract class MealTab extends Tab
         JButton addButton = new JButton(addString);
         addButton.addActionListener(new AddListener());
         removeButton = new JButton(removeString);
-        removeButton.addActionListener(new RemovedListener());
+        removeButton.addActionListener(new RemoveListener());
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
@@ -106,7 +101,7 @@ public abstract class MealTab extends Tab
 
     }
 
-    class RemovedListener implements ActionListener {
+    class RemoveListener implements ActionListener {
         // MODIFIES: this
         // EFFECTS: if a food is selected, remove selected food from this meal
         @Override
@@ -121,4 +116,18 @@ public abstract class MealTab extends Tab
             }
         }
     }
+
+    // MODIFIES: this
+    // EFFECTS: enable the remove button when a food is selected, 
+    // otherwise diable the remove button
+    @Override
+        public void valueChanged(ListSelectionEvent e) {
+            if (e.getValueIsAdjusting() == false) {
+                if (listOfFood.getSelectedIndex() == -1) {
+                    removeButton.setEnabled(false);
+                }
+            } else {
+                removeButton.setEnabled(true);
+            }
+        }
 }
