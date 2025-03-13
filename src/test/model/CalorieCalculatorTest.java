@@ -128,6 +128,27 @@ public class CalorieCalculatorTest {
     }
 
     @Test
+    public void testRemoveFoodFrom() {
+        food = tcc.makeNewFood("banana", 200, "fruit");
+        tcc.addFoodTo(food, "breakfast");
+        tcc.addFoodTo(food, "lunch");
+        tcc.addFoodTo(food, "dinner");
+        tcc.addFoodTo(food, "snacks");
+        assertTrue(tcc.removeFoodFrom(food, "breakfast"));
+        assertTrue(tcc.removeFoodFrom(food, "lunch"));
+        assertTrue(tcc.removeFoodFrom(food, "dinner"));
+        assertTrue(tcc.removeFoodFrom(food, "snacks"));
+        breakfast = tcc.getBreakfast();
+        lunch = tcc.getLunch();
+        dinner = tcc.getDinner();
+        snacks = tcc.getSnacks();
+        assertTrue(breakfast.isMealEmpty());
+        assertTrue(lunch.isMealEmpty());
+        assertTrue(dinner.isMealEmpty());
+        assertTrue(snacks.isMealEmpty());
+    }
+
+    @Test
     public void testGetMeal() {
         assertEquals(tcc.getBreakfast(), tcc.getMeal("breakfast"));
         assertEquals(tcc.getLunch(), tcc.getMeal("lunch"));
