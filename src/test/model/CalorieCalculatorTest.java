@@ -134,10 +134,10 @@ public class CalorieCalculatorTest {
         tcc.addFoodTo(food, "lunch");
         tcc.addFoodTo(food, "dinner");
         tcc.addFoodTo(food, "snacks");
-        assertTrue(tcc.removeFoodFrom(food, "breakfast"));
-        assertTrue(tcc.removeFoodFrom(food, "lunch"));
-        assertTrue(tcc.removeFoodFrom(food, "dinner"));
-        assertTrue(tcc.removeFoodFrom(food, "snacks"));
+        tcc.removeFoodFrom(food, "breakfast");
+        tcc.removeFoodFrom(food, "lunch");
+        tcc.removeFoodFrom(food, "dinner");
+        tcc.removeFoodFrom(food, "snacks");
         breakfast = tcc.getBreakfast();
         lunch = tcc.getLunch();
         dinner = tcc.getDinner();

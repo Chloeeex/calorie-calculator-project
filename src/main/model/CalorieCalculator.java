@@ -96,10 +96,17 @@ public class CalorieCalculator implements Writable {
 
     // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
     // MODIFIES: this
-    // EFFECTS: remove food from meal with mealType, 
-    // return true if food is successfully removed
-    public Boolean removeFoodFrom(Food food, String mealType) {
-        // TODO: finish implementation
+    // EFFECTS: remove food from meal with mealType
+    public void removeFoodFrom(Food food, String mealType) {
+        if (mealType.equals("breakfast")) {
+            breakfast.removeFood(food);
+        } else if (mealType.equals("lunch")) {
+            lunch.removeFood(food);
+        } else if (mealType.equals("dinner")) {
+            dinner.removeFood(food);
+        } else {
+            snacks.removeFood(food);
+        } 
     }
 
     // EFFECTS: return this as a JSON object
