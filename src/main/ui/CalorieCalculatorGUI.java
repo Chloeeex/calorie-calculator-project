@@ -15,7 +15,7 @@ import ui.Tabs.MealTab;
 import ui.Tabs.SnacksTab;
 
 // based on SmartHome
-// TODO: add reference
+// TODO: add reference to SmartHome
 
 // graphical user interface of the Calorie Calculator
 public class CalorieCalculatorGUI extends JFrame {
@@ -44,6 +44,9 @@ public class CalorieCalculatorGUI extends JFrame {
 
         calorieCalculator = new CalorieCalculator("name");
 
+        sidebar = new JTabbedPane();
+        sidebar.setTabPlacement(JTabbedPane.LEFT);
+
         loadTabs();
         add(sidebar);
 
@@ -60,10 +63,10 @@ public class CalorieCalculatorGUI extends JFrame {
     // user tab, and collection tab to this
     private void loadTabs() {
         JPanel homeTab = new HomeTab(this);
-        JPanel breakfastTab = new BreakfastTab(this);
-        JPanel lunchTab = new LunchTab(this);
-        JPanel dinnerTab = new DinnerTab(this);
-        JPanel snacksTab = new SnacksTab(this);
+        JPanel breakfastTab = new BreakfastTab(this, "breakfast");
+        JPanel lunchTab = new LunchTab(this, "lunch");
+        JPanel dinnerTab = new DinnerTab(this, "dinner");
+        JPanel snacksTab = new SnacksTab(this, "snacks");
         JPanel collectionTab = new CollectionTab(this);
 
         sidebar.add(homeTab);
@@ -83,5 +86,11 @@ public class CalorieCalculatorGUI extends JFrame {
     // EFFECTS: return sidebar of this 
     public JTabbedPane getTabbedPane() {
         return sidebar;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: display the calorie calculator in this GUI
+    protected void displayCalculator(CalorieCalculator cc) {
+        
     }
 }

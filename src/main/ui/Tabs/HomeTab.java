@@ -10,6 +10,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 
 import ui.CalorieCalculatorGUI;
 
@@ -58,12 +59,10 @@ public class HomeTab extends Tab {
     // EFFECTS: create Save button that saves the Calorie Calculator when clicked
     private void placeSaveButton() {
         JButton save = new JButton("save");
-        save.setActionCommand("save");
 
         save.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (e.getActionCommand().equals("save")) {
                     CalorieCalculator cc = getController().getCalorieCalculator();
                     try {
                         writer.open();
@@ -73,17 +72,37 @@ public class HomeTab extends Tab {
                     } catch (FileNotFoundException exception) {
                         successful.setText("Can not save Calorie Calculator");
                     }
-                }
+                
             }
         });
+
+        this.add(save);
     }
 
     // MODIFIES: this
     // EFFECTS: create Load button that loads the Calorie Calculator when clicked
     private void placeLoadButton() {
+        JButton load = new JButton("load");
 
+        load.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                    CalorieCalculator cc = getController().getCalorieCalculator();
+                    try {
+                        reader.read();
+                        getController().loadCalculator(cc);
+                        successful.setText("Calorie Calculator loaded successfully!");
+                    } catch (IOException exception) {
+                        successful.setText("Can not load Calorie Calculator");
+                    }
+                
+            }
+        });
+
+        this.add(load);
     }
 
+    // MODIFIES: this
     // EFFECTS: create Register button that will make a pop up window for inputing information
     // when clicked
     private void placeRegisterButton() {
