@@ -24,8 +24,8 @@ import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
 // Represent the tab for a meal in general
 public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
-    private JList listOfFood;
-    private DefaultListModel listModel;
+    private JList<Food> listOfFood;
+    private DefaultListModel<Food> listModel;
     private PanelToPutFoodInfo infoPanel;
 
     private static final String addString = "Add";
@@ -40,10 +40,10 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
 
         setLayout(new BorderLayout());
 
-        listModel = new DefaultListModel(); //empty list for food
+        listModel = new DefaultListModel<>(); //empty list for food
 
         //create the list
-        listOfFood = new JList(listModel);
+        listOfFood = new JList<>(listModel);
         //so user can only select one item at a time
         listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         //so this meal tab will do event handling when item of the list is selected
@@ -79,7 +79,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         infoPanel = new PanelToPutFoodInfo();
         int result = JOptionPane.showConfirmDialog(this.getController(), infoPanel, "Enter New Food Info", 
                                                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (result == JOptionPane.OK_CANCEL_OPTION) {
+        if (result == JOptionPane.OK_OPTION) {
             String name = infoPanel.getNameField().getText();
             Double mass = Double.parseDouble(infoPanel.getMassField().getText());
             String category = infoPanel.getCategoryList().getSelectedItem().toString();
@@ -130,4 +130,10 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
                 removeButton.setEnabled(true);
             }
         }
+
+    public DefaultListModel<Food> getListModel() {
+        return listModel;
+    }
+
+        
 }
