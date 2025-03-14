@@ -1,0 +1,84 @@
+package ui;
+
+import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
+
+import ui.Tabs.BreakfastTab;
+import ui.Tabs.CollectionTab;
+import ui.Tabs.DinnerTab;
+import ui.Tabs.HomeTab;
+import ui.Tabs.LunchTab;
+import ui.Tabs.MealTab;
+import ui.Tabs.SnacksTab;
+
+// represent the sidebar of the calorie calculator GUI
+public class sideBar extends JTabbedPane {
+    public static final int HOME_TAB_INDEX = 0;
+    public static final int BREAKFAST_TAB_INDEX = 1;
+    public static final int LUNCH_TAB_INDEX = 2;
+    public static final int DINNER_TAB_INDEX = 3;
+    public static final int SNACKS_TAB_INDEX = 4;
+    public static final int COLLECTION_TAB_INDEX = 5;
+
+    JPanel homeTab;
+    MealTab breakfastTab;
+    MealTab lunchTab;
+    MealTab dinnerTab;
+    MealTab snacksTab;
+    JPanel collectionTab;
+    CalorieCalculatorGUI controller;
+    
+    // EFFECTS: add home tab, breakfast tab, lunch tab, dinner tab, snacks tab,
+    // user tab, and collection tab to this sideBar; with calorie calculator GUI being the controller
+    public sideBar(CalorieCalculatorGUI controller) {
+        this.controller = controller;
+        homeTab = new HomeTab(controller);
+        breakfastTab = new BreakfastTab(controller, "breakfast");
+        lunchTab = new LunchTab(controller, "lunch");
+        dinnerTab = new DinnerTab(controller, "dinner");
+        snacksTab = new SnacksTab(controller, "snacks");
+        collectionTab = new CollectionTab(controller);
+
+        this.add(homeTab);
+        this.setTitleAt(HOME_TAB_INDEX, "Home");
+        this.add(breakfastTab);
+        this.setTitleAt(BREAKFAST_TAB_INDEX, "Breakfast");
+        this.add(lunchTab);
+        this.setTitleAt(LUNCH_TAB_INDEX, "Lunch");
+        this.add(dinnerTab);
+        this.setTitleAt(DINNER_TAB_INDEX, "Dinner");
+        this.add(snacksTab);
+        this.setTitleAt(SNACKS_TAB_INDEX, "Snacks");
+        this.add(collectionTab);
+        this.setTitleAt(COLLECTION_TAB_INDEX, "Collection");
+    }
+
+    public JPanel getHomeTab() {
+        return homeTab;
+    }
+
+    public MealTab getBreakfastTab() {
+        return breakfastTab;
+    }
+
+    public MealTab getLunchTab() {
+        return lunchTab;
+    }
+
+    public MealTab getDinnerTab() {
+        return dinnerTab;
+    }
+
+    public MealTab getSnacksTab() {
+        return snacksTab;
+    }
+
+    public JPanel getCollectionTab() {
+        return collectionTab;
+    }
+
+    public CalorieCalculatorGUI getController() {
+        return controller;
+    }
+
+}
