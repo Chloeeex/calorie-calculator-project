@@ -14,6 +14,7 @@ import ui.Tabs.HomeTab;
 import ui.Tabs.LunchTab;
 import ui.Tabs.MealTab;
 import ui.Tabs.SnacksTab;
+import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 
 // based on SmartHome
 // TODO: add reference to SmartHome
@@ -92,16 +93,16 @@ public class CalorieCalculatorGUI extends JFrame {
     // EFFECTS: display the calorie calculator in this GUI
     public void displayCalculator(CalorieCalculator cc) {
         for (Food f : cc.getBreakfast().getFoodList()) {
-            sidebar.getBreakfastTab().getListModel().addElement(f);
+            sidebar.getBreakfastTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
         for (Food f : cc.getLunch().getFoodList()) {
-            sidebar.getLunchTab().getListModel().addElement(f);
+            sidebar.getLunchTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
         for (Food f : cc.getDinner().getFoodList()) {
-            sidebar.getDinnerTab().getListModel().addElement(f);
+            sidebar.getDinnerTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
         for (Food f : cc.getSnacks().getFoodList()) {
-            sidebar.getSnacksTab().getListModel().addElement(f);
+            sidebar.getSnacksTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
     }
 }

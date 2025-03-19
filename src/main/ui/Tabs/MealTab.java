@@ -1,6 +1,8 @@
 package ui.Tabs;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -11,12 +13,14 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import model.Food;
 import ui.CalorieCalculatorGUI;
+import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
 
 // TODO: add reference to ListDemo
@@ -24,8 +28,8 @@ import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
 // Represent the tab for a meal in general
 public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
-    private JList<Food> listOfFood;
-    private DefaultListModel<Food> listModel;
+    private JList<PanelToDisplayFoodInfo> listOfFood;
+    private DefaultListModel<PanelToDisplayFoodInfo> listModel;
     private PanelToPutFoodInfo infoPanel;
 
     private static final String addString = "Add";
@@ -44,6 +48,18 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
 
         //create the list
         listOfFood = new JList<>(listModel);
+
+        listOfFood.setCellRenderer(new ListCellRenderer<PanelToDisplayFoodInfo>() {
+            @Override
+            public Component getListCellRendererComponent(JList<? extends PanelToDisplayFoodInfo> list, PanelToDisplayFoodInfo value, int index, boolean isSelected, boolean cellHasFocus) {
+                if (isSelected) {
+                    value.setBackground(Color.LIGHT_GRAY);
+                } else {
+                    value.setBackground(Color.WHITE);
+                }
+                return value;
+            }
+        });
         //so user can only select one item at a time
         listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         //so this meal tab will do event handling when item of the list is selected
@@ -90,7 +106,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             Food food = new Food(name, mass, category);
             getController().getCalorieCalculator().addNutritionInfo(food, fat, protein, carbo, calorie);
             getController().getCalorieCalculator().addFoodTo(food, meal);
-            listModel.addElement(food);
+            listModel.addElement(new PanelToDisplayFoodInfo(food));
         }
     }
 
@@ -106,8 +122,9 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         // EFFECTS: if a food is selected, remove selected food from this meal
         @Override
         public void actionPerformed(ActionEvent e) {
-            Food food = (Food)listOfFood.getSelectedValue();
-            listModel.removeElement(food);
+            PanelToDisplayFoodInfo selectedPanel = listOfFood.getSelectedValue();
+            Food food = listOfFood.getSelectedValue().getFood();
+            listModel.removeElement(selectedPanel);
             getController().getCalorieCalculator().removeFoodFrom(food, meal);
 
             int size = listModel.getSize();
@@ -131,7 +148,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             }
         }
 
-    public DefaultListModel<Food> getListModel() {
+    public DefaultListModel<PanelToDisplayFoodInfo> getListModel() {
         return listModel;
     }
 

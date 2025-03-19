@@ -1,9 +1,12 @@
 package ui.Tabs.AdditionalComponents;
 
+import java.awt.Color;
 import java.awt.GridLayout;
 
+import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.border.Border;
 
 import model.Food;
 
@@ -44,6 +47,7 @@ public class PanelToDisplayFoodInfo extends JPanel {
         add(foodCarbo);
         add(new JLabel("fat (g/100g): "));
         add(foodFat);
+        setBorder(BorderFactory.createLineBorder(Color.black));
     }
 
     public Food getFood() {
