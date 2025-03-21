@@ -10,6 +10,7 @@ import ui.Tabs.HomeTab;
 import ui.Tabs.LunchTab;
 import ui.Tabs.MealTab;
 import ui.Tabs.SnacksTab;
+import ui.Tabs.Tab;
 
 // represent the sidebar of the calorie calculator GUI
 public class sideBar extends JTabbedPane {
@@ -20,13 +21,13 @@ public class sideBar extends JTabbedPane {
     public static final int SNACKS_TAB_INDEX = 4;
     public static final int COLLECTION_TAB_INDEX = 5;
 
-    JPanel homeTab;
-    MealTab breakfastTab;
-    MealTab lunchTab;
-    MealTab dinnerTab;
-    MealTab snacksTab;
-    JPanel collectionTab;
-    CalorieCalculatorGUI controller;
+    private Tab homeTab;
+    private MealTab breakfastTab;
+    private MealTab lunchTab;
+    private MealTab dinnerTab;
+    private MealTab snacksTab;
+    private Tab collectionTab;
+    private CalorieCalculatorGUI controller;
     
     // EFFECTS: add home tab, breakfast tab, lunch tab, dinner tab, snacks tab,
     // user tab, and collection tab to this sideBar; with calorie calculator GUI being the controller
