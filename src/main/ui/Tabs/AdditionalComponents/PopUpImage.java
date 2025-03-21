@@ -1,5 +1,7 @@
 package ui.Tabs.AdditionalComponents;
 
+import java.awt.Image;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -8,7 +10,7 @@ import javax.swing.JPanel;
 // represent the pop up image when new food is added
 public class PopUpImage {
 
-    private static final String CAT_GIF = "./Image/IMG_6353.GIF";
+    private static final String CAT_GIF = "./Image/IMG_6354.gif";
     private ImageIcon catGif;
     private JPanel parentComponent;
 
