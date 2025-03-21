@@ -1,19 +1,11 @@
 package ui;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 
 import model.CalorieCalculator;
 import model.Food;
-import ui.Tabs.BreakfastTab;
-import ui.Tabs.CollectionTab;
-import ui.Tabs.DinnerTab;
-import ui.Tabs.HomeTab;
-import ui.Tabs.LunchTab;
-import ui.Tabs.MealTab;
-import ui.Tabs.SnacksTab;
 import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 
 
@@ -51,31 +43,6 @@ public class CalorieCalculatorGUI extends JFrame {
     public CalorieCalculator getCalorieCalculator() {
         return calorieCalculator;
     }
-
-    // // MODIFIES: this
-    // // EFFECTS: add home tab, breakfast tab, lunch tab, dinner tab, snacks tab,
-    // // user tab, and collection tab to this
-    // private void loadTabs() {
-    //     JPanel homeTab = new HomeTab(this);
-    //     JPanel breakfastTab = new BreakfastTab(this, "breakfast");
-    //     JPanel lunchTab = new LunchTab(this, "lunch");
-    //     JPanel dinnerTab = new DinnerTab(this, "dinner");
-    //     JPanel snacksTab = new SnacksTab(this, "snacks");
-    //     JPanel collectionTab = new CollectionTab(this);
-
-    //     sidebar.add(homeTab);
-    //     sidebar.setTitleAt(HOME_TAB_INDEX, "Home");
-    //     sidebar.add(breakfastTab);
-    //     sidebar.setTitleAt(BREAKFAST_TAB_INDEX, "Breakfast");
-    //     sidebar.add(lunchTab);
-    //     sidebar.setTitleAt(LUNCH_TAB_INDEX, "Lunch");
-    //     sidebar.add(dinnerTab);
-    //     sidebar.setTitleAt(DINNER_TAB_INDEX, "Dinner");
-    //     sidebar.add(snacksTab);
-    //     sidebar.setTitleAt(SNACKS_TAB_INDEX, "Snacks");
-    //     sidebar.add(collectionTab);
-    //     sidebar.setTitleAt(COLLECTION_TAB_INDEX, "Collection");
-    // }
 
     // EFFECTS: return sidebar of this 
     public JTabbedPane getTabbedPane() {
