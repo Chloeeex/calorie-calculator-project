@@ -19,3 +19,15 @@ Another feature of this application is that it recommends a combination of ingre
 - As a user, I want to be able to specify number of types of ingredients that I want to get a suggested combination on
 - As a user, I want to be able to save my calorie calculator (including profile and all food consumed and recorded) to file
 - As a user, I want to be able to reload my calorie calculator from file
+
+
+
+
+
+
+## Instruction for End User
+ - You can add food to any meal by clicking name of the meal you want to add the food to on the left side of the calorie calculator window, and then click the "add" button on the left down corner of then window. You can put related information about the food in the pop up window, once you are done, click "ok" button. 
+ - You can remove a food from any meal by clicking name of the meal you want to remove a food from on the left side of the window. In all food added to the meal, click the food you want to remove and then click the "remove" button on the down left corner.
+ - You can save the calorie calculator by clicking the "save" button on the home page of the application.
+ - You can load the calorie calculator by clicking the "load" button on the home page of the application.
+ - You can find the gif I put in the calorie calculator by visiting https://giphy.com/stickers/luna-cursed-crunchy-cat-meme-Wf9dyOrB0nGJn5FIYf.
