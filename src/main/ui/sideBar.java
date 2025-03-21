@@ -11,6 +11,7 @@ import ui.Tabs.LunchTab;
 import ui.Tabs.MealTab;
 import ui.Tabs.SnacksTab;
 import ui.Tabs.Tab;
+import ui.Tabs.UserTab;
 
 // represent the sidebar of the calorie calculator GUI which contains home tab, breakfast tab, lunch tab, dinner tab, snacks tab,
 // user tab, and collection tab
@@ -20,13 +21,15 @@ public class sideBar extends JTabbedPane {
     public static final int LUNCH_TAB_INDEX = 2;
     public static final int DINNER_TAB_INDEX = 3;
     public static final int SNACKS_TAB_INDEX = 4;
-    public static final int COLLECTION_TAB_INDEX = 5;
+    public static final int USER_TAB_INDEX = 5;
+    public static final int COLLECTION_TAB_INDEX = 6;
 
     private Tab homeTab;
     private MealTab breakfastTab;
     private MealTab lunchTab;
     private MealTab dinnerTab;
     private MealTab snacksTab;
+    private Tab userTab;
     private Tab collectionTab;
     private CalorieCalculatorGUI controller;
     
@@ -38,6 +41,7 @@ public class sideBar extends JTabbedPane {
         lunchTab = new LunchTab(controller, "lunch");
         dinnerTab = new DinnerTab(controller, "dinner");
         snacksTab = new SnacksTab(controller, "snacks");
+        userTab = new UserTab(controller);
         collectionTab = new CollectionTab(controller);
 
         this.add(homeTab);
@@ -50,6 +54,8 @@ public class sideBar extends JTabbedPane {
         this.setTitleAt(DINNER_TAB_INDEX, "Dinner");
         this.add(snacksTab);
         this.setTitleAt(SNACKS_TAB_INDEX, "Snacks");
+        this.add(userTab);
+        this.setTitleAt(USER_TAB_INDEX, "User");
         this.add(collectionTab);
         this.setTitleAt(COLLECTION_TAB_INDEX, "Collection");
     }
