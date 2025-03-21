@@ -110,6 +110,11 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         }
     }
 
+    // EFFECTS: display food in meal with category of foodCategory
+    private void filterFood(String meal, String foodCategory) {
+        
+    }
+
     // MODIFIES: this
     // EFFECTS: pop up the image
     private void popImage() {
@@ -146,7 +151,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         public void actionPerformed(ActionEvent e) {
             String[] categoryOptions = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
             String selectedOption = (String)JOptionPane.showInputDialog(null, "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null, categoryOptions, "vegetable");
-            filterFood(selectedOption);
+            filterFood(meal, selectedOption);
         }
 
     }
