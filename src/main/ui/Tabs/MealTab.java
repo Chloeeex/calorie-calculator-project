@@ -26,7 +26,8 @@ import ui.Tabs.AdditionalComponents.PopUpImage;
 
 // based on ListDemo, ComboBoxDemo, and DialogDemo: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html#table
 // inspired by following: 
-// Represent the tab for a meal in general
+// Represent a meal tab that has add and remove buttons, 
+// and it displays all foods added to the meal
 public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
     private JList<PanelToDisplayFoodInfo> listOfFood;
@@ -38,7 +39,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     private JButton removeButton;
 
     // REQUIRES: CalorieCalculator controller that holds this tab
-    // EFFECTS: make general page for meal that displays all foods added, plus add and remove button
+    // EFFECTS: make a new meal tab with controller and meal 
     public MealTab(CalorieCalculatorGUI controller, String meal) {
         super(controller);
         this.meal = meal;

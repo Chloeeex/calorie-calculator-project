@@ -9,6 +9,7 @@ public abstract class Tab extends JPanel {
     private final CalorieCalculatorGUI controller;
 
     // REQUIRES: CalorieCalculatorGUI controller that holds this tab
+    // EFFECTS: create a new tab with controller
     public Tab(CalorieCalculatorGUI controller) {
         this.controller = controller;
     }

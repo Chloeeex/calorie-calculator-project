@@ -17,7 +17,7 @@ public class PanelToPutFoodInfo extends JPanel{
     JTextField proteinField;
     JTextField fatField;
 
-    // construct the panel to display what information is needed and to collect user response
+    // construct the panel to display what information is needed to make a new food and to collect user response
     public PanelToPutFoodInfo() {
         this.setLayout(new GridLayout(7, 2));
         InputFoodName();
