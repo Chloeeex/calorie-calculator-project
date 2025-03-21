@@ -16,17 +16,10 @@ import ui.Tabs.MealTab;
 import ui.Tabs.SnacksTab;
 import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 
-// based on SmartHome
-// TODO: add reference to SmartHome
 
+// based on SmartHomeUI, Tab, HomeTab classes in SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters
 // graphical user interface of the Calorie Calculator
 public class CalorieCalculatorGUI extends JFrame {
-    public static final int HOME_TAB_INDEX = 0;
-    public static final int BREAKFAST_TAB_INDEX = 1;
-    public static final int LUNCH_TAB_INDEX = 2;
-    public static final int DINNER_TAB_INDEX = 3;
-    public static final int SNACKS_TAB_INDEX = 4;
-    public static final int COLLECTION_TAB_INDEX = 5;
 
     public static final int WIDTH = 600;
     public static final int HEIGHT = 400;
@@ -38,7 +31,7 @@ public class CalorieCalculatorGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: create CalorieCalculatorGUI, display the home page and tabs
+    // EFFECTS: create CalorieCalculatorGUI, display the home page and sidebar
     private CalorieCalculatorGUI() {
         super("Calorie Calculator");
         setSize(WIDTH, HEIGHT);
