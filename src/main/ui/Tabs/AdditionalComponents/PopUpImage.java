@@ -1,0 +1,22 @@
+package ui.Tabs.AdditionalComponents;
+
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
+// represent the pop up image when new food is added
+public class PopUpImage {
+
+    private static final String CAT_GIF = "./Image/IMG_6353.GIF";
+    private ImageIcon catGif;
+    private JPanel parentComponent;
+
+    // create the pop up image
+    public PopUpImage(JPanel parentComponent) {
+        this.parentComponent = parentComponent;
+        catGif = new ImageIcon(CAT_GIF);
+        JLabel labelHoldsCat = new JLabel(catGif);
+        JOptionPane.showConfirmDialog(parentComponent, labelHoldsCat, "New Food Is Added!!", JOptionPane.OK_OPTION, JOptionPane.PLAIN_MESSAGE);
+    }
+}
