@@ -82,6 +82,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
         buttonPanel.add(addButton);
         buttonPanel.add(removeButton);
+        buttonPanel.add(filterButton);
 
         this.add(buttonPanel, BorderLayout.PAGE_END);
     }
@@ -124,7 +125,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     }
 
     class RemoveListener implements ActionListener {
-        // MODIFIES: this
+        
         // EFFECTS: if a food is selected, remove selected food from this meal
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -143,7 +144,9 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     class FilterListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            
+            String[] categoryOptions = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
+            String selectedOption = (String)JOptionPane.showInputDialog(null, "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null, categoryOptions, "vegetable");
+            filterFood(selectedOption);
         }
 
     }
