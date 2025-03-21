@@ -19,7 +19,7 @@ public class HomeTab extends Tab {
 
     private static final String JSON_STORE = "./data/calorieCalculator.json";
     private static final String GREETING = "Welcome to Calorie Calculator!";
-    private static final String INIT_SUCCESSFUL = "Welcome to Calorie Calculator!";
+    private static final String INIT_SUCCESSFUL = "";
     private JLabel greeting;
     private JLabel successful;
     private JsonReader reader = new JsonReader(JSON_STORE);
@@ -45,6 +45,7 @@ public class HomeTab extends Tab {
     private void placeGreeting() {
         greeting = new JLabel(GREETING, JLabel.CENTER);
         greeting.setSize(WIDTH, HEIGHT/3);
+        greeting.setFont(new Font(null, Font.BOLD, 20));
         this.add(greeting);
     }
 
@@ -89,8 +90,8 @@ public class HomeTab extends Tab {
             public void actionPerformed(ActionEvent e) {
                     CalorieCalculator cc = getController().getCalorieCalculator();
                     try {
-                        reader.read();
-                        getController().loadCalculator(cc);
+                        cc = reader.read();
+                        getController().displayCalculator(cc);
                         successful.setText("Calorie Calculator loaded successfully!");
                     } catch (IOException exception) {
                         successful.setText("Can not load Calorie Calculator");
