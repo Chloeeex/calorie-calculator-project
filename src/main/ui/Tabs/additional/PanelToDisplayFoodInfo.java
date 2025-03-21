@@ -33,21 +33,63 @@ public class PanelToDisplayFoodInfo extends JPanel {
         foodCarbo = new JLabel(String.valueOf(food.getCarbohydrate()));
         foodFat = new JLabel(String.valueOf(food.getFat()));
         setLayout(new GridLayout(7, 2));
-        add(new JLabel("name: "));
-        add(foodName);
-        add(new JLabel("mass (g): "));
-        add(foodMass);
-        add(new JLabel("calorie (kcal): "));
-        add(foodCalorie);
-        add(new JLabel("category: "));
-        add(foodCategory);
-        add(new JLabel("protein (g/100g): "));
-        add(foodProtein);
-        add(new JLabel("carbohydrate (g/100g): "));
-        add(foodCarbo);
+        displayFoodName();
+        displayFoodMass();
+        displayFoodCalorie();
+        displayFoodCategory();
+        displayFoodProtein();
+        displayFoodCarbohydrate();
+        displayFoodFat();
+        setBorder(BorderFactory.createLineBorder(Color.black));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays fat of food
+    private void displayFoodFat() {
         add(new JLabel("fat (g/100g): "));
         add(foodFat);
-        setBorder(BorderFactory.createLineBorder(Color.black));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays carbohydrate of food
+    private void displayFoodCarbohydrate() {
+        add(new JLabel("carbohydrate (g/100g): "));
+        add(foodCarbo);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays rpotein of food
+    private void displayFoodProtein() {
+        add(new JLabel("protein (g/100g): "));
+        add(foodProtein);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays category of food
+    private void displayFoodCategory() {
+        add(new JLabel("category: "));
+        add(foodCategory);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays calorie of food
+    private void displayFoodCalorie() {
+        add(new JLabel("calorie (kcal): "));
+        add(foodCalorie);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays mass of food
+    private void displayFoodMass() {
+        add(new JLabel("mass (g): "));
+        add(foodMass);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: add label that displays name of food
+    private void displayFoodName() {
+        add(new JLabel("name: "));
+        add(foodName);
     }
 
     public Food getFood() {
