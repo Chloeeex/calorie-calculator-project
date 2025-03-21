@@ -36,6 +36,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
 
     private static final String addString = "Add";
     private static final String removeString = "Remove";
+    private static final String filterString = "Filter";
     private JButton removeButton;
 
     // REQUIRES: CalorieCalculator controller that holds this tab
@@ -74,6 +75,8 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         addButton.addActionListener(new AddListener());
         removeButton = new JButton(removeString);
         removeButton.addActionListener(new RemoveListener());
+        JButton filterButton = new JButton(filterString);
+        filterButton.addActionListener(new FilterListener());
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
@@ -113,6 +116,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     }
 
     class AddListener implements ActionListener {
+        @Override
         public void actionPerformed(ActionEvent e) {
             addFood(meal);
         }
@@ -134,6 +138,14 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
                 removeButton.setEnabled(false);
             }
         }
+    }
+
+    class FilterListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            
+        }
+
     }
 
     // MODIFIES: this
