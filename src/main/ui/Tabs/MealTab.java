@@ -23,8 +23,8 @@ import ui.CalorieCalculatorGUI;
 import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
 
-// TODO: add reference to ListDemo
-
+// based on ListDemo, ComboBoxDemo, and DialogDemo: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html#table
+// inspired by following: 
 // Represent the tab for a meal in general
 public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
@@ -41,14 +41,9 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     public MealTab(CalorieCalculatorGUI controller, String meal) {
         super(controller);
         this.meal = meal;
-
         setLayout(new BorderLayout());
-
         listModel = new DefaultListModel<>(); //empty list for food
-
-        //create the list
-        listOfFood = new JList<>(listModel);
-
+        listOfFood = new JList<>(listModel); //create the list
         listOfFood.setCellRenderer(new ListCellRenderer<PanelToDisplayFoodInfo>() {
             @Override
             public Component getListCellRendererComponent(JList<? extends PanelToDisplayFoodInfo> list, PanelToDisplayFoodInfo value, int index, boolean isSelected, boolean cellHasFocus) {
@@ -60,16 +55,12 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
                 return value;
             }
         });
-        //so user can only select one item at a time
-        listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        //so this meal tab will do event handling when item of the list is selected
-        listOfFood.addListSelectionListener(this);
+        listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); //so user can only select one item at a time
+        listOfFood.addListSelectionListener(this); //so this meal tab will do event handling when item of the list is selected
         listOfFood.setVisibleRowCount(20);
         JScrollPane listJScrollPane = new JScrollPane(listOfFood);
-
         add(listJScrollPane, BorderLayout.CENTER);
         placeButtons();
-
     }
 
     // MODIFIES: this
@@ -107,6 +98,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             getController().getCalorieCalculator().addNutritionInfo(food, fat, protein, carbo, calorie);
             getController().getCalorieCalculator().addFoodTo(food, meal);
             listModel.addElement(new PanelToDisplayFoodInfo(food));
+            
         }
     }
 
