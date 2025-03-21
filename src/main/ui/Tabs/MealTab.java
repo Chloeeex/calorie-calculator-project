@@ -101,6 +101,12 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             
         }
     }
+    
+    // MODIFIES: this
+    // EFFECTS: pop up the image
+    private void popImage() {
+        
+    }
 
     class AddListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
