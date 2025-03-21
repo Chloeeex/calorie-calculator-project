@@ -1,4 +1,4 @@
-package ui.Tabs.AdditionalComponents;
+package ui.tabs.additional;
 
 import java.awt.Color;
 import java.awt.GridLayout;
@@ -21,8 +21,9 @@ public class PanelToDisplayFoodInfo extends JPanel {
     private JLabel foodCarbo;
     private JLabel foodFat;
 
-    // create a new panel to display food with name, mass, calorie, category, protein, carbohydrate, fat of the food
-    public PanelToDisplayFoodInfo (Food food) {
+    // create a new panel to display food with name, mass, calorie, category,
+    // protein, carbohydrate, fat of the food
+    public PanelToDisplayFoodInfo(Food food) {
         this.food = food;
         foodName = new JLabel(food.getName());
         foodMass = new JLabel(String.valueOf(food.getMass()));
@@ -53,5 +54,4 @@ public class PanelToDisplayFoodInfo extends JPanel {
         return food;
     }
 
-    
 }

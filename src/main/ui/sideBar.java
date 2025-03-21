@@ -3,19 +3,19 @@ package ui;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
-import ui.Tabs.BreakfastTab;
-import ui.Tabs.CollectionTab;
-import ui.Tabs.DinnerTab;
-import ui.Tabs.HomeTab;
-import ui.Tabs.LunchTab;
-import ui.Tabs.MealTab;
-import ui.Tabs.SnacksTab;
-import ui.Tabs.Tab;
-import ui.Tabs.UserTab;
+import ui.tabs.MealTab;
+import ui.tabs.BreakfastTab;
+import ui.tabs.CollectionTab;
+import ui.tabs.DinnerTab;
+import ui.tabs.HomeTab;
+import ui.tabs.LunchTab;
+import ui.tabs.SnacksTab;
+import ui.tabs.Tab;
+import ui.tabs.UserTab;
 
-// represent the sidebar of the calorie calculator GUI which contains home tab, breakfast tab, lunch tab, dinner tab, snacks tab,
-// user tab, and collection tab
-public class sideBar extends JTabbedPane {
+// represent the sidebar of the calorie calculator GUI which contains home tab,
+// breakfast tab, lunch tab, dinner tab, snacks tab, user tab, and collection tab
+public class Sidebar extends JTabbedPane {
     public static final int HOME_TAB_INDEX = 0;
     public static final int BREAKFAST_TAB_INDEX = 1;
     public static final int LUNCH_TAB_INDEX = 2;
@@ -34,7 +34,7 @@ public class sideBar extends JTabbedPane {
     private CalorieCalculatorGUI controller;
     
     // EFFECTS: create a new sidebar with controller
-    public sideBar(CalorieCalculatorGUI controller) {
+    public Sidebar(CalorieCalculatorGUI controller) {
         this.controller = controller;
         homeTab = new HomeTab(controller);
         breakfastTab = new BreakfastTab(controller, "breakfast");

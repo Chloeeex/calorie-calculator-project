@@ -1,4 +1,4 @@
-package ui.Tabs.AdditionalComponents;
+package ui.tabs.additional;
 
 import java.awt.GridLayout;
 
@@ -8,7 +8,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 // represent the panel that is in the dialog which pops up when add button is clicked in a meal tab
-public class PanelToPutFoodInfo extends JPanel{
+public class PanelToPutFoodInfo extends JPanel {
     JTextField nameField;
     JComboBox<String> categoryList;
     JTextField massField;
@@ -17,41 +17,42 @@ public class PanelToPutFoodInfo extends JPanel{
     JTextField proteinField;
     JTextField fatField;
 
-    // construct the panel to display what information is needed to make a new food and to collect user response
+    // construct the panel to display what information is needed to make a new food
+    // and to collect user response
     public PanelToPutFoodInfo() {
         this.setLayout(new GridLayout(7, 2));
-        InputFoodName();
-        InputCategory();
-        InputMass();
-        InputCalorie();
+        inputFoodName();
+        inputCategory();
+        inputMass();
+        inputCalorie();
         inputCarbohydrate();
-        InputProtein();
-        InputFat();
+        inputProtein();
+        inputFat();
     }
 
-    private void InputFoodName() {
+    private void inputFoodName() {
         JLabel inputName = new JLabel("Name:");
         nameField = new JTextField();
         this.add(inputName);
         this.add(nameField);
     }
 
-    private void InputCategory() {
+    private void inputCategory() {
         JLabel inputCategory = new JLabel("Category: ");
-        String[] categoryStrings = {"vegetable", "fruit", "grain", "redMeat", "whiteMeat"};
+        String[] categoryStrings = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
         categoryList = new JComboBox<>(categoryStrings);
         this.add(inputCategory);
         this.add(categoryList);
     }
 
-    private void InputMass() {
+    private void inputMass() {
         JLabel inputMass = new JLabel("Mass(g): ");
         massField = new JTextField();
         this.add(inputMass);
         this.add(massField);
     }
 
-    private void InputCalorie() {
+    private void inputCalorie() {
         JLabel inputCalorie = new JLabel("Calorie(kcal/100g):");
         calorieField = new JTextField();
         this.add(inputCalorie);
@@ -65,14 +66,14 @@ public class PanelToPutFoodInfo extends JPanel{
         this.add(carbohydrateField);
     }
 
-    private void InputProtein() {
+    private void inputProtein() {
         JLabel inputProtein = new JLabel("Protein(g/100g):");
         proteinField = new JTextField();
         this.add(inputProtein);
         this.add(proteinField);
     }
 
-    private void InputFat() {
+    private void inputFat() {
         JLabel inputFat = new JLabel("Fat(g/100g):");
         fatField = new JTextField();
         this.add(inputFat);

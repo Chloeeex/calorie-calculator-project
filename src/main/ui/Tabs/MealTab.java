@@ -1,4 +1,4 @@
-package ui.Tabs;
+package ui.tabs;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -20,9 +20,9 @@ import javax.swing.event.ListSelectionListener;
 
 import model.Food;
 import ui.CalorieCalculatorGUI;
-import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
-import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
-import ui.Tabs.AdditionalComponents.PopUpImage;
+import ui.tabs.additional.PanelToDisplayFoodInfo;
+import ui.tabs.additional.PanelToPutFoodInfo;
+import ui.tabs.additional.PopUpImage;
 
 // based on ListDemo, ComboBoxDemo, and DialogDemo: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html#table
 // inspired by following: 
@@ -39,16 +39,17 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     private JButton removeButton;
 
     // REQUIRES: CalorieCalculator controller that holds this tab
-    // EFFECTS: make a new meal tab with controller and meal 
+    // EFFECTS: make a new meal tab with controller and meal
     public MealTab(CalorieCalculatorGUI controller, String meal) {
         super(controller);
         this.meal = meal;
         setLayout(new BorderLayout());
-        listModel = new DefaultListModel<>(); //empty list for food
-        listOfFood = new JList<>(listModel); //create the list
+        listModel = new DefaultListModel<>(); // empty list for food
+        listOfFood = new JList<>(listModel); // create the list
         listOfFood.setCellRenderer(new ListCellRenderer<PanelToDisplayFoodInfo>() {
             @Override
-            public Component getListCellRendererComponent(JList<? extends PanelToDisplayFoodInfo> list, PanelToDisplayFoodInfo value, int index, boolean isSelected, boolean cellHasFocus) {
+            public Component getListCellRendererComponent(JList<? extends PanelToDisplayFoodInfo> list,
+                    PanelToDisplayFoodInfo value, int index, boolean isSelected, boolean cellHasFocus) {
                 if (isSelected) {
                     value.setBackground(Color.LIGHT_GRAY);
                 } else {
@@ -57,8 +58,9 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
                 return value;
             }
         });
-        listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); //so user can only select one item at a time
-        listOfFood.addListSelectionListener(this); //so this meal tab will do event handling when item of the list is selected
+        listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // so user can only select one item at a time
+        listOfFood.addListSelectionListener(this); // so this meal tab will do event handling when item 
+                                                   // of the list is selected
         listOfFood.setVisibleRowCount(20);
         JScrollPane listJScrollPane = new JScrollPane(listOfFood);
         add(listJScrollPane, BorderLayout.CENTER);
@@ -86,15 +88,15 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     // add the food created to meal
     private void addFood(String meal) {
         infoPanel = new PanelToPutFoodInfo();
-        int result = JOptionPane.showConfirmDialog(this.getController(), infoPanel, "Enter New Food Info", 
-                                                   JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        int result = JOptionPane.showConfirmDialog(this.getController(), infoPanel, "Enter New Food Info",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (result == JOptionPane.OK_OPTION) {
             String name = infoPanel.getNameField().getText();
             Double mass = Double.parseDouble(infoPanel.getMassField().getText());
             String category = infoPanel.getCategoryList().getSelectedItem().toString();
             Double calorie = Double.parseDouble(infoPanel.getCalorieField().getText());
             Double carbo = Double.parseDouble(infoPanel.getCarbohydrateField().getText());
-            Double protein  = Double.parseDouble(infoPanel.getProteinField().getText());
+            Double protein = Double.parseDouble(infoPanel.getProteinField().getText());
             Double fat = Double.parseDouble(infoPanel.getFatField().getText());
             Food food = new Food(name, mass, category);
             getController().getCalorieCalculator().addNutritionInfo(food, fat, protein, carbo, calorie);
@@ -103,7 +105,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             popImage();
         }
     }
-    
+
     // MODIFIES: this
     // EFFECTS: pop up the image
     private void popImage() {
@@ -135,22 +137,21 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     }
 
     // MODIFIES: this
-    // EFFECTS: enable the remove button when a food is selected, 
+    // EFFECTS: enable the remove button when a food is selected,
     // otherwise diable the remove button
     @Override
-        public void valueChanged(ListSelectionEvent e) {
-            if (e.getValueIsAdjusting() == false) {
-                if (listOfFood.getSelectedIndex() == -1) {
-                    removeButton.setEnabled(false);
-                }
-            } else {
-                removeButton.setEnabled(true);
+    public void valueChanged(ListSelectionEvent e) {
+        if (e.getValueIsAdjusting() == false) {
+            if (listOfFood.getSelectedIndex() == -1) {
+                removeButton.setEnabled(false);
             }
+        } else {
+            removeButton.setEnabled(true);
         }
+    }
 
     public DefaultListModel<PanelToDisplayFoodInfo> getListModel() {
         return listModel;
     }
 
-        
 }

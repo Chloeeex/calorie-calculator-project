@@ -4,9 +4,10 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 
+import ui.tabs.MealTab;
 import model.CalorieCalculator;
 import model.Food;
-import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
+import ui.tabs.additional.PanelToDisplayFoodInfo;
 
 
 // based on SmartHomeUI, Tab, HomeTab classes in SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters
@@ -15,7 +16,7 @@ public class CalorieCalculatorGUI extends JFrame {
 
     public static final int WIDTH = 600;
     public static final int HEIGHT = 400;
-    private sideBar sidebar;
+    private Sidebar sidebar;
     private CalorieCalculator calorieCalculator;
 
     public static void main(String[] args) {
@@ -31,7 +32,7 @@ public class CalorieCalculatorGUI extends JFrame {
 
         calorieCalculator = new CalorieCalculator("name");
 
-        sidebar = new sideBar(this);
+        sidebar = new Sidebar(this);
         sidebar.setTabPlacement(JTabbedPane.LEFT);
 
         add(sidebar);
@@ -45,7 +46,7 @@ public class CalorieCalculatorGUI extends JFrame {
     }
 
     // EFFECTS: return sidebar of this 
-    public JTabbedPane getTabbedPane() {
+    public Sidebar getTabbedPane() {
         return sidebar;
     }
 

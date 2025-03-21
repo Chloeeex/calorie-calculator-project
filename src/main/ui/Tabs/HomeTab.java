@@ -1,4 +1,4 @@
-package ui.Tabs;
+package ui.tabs;
 
 import javax.swing.*;
 
@@ -26,7 +26,8 @@ public class HomeTab extends Tab {
     private JsonWriter writer = new JsonWriter(JSON_STORE);
 
     // REQUIRES: CalorieCalculatorGUI controller that holds this tab
-    // EFFECTS: create a home tab for console with register button, load button, save button, 
+    // EFFECTS: create a home tab for console with register button, load button,
+    // save button,
     // and a greeting
     public HomeTab(CalorieCalculatorGUI controller) {
         super(controller);
@@ -44,7 +45,7 @@ public class HomeTab extends Tab {
     // EFFECTS: create greeting at the top of console
     private void placeGreeting() {
         greeting = new JLabel(GREETING, JLabel.CENTER);
-        greeting.setSize(WIDTH, HEIGHT/3);
+        greeting.setSize(WIDTH, HEIGHT / 3);
         greeting.setFont(new Font(null, Font.BOLD, 20));
         this.add(greeting);
     }
@@ -53,7 +54,7 @@ public class HomeTab extends Tab {
     // under the registration button
     private void placeSucccessful() {
         successful = new JLabel(INIT_SUCCESSFUL, JLabel.CENTER);
-        successful.setSize(WIDTH, HEIGHT/3);
+        successful.setSize(WIDTH, HEIGHT / 3);
         this.add(successful);
     }
 
@@ -64,16 +65,16 @@ public class HomeTab extends Tab {
         save.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                    CalorieCalculator cc = getController().getCalorieCalculator();
-                    try {
-                        writer.open();
-                        writer.write(cc);
-                        writer.close();
-                        successful.setText("Calorie Calculator saved successfully!");
-                    } catch (FileNotFoundException exception) {
-                        successful.setText("Can not save Calorie Calculator");
-                    }
-                
+                CalorieCalculator cc = getController().getCalorieCalculator();
+                try {
+                    writer.open();
+                    writer.write(cc);
+                    writer.close();
+                    successful.setText("Calorie Calculator saved successfully!");
+                } catch (FileNotFoundException exception) {
+                    successful.setText("Can not save Calorie Calculator");
+                }
+
             }
         });
 
@@ -88,15 +89,15 @@ public class HomeTab extends Tab {
         load.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                    CalorieCalculator cc = getController().getCalorieCalculator();
-                    try {
-                        cc = reader.read();
-                        getController().displayCalculator(cc);
-                        successful.setText("Calorie Calculator loaded successfully!");
-                    } catch (IOException exception) {
-                        successful.setText("Can not load Calorie Calculator");
-                    }
-                
+                CalorieCalculator cc = getController().getCalorieCalculator();
+                try {
+                    cc = reader.read();
+                    getController().displayCalculator(cc);
+                    successful.setText("Calorie Calculator loaded successfully!");
+                } catch (IOException exception) {
+                    successful.setText("Can not load Calorie Calculator");
+                }
+
             }
         });
 
@@ -104,7 +105,8 @@ public class HomeTab extends Tab {
     }
 
     // MODIFIES: this
-    // EFFECTS: create Register button that will make a pop up window for inputing information
+    // EFFECTS: create Register button that will make a pop up window for inputing
+    // information
     // when clicked
     private void placeRegisterButton() {
 

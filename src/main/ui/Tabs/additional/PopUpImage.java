@@ -1,6 +1,4 @@
-package ui.Tabs.AdditionalComponents;
-
-import java.awt.Image;
+package ui.tabs.additional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -19,6 +17,7 @@ public class PopUpImage {
         this.parentComponent = parentComponent;
         catGif = new ImageIcon(CAT_GIF);
         JLabel labelHoldsCat = new JLabel(catGif);
-        JOptionPane.showOptionDialog(parentComponent, labelHoldsCat, "New Food Is Added!!", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, null, null);
+        JOptionPane.showOptionDialog(parentComponent, labelHoldsCat, "New Food Is Added!!", JOptionPane.DEFAULT_OPTION,
+                JOptionPane.PLAIN_MESSAGE, null, null, null);
     }
 }
