@@ -22,6 +22,7 @@ import model.Food;
 import ui.CalorieCalculatorGUI;
 import ui.Tabs.AdditionalComponents.PanelToDisplayFoodInfo;
 import ui.Tabs.AdditionalComponents.PanelToPutFoodInfo;
+import ui.Tabs.AdditionalComponents.PopUpImage;
 
 // based on ListDemo, ComboBoxDemo, and DialogDemo: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html#table
 // inspired by following: 
@@ -98,14 +99,14 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             getController().getCalorieCalculator().addNutritionInfo(food, fat, protein, carbo, calorie);
             getController().getCalorieCalculator().addFoodTo(food, meal);
             listModel.addElement(new PanelToDisplayFoodInfo(food));
-            
+            popImage();
         }
     }
     
     // MODIFIES: this
     // EFFECTS: pop up the image
     private void popImage() {
-        
+        new PopUpImage(this);
     }
 
     class AddListener implements ActionListener {
