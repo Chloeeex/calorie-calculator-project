@@ -19,6 +19,6 @@ public class PopUpImage {
         this.parentComponent = parentComponent;
         catGif = new ImageIcon(CAT_GIF);
         JLabel labelHoldsCat = new JLabel(catGif);
-        JOptionPane.showConfirmDialog(parentComponent, labelHoldsCat, "New Food Is Added!!", JOptionPane.OK_OPTION, JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.showOptionDialog(parentComponent, labelHoldsCat, "New Food Is Added!!", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, null, null);
     }
 }
