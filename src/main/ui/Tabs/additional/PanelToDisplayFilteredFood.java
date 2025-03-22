@@ -6,6 +6,7 @@ import java.awt.Component;
 import javax.swing.DefaultListModel;
 import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.ListCellRenderer;
 
 import model.Food;
@@ -26,11 +27,14 @@ public class PanelToDisplayFilteredFood extends JPanel {
                 return value;
             }
         });
+        listOfFood.setVisibleRowCount(2);
+        JScrollPane listJScrollPane = new JScrollPane(listOfFood);
+        add(listJScrollPane);
     }
 
     // MODIFIES: this
     // EFFECTS: add new panel to display food into this
     public void addNewElement(Food food) {
-        
+        listModel.addElement(new PanelToDisplayFoodInfo(food));
     }
 }
