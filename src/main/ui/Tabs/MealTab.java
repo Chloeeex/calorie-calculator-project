@@ -20,6 +20,7 @@ import javax.swing.event.ListSelectionListener;
 
 import model.Food;
 import ui.CalorieCalculatorGUI;
+import ui.tabs.additional.PanelToDisplayFilteredFood;
 import ui.tabs.additional.PanelToDisplayFoodInfo;
 import ui.tabs.additional.PanelToPutFoodInfo;
 import ui.tabs.additional.PopUpImage;
@@ -112,7 +113,14 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
 
     // EFFECTS: display food in meal with category of foodCategory
     private void filterFood(String meal, String foodCategory) {
-        
+        PanelToDisplayFilteredFood panelFilteredFood = new PanelToDisplayFilteredFood();
+        for (Food f : getController().getCalorieCalculator().getMeal(meal).getFoodList()) {
+            if (f.getCategory() == foodCategory) {
+                panelFilteredFood.addNewElement(f);
+            }
+        }
+        JOptionPane.showOptionDialog(this, panelFilteredFood, "Food in " + meal + " that is " + foodCategory, JOptionPane.DEFAULT_OPTION,
+        JOptionPane.PLAIN_MESSAGE, null, null, null);
     }
 
     // MODIFIES: this
