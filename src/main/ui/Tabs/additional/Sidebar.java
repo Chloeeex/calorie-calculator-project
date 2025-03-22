@@ -1,9 +1,10 @@
-package ui;
+package ui.tabs.additional;
 
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import ui.tabs.MealTab;
+import ui.CalorieCalculatorGUI;
 import ui.tabs.BreakfastTab;
 import ui.tabs.CollectionTab;
 import ui.tabs.DinnerTab;

@@ -19,7 +19,7 @@ public class JsonReaderTest {
             CalorieCalculator cc = reader.read();
             fail("IOException should have been thrown");
         } catch (IOException e) {
-            System.out.println("pass!");
+            // pass
         }
     }
 

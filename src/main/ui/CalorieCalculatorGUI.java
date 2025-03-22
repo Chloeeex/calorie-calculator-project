@@ -4,10 +4,10 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 
-import ui.tabs.MealTab;
 import model.CalorieCalculator;
 import model.Food;
 import ui.tabs.additional.PanelToDisplayFoodInfo;
+import ui.tabs.additional.Sidebar;
 
 
 // based on SmartHomeUI, Tab, HomeTab classes in SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters

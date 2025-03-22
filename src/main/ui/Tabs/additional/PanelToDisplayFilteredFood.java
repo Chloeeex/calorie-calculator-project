@@ -1,6 +1,5 @@
 package ui.tabs.additional;
 
-import java.awt.Color;
 import java.awt.Component;
 
 import javax.swing.DefaultListModel;

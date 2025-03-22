@@ -22,7 +22,7 @@ public class JsonWriterTest {
             writer.open();
             fail("exception should have been thrown");
         } catch (IOException e) {
-            System.out.println("pass");
+            // pass
         }
     }
 
