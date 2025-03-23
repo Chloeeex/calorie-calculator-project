@@ -10,7 +10,7 @@ import javax.swing.ListCellRenderer;
 
 import model.Food;
 
-// the panel that displays food that mets specification
+// the panel that displays food that mets specification as a list
 public class PanelToDisplayFilteredFood extends JPanel {
     private JList<PanelToDisplayFoodInfo> listOfFood;
     private DefaultListModel<PanelToDisplayFoodInfo> listModel;

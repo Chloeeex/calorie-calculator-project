@@ -7,7 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-// represent the panel that is in the dialog which pops up when add button is clicked in a meal tab
+// represent the panel which is used to collect user input about a food
 public class PanelToPutFoodInfo extends JPanel {
     JTextField nameField;
     JComboBox<String> categoryList;
@@ -17,8 +17,7 @@ public class PanelToPutFoodInfo extends JPanel {
     JTextField proteinField;
     JTextField fatField;
 
-    // EFFECTS: construct the panel to display what information is needed to make a new food
-    // and to collect user response
+    // EFFECTS: construct the panel with labels for instruction and text fields to collect user input
     public PanelToPutFoodInfo() {
         this.setLayout(new GridLayout(7, 2));
         inputFoodName();
@@ -31,7 +30,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food name to this
+    // EFFECTS: add text field for user input of food name to this
     private void inputFoodName() {
         JLabel inputName = new JLabel("Name:");
         nameField = new JTextField();
@@ -40,7 +39,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food category to this
+    // EFFECTS: add text field for user input of food category to this
     private void inputCategory() {
         JLabel inputCategory = new JLabel("Category: ");
         String[] categoryStrings = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
@@ -50,7 +49,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food mass to this
+    // EFFECTS: add text field for user input of food mass to this
     private void inputMass() {
         JLabel inputMass = new JLabel("Mass(g): ");
         massField = new JTextField();
@@ -59,7 +58,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food calorie to this
+    // EFFECTS: add text field for user input of food calorie to this
     private void inputCalorie() {
         JLabel inputCalorie = new JLabel("Calorie(kcal/100g):");
         calorieField = new JTextField();
@@ -68,7 +67,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food carbohydrate to this
+    // EFFECTS: add text field for user input of food carbohydrate to this
     private void inputCarbohydrate() {
         JLabel inputCarbohydrate = new JLabel("Carbohydrate(g/100g):");
         carbohydrateField = new JTextField();
@@ -77,7 +76,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food protein to this
+    // EFFECTS: add text field for user input of food protein to this
     private void inputProtein() {
         JLabel inputProtein = new JLabel("Protein(g/100g):");
         proteinField = new JTextField();
@@ -86,7 +85,7 @@ public class PanelToPutFoodInfo extends JPanel {
     }
 
     // MODIFIES: this
-    // EFFECTS: add user input of food fat to this
+    // EFFECTS: add text field for user input of food fat to this
     private void inputFat() {
         JLabel inputFat = new JLabel("Fat(g/100g):");
         fatField = new JTextField();

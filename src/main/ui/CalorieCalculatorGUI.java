@@ -19,11 +19,11 @@ public class CalorieCalculatorGUI extends JFrame {
     private Sidebar sidebar;
     private CalorieCalculator calorieCalculator;
 
+    //EFFECTS: open the graphical user interface of the Calorie Calculator
     public static void main(String[] args) {
         new CalorieCalculatorGUI();
     }
 
-    // MODIFIES: this
     // EFFECTS: create CalorieCalculatorGUI, display the home page and sidebar
     private CalorieCalculatorGUI() {
         super("Calorie Calculator");

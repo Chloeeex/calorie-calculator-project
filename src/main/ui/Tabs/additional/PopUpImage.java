@@ -12,7 +12,7 @@ public class PopUpImage {
     private ImageIcon catGif;
     private JPanel parentComponent;
 
-    // create the pop up image with parent component
+    // EFFECTS: create the pop up dialog with image and a parent component
     public PopUpImage(JPanel parentComponent) {
         this.parentComponent = parentComponent;
         catGif = new ImageIcon(CAT_GIF);

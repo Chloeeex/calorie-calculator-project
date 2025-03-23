@@ -26,9 +26,7 @@ import ui.tabs.additional.PanelToPutFoodInfo;
 import ui.tabs.additional.PopUpImage;
 
 // based on ListDemo, ComboBoxDemo, and DialogDemo: https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html#table
-// inspired by following: 
-// Represent a meal tab that has add and remove buttons, 
-// and it displays all foods added to the meal
+// Represent a meal tab that has add and remove buttons, and it displays all foods added to the meal
 public abstract class MealTab extends Tab implements ListSelectionListener {
     private String meal;
     private JList<PanelToDisplayFoodInfo> listOfFood;

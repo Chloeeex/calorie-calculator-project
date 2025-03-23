@@ -21,7 +21,7 @@ public class PanelToDisplayFoodInfo extends JPanel {
     private JLabel foodCarbo;
     private JLabel foodFat;
 
-    // create a new panel to display food with name, mass, calorie, category,
+    // EFFECTS: create a new panel to display food with name, mass, calorie, category,
     // protein, carbohydrate, fat of the food
     public PanelToDisplayFoodInfo(Food food) {
         this.food = food;

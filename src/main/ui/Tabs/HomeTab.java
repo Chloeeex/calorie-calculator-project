@@ -14,7 +14,8 @@ import java.io.IOException;
 
 import ui.CalorieCalculatorGUI;
 
-// represent the home tab
+// Based on HomeTab class of SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters
+// the home tab that allows user to register, save, and load the calorie calculator
 public class HomeTab extends Tab {
 
     private static final String JSON_STORE = "./data/calorieCalculator.json";
@@ -26,9 +27,8 @@ public class HomeTab extends Tab {
     private JsonWriter writer = new JsonWriter(JSON_STORE);
 
     // REQUIRES: CalorieCalculatorGUI controller that holds this tab
-    // EFFECTS: create a home tab for console with register button, load button,
-    // save button,
-    // and a greeting
+    // EFFECTS: create a home tab for console with a controller, register button, load button,
+    // save button, a greeting, and a label to show if loading/saving has been done successfully
     public HomeTab(CalorieCalculatorGUI controller) {
         super(controller);
 
@@ -42,6 +42,7 @@ public class HomeTab extends Tab {
 
     }
 
+    // MODIFIES: this
     // EFFECTS: create greeting at the top of console
     private void placeGreeting() {
         greeting = new JLabel(GREETING, JLabel.CENTER);
@@ -50,6 +51,7 @@ public class HomeTab extends Tab {
         this.add(greeting);
     }
 
+    // MODIFIES: this
     // EFFECTS: create text informing whether the save/load was successful
     // under the registration button
     private void placeSucccessful() {
@@ -58,6 +60,7 @@ public class HomeTab extends Tab {
         this.add(successful);
     }
 
+    // MODIFIES: this
     // EFFECTS: create Save button that saves the Calorie Calculator when clicked
     private void placeSaveButton() {
         JButton save = new JButton("save");
@@ -106,8 +109,7 @@ public class HomeTab extends Tab {
 
     // MODIFIES: this
     // EFFECTS: create Register button that will make a pop up window for inputing
-    // information
-    // when clicked
+    // information when clicked
     private void placeRegisterButton() {
 
     }
