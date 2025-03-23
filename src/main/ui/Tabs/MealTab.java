@@ -74,6 +74,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         addButton.addActionListener(new AddListener());
         removeButton = new JButton(removeString);
         removeButton.addActionListener(new RemoveListener());
+        removeButton.setEnabled(false);
         JButton filterButton = new JButton(filterString);
         filterButton.addActionListener(new FilterListener());
 
@@ -157,7 +158,11 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         public void actionPerformed(ActionEvent e) {
             String[] categoryOptions = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
             String selectedOption = (String)JOptionPane.showInputDialog(null, "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null, categoryOptions, "vegetable");
-            filterFood(meal, selectedOption);
+            if (!selectedOption.equals(null)) {
+                filterFood(meal, selectedOption);
+            } else {
+                return;
+            }
         }
 
     }
