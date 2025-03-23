@@ -52,18 +52,23 @@ public class CalorieCalculatorGUI extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: display the calorie calculator in this GUI
-    public void displayCalculator(CalorieCalculator cc) {
-        for (Food f : cc.getBreakfast().getFoodList()) {
+    public void displayCalculator() {
+        for (Food f : calorieCalculator.getBreakfast().getFoodList()) {
             sidebar.getBreakfastTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
-        for (Food f : cc.getLunch().getFoodList()) {
+        for (Food f : calorieCalculator.getLunch().getFoodList()) {
             sidebar.getLunchTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
-        for (Food f : cc.getDinner().getFoodList()) {
+        for (Food f : calorieCalculator.getDinner().getFoodList()) {
             sidebar.getDinnerTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
-        for (Food f : cc.getSnacks().getFoodList()) {
+        for (Food f : calorieCalculator.getSnacks().getFoodList()) {
             sidebar.getSnacksTab().getListModel().addElement(new PanelToDisplayFoodInfo(f));
         }
+    }
+
+    // EFFECTS: set calorie calculator of this to cc
+    public void setCalorieCalculator(CalorieCalculator cc) {
+
     }
 }
