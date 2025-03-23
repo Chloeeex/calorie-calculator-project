@@ -59,7 +59,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
             }
         });
         listOfFood.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // so user can only select one item at a time
-        listOfFood.addListSelectionListener(this); // so this meal tab will do event handling when item 
+        listOfFood.addListSelectionListener(this); // so this meal tab will do event handling when item
                                                    // of the list is selected
         listOfFood.setVisibleRowCount(20);
         JScrollPane listJScrollPane = new JScrollPane(listOfFood);
@@ -118,8 +118,8 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
                 panelFilteredFood.addNewElement(f);
             }
         }
-        JOptionPane.showOptionDialog(this, panelFilteredFood, "Food in " + meal + " that is " + foodCategory, JOptionPane.DEFAULT_OPTION,
-        JOptionPane.PLAIN_MESSAGE, null, null, null);
+        JOptionPane.showOptionDialog(this, panelFilteredFood, "Food in " + meal + " that is " + foodCategory,
+                JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, null, null);
     }
 
     // MODIFIES: this
@@ -137,7 +137,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     }
 
     class RemoveListener implements ActionListener {
-        
+
         // EFFECTS: if a food is selected, remove selected food from this meal
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -157,11 +157,11 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             String[] categoryOptions = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
-            String selectedOption = (String)JOptionPane.showInputDialog(null, "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null, categoryOptions, "vegetable");
+            String selectedOption = (String) JOptionPane.showInputDialog(null,
+                    "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null,
+                    categoryOptions, "vegetable");
             if (selectedOption != null) {
                 filterFood(meal, selectedOption);
-            } else {
-                
             }
         }
 

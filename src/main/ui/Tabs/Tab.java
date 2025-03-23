@@ -4,6 +4,7 @@ import javax.swing.JPanel;
 
 import ui.CalorieCalculatorGUI;
 
+// Based on Tab class of SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters
 // represent a tab
 public abstract class Tab extends JPanel {
     private final CalorieCalculatorGUI controller;

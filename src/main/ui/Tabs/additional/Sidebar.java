@@ -34,6 +34,7 @@ public class Sidebar extends JTabbedPane {
     private Tab collectionTab;
     private CalorieCalculatorGUI controller;
     
+    // REQUIRES: CalorieCalculatorGUI controller that holds this
     // EFFECTS: create a new sidebar with controller
     public Sidebar(CalorieCalculatorGUI controller) {
         this.controller = controller;

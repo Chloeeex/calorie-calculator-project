@@ -1,0 +1,45 @@
+{
+    "lunch": {
+        "foodList": [],
+        "type": "lunch"
+    },
+    "name": "name",
+    "breakfast": {
+        "foodList": [],
+        "type": "breakfast"
+    },
+    "snacks": {
+        "foodList": [],
+        "type": "snacks"
+    },
+    "user": {
+        "name": "chloe",
+        "weight": 65,
+        "age": 20,
+        "height": 165
+    },
+    "dinner": {
+        "foodList": [],
+        "type": "dinner"
+    },
+    "foodCollection": {
+        "vegeNameList": [],
+        "grainList": [],
+        "redMeatList": [],
+        "fruitList": [{
+            "mass": 100,
+            "protein": 1,
+            "name": "apple",
+            "fat": 1,
+            "calorie": 50,
+            "category": "fruit",
+            "carbohydrate": 1
+        }],
+        "whiteMeatList": [],
+        "grainNameList": [],
+        "redMeatNameList": [],
+        "vegeList": [],
+        "fruitNameList": ["apple"],
+        "whiteMeatNameList": []
+    }
+}
