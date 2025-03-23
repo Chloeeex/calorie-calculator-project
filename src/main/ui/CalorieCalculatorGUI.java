@@ -69,6 +69,6 @@ public class CalorieCalculatorGUI extends JFrame {
 
     // EFFECTS: set calorie calculator of this to cc
     public void setCalorieCalculator(CalorieCalculator cc) {
-
+        this.calorieCalculator = cc;
     }
 }
