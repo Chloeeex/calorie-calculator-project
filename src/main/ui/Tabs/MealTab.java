@@ -113,7 +113,7 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
     private void filterFood(String meal, String foodCategory) {
         PanelToDisplayFilteredFood panelFilteredFood = new PanelToDisplayFilteredFood();
         for (Food f : getController().getCalorieCalculator().getMeal(meal).getFoodList()) {
-            if (f.getCategory() == foodCategory) {
+            if (f.getCategory().equals(foodCategory)) {
                 panelFilteredFood.addNewElement(f);
             }
         }

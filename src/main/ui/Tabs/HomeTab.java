@@ -92,10 +92,10 @@ public class HomeTab extends Tab {
         load.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                CalorieCalculator cc = getController().getCalorieCalculator();
                 try {
-                    cc = reader.read();
-                    getController().displayCalculator(cc);
+                    CalorieCalculator cc = reader.read();
+                    getController().setCalorieCalculator(cc);
+                    getController().displayCalculator();
                     successful.setText("Calorie Calculator loaded successfully!");
                 } catch (IOException exception) {
                     successful.setText("Can not load Calorie Calculator");
