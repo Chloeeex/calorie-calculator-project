@@ -158,10 +158,10 @@ public abstract class MealTab extends Tab implements ListSelectionListener {
         public void actionPerformed(ActionEvent e) {
             String[] categoryOptions = { "vegetable", "fruit", "grain", "redMeat", "whiteMeat" };
             String selectedOption = (String)JOptionPane.showInputDialog(null, "What category of food do you want to check?", "Filter Food", JOptionPane.PLAIN_MESSAGE, null, categoryOptions, "vegetable");
-            if (!selectedOption.equals(null)) {
+            if (selectedOption != null) {
                 filterFood(meal, selectedOption);
             } else {
-                return;
+                
             }
         }
 
