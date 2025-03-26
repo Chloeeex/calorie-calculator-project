@@ -124,5 +124,12 @@ public class Food implements Writable {
         return json;
     }
 
+    @Override
+    public String toString() {
+        return "Food [name=" + name + "]";
+    }
+
+    
+
 
 }
