@@ -69,6 +69,7 @@ public class CalorieCalculator implements Writable {
         } else {
             snacks.addFood(food);
         }
+        EventLog.getInstance().logEvent(new Event("The food " + food.toString() + " is added to " + mealType + "!!"));
     }
 
     // REQUIRES: food is not already in food collection of this calorie calculator
@@ -107,7 +108,7 @@ public class CalorieCalculator implements Writable {
         } else {
             snacks.removeFood(food);
         } 
-        EventLog.getInstance().logEvent(new Event("The food " + food.toString() + " is removed from " + mealType + " !!"));
+        EventLog.getInstance().logEvent(new Event("The food " + food.toString() + " is removed from " + mealType + "!!"));
     }
 
     // EFFECTS: return this as a JSON object

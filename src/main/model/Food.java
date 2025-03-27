@@ -126,7 +126,7 @@ public class Food implements Writable {
 
     @Override
     public String toString() {
-        return "Food [name=" + name + "]";
+        return name;
     }
 
     

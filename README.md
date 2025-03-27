@@ -32,3 +32,26 @@ Another feature of this application is that it recommends a combination of ingre
  - You can save the calorie calculator by clicking the "save" button on the home page of the application.
  - You can load the calorie calculator by clicking the "load" button on the home page of the application.
  - You can find the gif I put in the calorie calculator by visiting https://giphy.com/stickers/luna-cursed-crunchy-cat-meme-Wf9dyOrB0nGJn5FIYf.
+
+
+
+
+
+
+## Phase 4: Task 2
+Wed Mar 26 21:31:06 PDT 2025
+The food pepper is added to lunch!!
+Wed Mar 26 21:31:34 PDT 2025
+The food apple is added to breakfast!!
+Wed Mar 26 21:32:07 PDT 2025
+The food chicken is added to dinner!!
+Wed Mar 26 21:33:26 PDT 2025
+The food banana is added to snacks!!
+Wed Mar 26 21:33:37 PDT 2025
+The food chicken is removed from dinner!!
+Wed Mar 26 21:33:42 PDT 2025
+The food banana is removed from snacks!!
+Wed Mar 26 21:33:46 PDT 2025
+The food pepper is removed from lunch!!
+Wed Mar 26 21:33:50 PDT 2025
+The food apple is removed from breakfast!!
