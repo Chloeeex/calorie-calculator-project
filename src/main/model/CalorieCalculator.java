@@ -15,8 +15,9 @@ public class CalorieCalculator implements Writable {
     private MealOfTheDay snacks;
     private FoodCollection foodCollection;
 
-    // construct a new calorie calculator with a name and no user, 
-    // empty meals(breakfast, lunch, dinner, snacks), no food, and empty food collection
+    // construct a new calorie calculator with a name and no user,
+    // empty meals(breakfast, lunch, dinner, snacks), no food, and empty food
+    // collection
     public CalorieCalculator(String name) {
         this.name = name;
         user = null;
@@ -79,9 +80,10 @@ public class CalorieCalculator implements Writable {
         foodCollection.addFood(food);
     }
 
-    // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
+    // REQUIRES: meal with mealType must be present in this calorie calculator and
+    // must not be empty
     // MODIFIES: this
-    // EFFECTS: remove food with foodName from meal with mealType, 
+    // EFFECTS: remove food with foodName from meal with mealType,
     // return true if food is successfully removed
     public Boolean removeFoodByNameFrom(String foodName, String mealType) {
         if (mealType.equals("breakfast")) {
@@ -92,10 +94,11 @@ public class CalorieCalculator implements Writable {
             return dinner.removeFoodByName(foodName);
         } else {
             return snacks.removeFoodByName(foodName);
-        } 
+        }
     }
 
-    // REQUIRES: meal with mealType must be present in this calorie calculator and must not be empty
+    // REQUIRES: meal with mealType must be present in this calorie calculator and
+    // must not be empty
     // MODIFIES: this
     // EFFECTS: remove food from meal with mealType, log the event
     public void removeFoodFrom(Food food, String mealType) {
@@ -107,8 +110,9 @@ public class CalorieCalculator implements Writable {
             dinner.removeFood(food);
         } else {
             snacks.removeFood(food);
-        } 
-        EventLog.getInstance().logEvent(new Event("The food " + food.toString() + " is removed from " + mealType + "!!"));
+        }
+        EventLog.getInstance()
+                .logEvent(new Event("The food " + food.toString() + " is removed from " + mealType + "!!"));
     }
 
     // EFFECTS: return this as a JSON object
@@ -156,7 +160,7 @@ public class CalorieCalculator implements Writable {
             return dinner;
         } else {
             return snacks;
-        } 
+        }
     }
 
     public User getUser() {
@@ -170,6 +174,5 @@ public class CalorieCalculator implements Writable {
     public String getName() {
         return name;
     }
-
 
 }

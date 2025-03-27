@@ -16,7 +16,6 @@ import model.Food;
 import ui.tabs.additional.PanelToDisplayFoodInfo;
 import ui.tabs.additional.Sidebar;
 
-
 // based on SmartHomeUI, Tab, HomeTab classes in SmartHome: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters
 // graphical user interface of the Calorie Calculator
 public class CalorieCalculatorGUI extends JFrame implements WindowListener {
@@ -26,7 +25,7 @@ public class CalorieCalculatorGUI extends JFrame implements WindowListener {
     private Sidebar sidebar;
     private CalorieCalculator calorieCalculator;
 
-    //EFFECTS: open the graphical user interface of the Calorie Calculator
+    // EFFECTS: open the graphical user interface of the Calorie Calculator
     public static void main(String[] args) {
         new CalorieCalculatorGUI();
     }
@@ -48,12 +47,12 @@ public class CalorieCalculatorGUI extends JFrame implements WindowListener {
         setVisible(true);
     }
 
-    // EFFECTS: return the CalorieCalculator object controlled by this 
+    // EFFECTS: return the CalorieCalculator object controlled by this
     public CalorieCalculator getCalorieCalculator() {
         return calorieCalculator;
     }
 
-    // EFFECTS: return sidebar of this 
+    // EFFECTS: return sidebar of this
     public Sidebar getTabbedPane() {
         return sidebar;
     }
@@ -83,9 +82,9 @@ public class CalorieCalculatorGUI extends JFrame implements WindowListener {
     @Override
     // EFFECTS: print events logged in console when window is closed
     public void windowClosing(WindowEvent e) {
-                for (Event event : EventLog.getInstance()) {
-                    System.out.println(event.toString());
-                }
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
     }
 
     @Override
@@ -95,26 +94,26 @@ public class CalorieCalculatorGUI extends JFrame implements WindowListener {
 
     @Override
     public void windowActivated(WindowEvent e) {
-        
+
     }
 
     @Override
     public void windowDeactivated(WindowEvent e) {
-        
+
     }
 
     @Override
     public void windowOpened(WindowEvent e) {
-        
+
     }
 
     @Override
     public void windowIconified(WindowEvent e) {
-        
+
     }
 
     @Override
     public void windowDeiconified(WindowEvent e) {
-        
+
     }
 }
