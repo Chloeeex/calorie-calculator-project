@@ -82,9 +82,8 @@ public class CalorieCalculatorGUI extends JFrame implements WindowListener {
     @Override
     // EFFECTS: print events logged in console when window is closed
     public void windowClosing(WindowEvent e) {
-        for (Event event : EventLog.getInstance()) {
-            System.out.println(event.toString());
-        }
+        LogPrinter lgPrinter = new LogPrinter();
+        lgPrinter.printLog();
     }
 
     @Override
