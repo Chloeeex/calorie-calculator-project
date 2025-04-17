@@ -38,7 +38,7 @@ Another feature of this application is that it recommends a combination of ingre
 
 
 
-## Phase 4: Task 2
+## Event Logging Example
 Wed Mar 26 21:31:06 PDT 2025 \
 The food pepper is added to lunch!! \
 Wed Mar 26 21:31:34 PDT 2025 \
@@ -60,5 +60,5 @@ The food apple is removed from breakfast!!
 
 
 
-## Phase 4: Task 3
+## Refactor Suggestions
 There were several places in this project that I could refactor to improve the design. First of all, I would like to refactor the FoodCollection class. The `isThereNo...` methods in the FoodCollection class had same implementation, just the food lists they operated on are different. I considered to have a `isThereNoFood` method that taks the food list as a parameter to reduce duplication. I would do similar thing to the `suggest...` methods as they also had almost the same implementation. Also, I wanted to improve cohesion of the MealTab class. In the MealTab class there were methods that do both changing the state of the calorie calculator and updating the GUI, I would refactor MealTab so those methods only update the GUI. In addition, the BreakfastTab, LunchTab, DinnerTab, and SnacksTab were individual classes that extended MealTab, but they did not have specific functionalities. I considered removing them and having instances of MealTab to be tabs for breakfast, lunch, dinner, and snacks instead.
